@@ -27,7 +27,7 @@ globalThis.Blob = class { constructor(parts){ this.parts = parts; } };
 globalThis.URL.createObjectURL = (b) => { exported = b.parts.join(''); return 'blob:x'; };
 globalThis.URL.revokeObjectURL = () => {};
 globalThis.fetch = async (p) => {
-  const map = { 'data/result.json':'live-result.tmp.json', 'data/seal-diff.json':'live-sealdiff.tmp.json' };
+  const map = { 'data/result.json':'live-result.tmp.json', 'data/seal-diff.json':'live-sealdiff.tmp.json', 'data/fold.json':'live-fold.tmp.json' };
   const f = map[String(p)] || String(p);
   return { ok:true, json: async () => JSON.parse(readFileSync(f,'utf8').replace(/^\uFEFF/,'')) };
 };
@@ -94,6 +94,8 @@ for (const [id, who, must, prose] of [
   ['againstIn','The auditor', /against|single node|cheaper/i],
   ['exclIn','The CISO', /memory|datacentre|network|background/i],
   ['sealDiffIn','The auditor', /sealed|verdict|changed/i, true],
+  ['foldIn','The scientist', /predict|fold|depth|rose/i, true],
+  ['foldClaims','The scientist', /F1|F2|not tested|red/i, true],
   ['receipts','The CEO', /Wh|answers/],
   ['claimStack','The board', /pass|red/],
 ]) {
