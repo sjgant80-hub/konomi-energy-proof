@@ -67,7 +67,7 @@ second measurement, and **the sealed claim stays red.** The corpus's "the observ
 
 ## What was measured, and how
 
-**The workload.** 116 questions over undefined notes cut from six public-domain books that nothing in this
+**The workload.** 116 questions over 495 notes cut from six public-domain books that nothing in this
 build was trained on. One unit of work is one grounded answer: the right note quoted, or an honest refusal.
 
 **The cube.** Eight nodes on the corners of a 3-bit cube, addressed 000 to 111, each with exactly three neighbours,

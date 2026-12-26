@@ -124,7 +124,7 @@ if (gpuFiles.length) {
   const per1k = workWh.map((w) => E.perThousand(w, units)).filter(Number.isFinite);
   const idleGpuWh = gs.map((g) => (g.work.power.minW * g.work.seconds) / 3600).filter(Number.isFinite);
   E4 = { measured: true, repeats: gs.length, gpu: gs[0].gpu, genModel: gs[0].genModel, embModel: gs[0].embModel,
-    corpusSha256: gs[0].corpusSha256, sameCorpus: gs[0].corpusSha256 === (runOf('omega', 3, 20) || {}).corpus?.sha256,
+    corpusSha256: gs[0].corpusSha256, notes: gs[0].notes, sameCorpus: gs[0].corpusSha256 === (runOf('omega', 3, 20) || {}).corpus?.sha256,
     units, instrument: 'the GPU board power sensor (nvidia-smi power.draw), sampled at 5 Hz and integrated by trapezoid; this card exposes no cumulative energy counter',
     workWh: E.stats(workWh), whPerThousand: E.stats(per1k),
     meanW: E.stats(gs.map((g) => g.work.power.meanW)), maxW: E.stats(gs.map((g) => g.work.power.maxW)),

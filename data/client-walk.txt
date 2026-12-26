@@ -1,0 +1,17 @@
+A small-firm owner, 300 documents a day, 24.5p tariff
+   109,500 documents a year. Your own machines draw 3.38× less electricity for it — 0.21 kWh and £0.05 of current not burned. The datacentre's cooling and power losses sit on top of t
+A CFO modelling a department, 5,000 a day, 27p
+   1,825,000 documents a year. Your own machines draw 3.38× less electricity for it — 3.58 kWh and £0.97 of current not burned. The datacentre's cooling and power losses sit on top of
+A COO at scale, 40,000 a day, 19.8p
+   14,600,000 documents a year. Your own machines draw 3.38× less electricity for it — 28.6 kWh and £5.67 of current not burned. The datacentre's cooling and power losses sit on top o
+A self-hoster, 50 a day, 31p
+   18,250 documents a year. Your own machines draw 3.38× less electricity for it — 0.04 kWh and £0.01 of current not burned. The datacentre's cooling and power losses sit on top of th
+Someone typing nonsense, 0 a day, 0p
+   0 documents a year. Your own machines draw 3.38× less electricity for it — 0.00 kWh and £0.00 of current not burned. The datacentre's cooling and power losses sit on top of the ren
+
+The accountant: receipt parses, 11 sections, 2082 bytes, carries my own 730000 documents, the instrument, the verdicts and the exclusions.
+
+The sceptic: E1 re-derived here: the two counters are 3.06% apart → pass E2 re-derived here: 0.8242 Wh per 1,000 answers (recorded 0.8242) E3 re-derived here: energy 0.887×, wire 10.0× → red Cheapest path: the whole corpus on one node at 0.058
+
+================ WALKTHROUGH RESULT ================
+No gaps. Every control answered, every explainer filled, the receipt carries what an accountant needs.

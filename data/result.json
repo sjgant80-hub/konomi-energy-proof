@@ -1,6 +1,6 @@
 {
  "v": "konomi-energy-proof/result-1",
- "at": "2026-12-26T04:45:50.660Z",
+ "at": "2026-12-26T05:08:02.851Z",
  "sealedAt": "2026-12-26T03:11:00.615Z",
  "host": {
   "cores": 10,
@@ -159,6 +159,7 @@
   "genModel": "qwen2.5:7b-instruct",
   "embModel": "nomic-embed-text",
   "corpusSha256": "ece88f535f14e6678777632e48f2f83c05cbca86cdd09b7e3a9468ba3b3744c7",
+  "notes": 495,
   "sameCorpus": true,
   "units": 116,
   "instrument": "the GPU board power sensor (nvidia-smi power.draw), sampled at 5 Hz and integrated by trapezoid; this card exposes no cumulative energy counter",

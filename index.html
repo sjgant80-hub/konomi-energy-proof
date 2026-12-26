@@ -1046,8 +1046,9 @@ function rejudge() {
       R.E3.withoutOmega ? { whPerThousand: R.E3.withoutOmega.whPerThousand, wirePerQuestion: R.E3.withoutOmega.wire, recall: R.E3.withoutOmega.recall } : null);
     const vv = EN.verdictE3(o, { maxRecallLossPoints: 1, requireFewerMessages: true, requireNoMoreEnergy: true });
     lines.push(`E3 re-derived here: energy ${o.energyRatio.toFixed(3)}\u00d7, wire ${o.wireRatio.toFixed(1)}\u00d7 \u2192 ${vv.pass ? 'pass' : 'red'}`);
-    const best = RC.cheaperPath([{ name: 'your own machines', whPerThousand: R.ratio.sovereignWhPerThousand, recall: R.ratio.sovereignRecall },
+    const best = RC.cheaperPath([{ name: 'the nine-node cube', whPerThousand: R.ratio.sovereignWhPerThousand, recall: R.ratio.sovereignRecall },
       { name: 'the same corners with no centre', whPerThousand: R.modes.ring.whPerThousand, recall: R.modes.ring.recall },
+      { name: 'the whole corpus on one node', whPerThousand: R.modes.single.whPerThousand, recall: R.modes.single.recall },
       { name: 'a rented cloud GPU', whPerThousand: R.ratio.rentedWhPerThousand, recall: R.ratio.rentedRecall }]);
     lines.push(`Cheapest path: ${best.best} at ${best.bestWhPerThousand.toFixed(4)} Wh per 1,000 \u2014 ${best.others.map((x) => `${x.name} is ${x.timesDearer.toFixed(1)}\u00d7 dearer`).join(', ')}`);
     out.innerHTML = lines.map(esc).join('<br>');
