@@ -4,9 +4,11 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const R = JSON.parse(readFileSync(join(ROOT, 'data', 'result.json'), 'utf8'));
+const D = JSON.parse(readFileSync(join(ROOT, 'data', 'fold.json'), 'utf8'));
 const g = R.ratio, om = R.modes.omega, e4 = R.E4;
 const n = (x, d = 4) => (Number.isFinite(x) ? x.toFixed(d) : '—');
 const pc = (x) => (Number.isFinite(x) ? (x * 100).toFixed(1) + '%' : '—');
+const RULER = { answers: 'per answer', replies: 'per reply', leaves: 'per leaf' };
 const mark = (p) => (p ? 'pass' : '**red, kept**');
 
 const md = `**Live: https://sjgant80-hub.github.io/konomi-energy-proof/**
@@ -95,6 +97,57 @@ marking, answered by a ${e4.genModel} model retrieving with ${e4.embModel} on a 
 energy read from the card's own power sensor at 5 Hz and integrated. Its first run is reported apart because it
 included reading the model into the card; the published figure is the warm one, which is the figure that favours
 the rented side.
+
+## Round 2 — energy against fold depth, predicted before the run and refuted by it
+
+Written down in [CLAIMS-r2.md](CLAIMS-r2.md) and frozen in [SEAL-r2.json](SEAL-r2.json) at
+${D.sealedAt.slice(0, 16).replace('T', ' ')} UTC, before any work-phase number existed: fold the mesh deeper and energy per
+answer falls at a steady ratio near **${D.prediction.target}**, window ${D.prediction.window[0]} to ${D.prediction.window[1]}.
+
+| depth | leaves | holding corpus | notes each | replies / question | Wh / 1,000 answers | right |
+| --- | --- | --- | --- | --- | --- | --- |
+${D.curve.map((c) => `| ${c.depth} | ${c.leaves.toLocaleString('en-GB')} | ${c.leavesHolding.toLocaleString('en-GB')} | ${n(c.notesPerLeaf, 2)} | ${n(c.repliesPerQuestion, 0)} | **${n(c.whPerThousand)}** ±${n(c.sd)} | ${pc(c.recall)} |`).join('\n')}
+
+**It rose at every fold:** ${D.F1.raw.steps.map((x) => n(x.ratio, 4)).join(' · ')} — a mean step of
+**${n(D.F2.raw.meanRatio, 4)}×** where ${D.prediction.target} was predicted. The same ${D.corpus.notes.toLocaleString('en-GB')} notes and the same
+${D.questions} questions at every depth, ${D.repeats} repeats of the whole ladder.
+
+**Why, measured rather than argued.** Each fold adds one routing level, so a question costs
+${n(D.curve[0].repliesPerQuestion, 0)} replies at depth ${D.curve[0].depth} and ${n(D.curve[D.curve.length - 1].repliesPerQuestion, 0)} at depth ${D.curve[D.curve.length - 1].depth}, while the cost of one reply barely
+moves: ${n(D.bought.whPerReplyFlat.mean, 5)} ± ${n(D.bought.whPerReplyFlat.sd, 5)} Wh per 1,000 **replies**. A reply is paid mostly in
+fixed overhead, so the saving from each node holding a ninth as much never arrives.
+
+**What folding did buy.** ${n(D.bought.capacityTimes, 0)}× the nodes on the same machine, ${D.bought.leavesFrom} to
+${D.bought.leavesTo.toLocaleString('en-GB')} leaves, for ${n(D.bought.energyPerAnswerTimes, 2)}× the energy per answer. More mesh in the same box is real
+and measured. Cheaper answers are not.
+
+**Weaker than a plain failure.** F3, sealed before the run, says a depth losing more than ${D.F3.maxDropPoints} points of recall
+cannot lend its energy figure to the prediction. Every deeper fold did, so on its own sealed terms the prediction is
+**not tested** here — and the raw figures are published anyway and move the other way.
+
+### Does the answer depend on how the work was counted? No.
+
+A reading of this run held the curve had been divided by the wrong quantity, because a question costs
+${n(D.curve[0].repliesPerQuestion, 0)} replies at depth ${D.curve[0].depth} and ${n(D.curve[D.curve.length - 1].repliesPerQuestion, 0)} at depth ${D.curve[D.curve.length - 1].depth}, and that per reply the curve is flat. The arithmetic is right.
+The figure is per 1,000 **answered questions** — the same ${D.questions} questions over the same ${D.corpus.notes.toLocaleString('en-GB')} notes at every
+depth — so the delivered task is held fixed and the extra replies are cost, not work. The sealed ruler was kept and
+all three are published, because a result that survives every ruler beats one that needs the right ruler.
+
+| ruler | step by step | mean step | window ${D.prediction.window[0]}–${D.prediction.window[1]} | fully-populated depths only |
+| --- | --- | --- | --- | --- |
+${D.rulers.rulers.map((r) => `| ${RULER[r.name] || r.name} | ${r.steps.map((x) => n(x.ratio, 4)).join(' · ')} | **${n(r.meanRatio, 4)}×** | ${r.withinWindow ? 'inside' : '**outside**'} | ${r.fair ? `${n(r.fair.meanRatio, 4)}× ${r.fair.withinWindow ? 'inside' : '**outside**'}` : '—'} |`).join('\n')}
+
+**No ruler lands inside the window declared before the run.** Per reply the curve is flat, and flat is not a fall.
+Per leaf it falls far faster than ${D.prediction.target}, which is what dividing by a count that grows nine-fold a step does to any mesh.
+
+The same reading also found depth ${D.rulers.fairness.filter((f) => !f.counts).map((f) => f.depth).join(', ')} is not fair ground: only
+${D.rulers.fairness.filter((f) => !f.counts).map((f) => f.holding.toLocaleString('en-GB')).join(', ')} of its
+${D.rulers.fairness.filter((f) => !f.counts).map((f) => f.leaves.toLocaleString('en-GB')).join(', ')} leaves hold any corpus, so it is partly measuring the cost of addressing
+empty air. Depths ${D.rulers.fullyPopulated.join(', ')} are fully populated. On those alone the mean step is
+**${n(D.rulers.rulers[0].fair.meanRatio, 4)}×**. The prediction fails on perfectly fair ground too.
+
+**F4, and it governs every energy claim made on this machine.** Twelve verified busy processes move the package by
+${n(D.F4.movedW, 2)} W. The part is at its sustained ${D.F4.idleW} W limit, so work here is paid in **time**, not in extra watts.
 
 ## What changed after the seal
 

@@ -1,22 +1,27 @@
 [
  {
-  "mutation": "> \u2192 >=",
+  "mutation": "> → >=",
   "snippet": "if (ans(a) !== ans(b)) return ans(a) > ans(b) ? a : b;",
   "reason": "EQUIVALENT, proved not argued. The line is reached only inside the guard ans(a) !== ans(b), so the two values are never equal and > and >= cannot differ there. Checked by exhaustion over 280 reply shapes (every intent, every sureness including an absent one, coverages 0/0.1/0.5/0.9/1/NaN/absent, vertex indices 0/3/7/absent) in all 235,200 ordered pairs: the mutated betterOf returned byte-identical JSON to the original on every one. No test can kill it because no input reaches it with the two sides equal."
  },
  {
-  "mutation": "> \u2192 >=",
+  "mutation": "> → >=",
   "snippet": "if (w(a) !== w(b)) return w(a) > w(b) ? a : b;",
   "reason": "EQUIVALENT, proved not argued. Same shape as the line above: reached only inside the guard w(a) !== w(b), so the sureness weights are never equal there and > and >= agree. Checked by the same exhaustion over 235,200 ordered pairs of reply shapes: byte-identical output on every one."
  },
  {
-  "mutation": "> \u2192 >=",
+  "mutation": "> → >=",
   "snippet": "if (c(a) !== c(b)) return c(a) > c(b) ? a : b;",
   "reason": "EQUIVALENT, proved not argued. Reached only inside the guard c(a) !== c(b), so the two coverages are never equal there and > and >= agree. Checked by the same exhaustion over 235,200 ordered pairs, NaN and absent coverage included: byte-identical output on every one."
  },
  {
-  "mutation": "|| \u2192 &&",
+  "mutation": "|| → &&",
   "snippet": "if (!receipt || typeof receipt !== 'object' || typeof sha256 !== 'function') return null;",
   "reason": "EQUIVALENT, proved not argued, and the same line carries two such mutants. This guard is belt-and-braces: every input it rejects is rejected again immediately below, because canonical() returns null for anything that is not an object (and the function returns null on a null text), and a sha256 that is not callable throws inside the try that follows and is caught into null. Checked over every combination of 11 receipt shapes (null, undefined, 0, empty string, a string, a number, true, an array, an empty object, a part body, a real sealed receipt) against 8 hashing arguments (a real hash, a constant hash, an empty-string hash, a throwing hash, a string, null, undefined, a number) - 88 cases, exceptions compared as well as values: the mutated verify returned exactly what the original returned on every one. Keeping the guard is cheaper than removing it; it simply cannot be observed."
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (!(c.repliesPerQuestion > 0)) return null;",
+  "reason": "EQUIVALENT on the replies half of this guard, proved not argued. `x > 0` and `x >= 0` can differ on exactly one input, x === 0, so the whole proof is: what does rulers() return when a row's repliesPerQuestion is 0? Past the guard, the per-reply ruler divides that row's watt-hours by 0, giving Infinity, and ratios() refuses a non-finite reading, so read() returns null and rulers() returns null - the same answer the guard gives. Checked by exhaustion over the only inputs where the two can part: every curve length 2 to 5, every position in it carrying the zero, against four target-and-tolerance pairs including a zero-width window - 56 cases, output compared as JSON: byte-identical every time. The guard stays because a NEGATIVE reply count does slip past the division (it yields a perfectly finite ratio and would pass for a measurement) and must be refused here; it is only the zero boundary that cannot be observed. This exemption covers the reply count ALONE. The watt-hour guard is on its own line on purpose, because witness signs a baseline entry by the code line and two guards sharing a line would share a signature: its own `> → >=` mutant IS killed, by a test that puts a zero at the LAST position as well as the first and middle, since a trailing zero is a reading ratios() accepts."
  }
 ]

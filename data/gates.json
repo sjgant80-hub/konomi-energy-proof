@@ -1,7 +1,7 @@
 {
  "witness": "v0.6",
- "total": 202,
- "killed": 197,
+ "total": 217,
+ "killed": 211,
  "clean": true,
  "files": {
   "kernel/cube.mjs": {
@@ -23,9 +23,9 @@
    "clean": true
   },
   "kernel/fold.mjs": {
-   "total": 70,
-   "killed": 70,
-   "ignored": 0,
+   "total": 85,
+   "killed": 84,
+   "ignored": 1,
    "clean": true
   }
  },

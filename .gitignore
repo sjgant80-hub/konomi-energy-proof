@@ -3,3 +3,5 @@ node_modules/
 *.tmp.mjs
 data/measure.log
 data/dryrun.json
+*.witnessbak
+*.tmp.json

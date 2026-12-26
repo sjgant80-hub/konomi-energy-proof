@@ -1,6 +1,6 @@
 {
  "v": "konomi-energy-proof/fold-result-1",
- "at": "2026-12-26T05:46:35.415Z",
+ "at": "2026-12-26T17:05:14.319Z",
  "sealedAt": "2026-12-26T05:30:00.105Z",
  "prediction": {
   "statement": "energy per unit of work falls as the mesh is folded deeper, at a constant ratio near 0.618",
@@ -254,6 +254,187 @@
    "max": 0.015666174382407406
   },
   "reading": "folding bought nodes, not cheaper answers: the mesh held many times more nodes on the same machine, and each answer cost more, because every fold adds a routing level while a reply costs about the same however few notes its node holds."
+ },
+ "rulers": {
+  "sealedRuler": "answers",
+  "target": 0.618,
+  "tol": 0.12,
+  "fairness": [
+   {
+    "depth": 0,
+    "leaves": 8,
+    "holding": 8,
+    "share": 1,
+    "counts": true
+   },
+   {
+    "depth": 1,
+    "leaves": 72,
+    "holding": 72,
+    "share": 1,
+    "counts": true
+   },
+   {
+    "depth": 2,
+    "leaves": 648,
+    "holding": 648,
+    "share": 1,
+    "counts": true
+   },
+   {
+    "depth": 3,
+    "leaves": 5832,
+    "holding": 4791,
+    "share": 0.8215020576131687,
+    "counts": false
+   }
+  ],
+  "fullyPopulated": [
+   0,
+   1,
+   2
+  ],
+  "rulers": [
+   {
+    "name": "answers",
+    "steps": [
+     {
+      "from": 0,
+      "to": 1,
+      "ratio": 1.6362484969855977
+     },
+     {
+      "from": 1,
+      "to": 2,
+      "ratio": 1.4201662344783346
+     },
+     {
+      "from": 2,
+      "to": 3,
+      "ratio": 1.6035929819591
+     }
+    ],
+    "meanRatio": 1.553335904474344,
+    "falls": false,
+    "withinWindow": false,
+    "everyStepWithin": false,
+    "fair": {
+     "depths": [
+      0,
+      1,
+      2
+     ],
+     "steps": [
+      {
+       "from": 0,
+       "to": 1,
+       "ratio": 1.6362484969855977
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "ratio": 1.4201662344783346
+      }
+     ],
+     "meanRatio": 1.5282073657319661,
+     "falls": false,
+     "withinWindow": false
+    }
+   },
+   {
+    "name": "replies",
+    "steps": [
+     {
+      "from": 0,
+      "to": 1,
+      "ratio": 0.8181242484927989
+     },
+     {
+      "from": 1,
+      "to": 2,
+      "ratio": 0.9467774896522231
+     },
+     {
+      "from": 2,
+      "to": 3,
+      "ratio": 1.2026947364693248
+     }
+    ],
+    "meanRatio": 0.989198824871449,
+    "falls": false,
+    "withinWindow": false,
+    "everyStepWithin": false,
+    "fair": {
+     "depths": [
+      0,
+      1,
+      2
+     ],
+     "steps": [
+      {
+       "from": 0,
+       "to": 1,
+       "ratio": 0.8181242484927989
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "ratio": 0.9467774896522231
+      }
+     ],
+     "meanRatio": 0.882450869072511,
+     "falls": true,
+     "withinWindow": false
+    }
+   },
+   {
+    "name": "leaves",
+    "steps": [
+     {
+      "from": 0,
+      "to": 1,
+      "ratio": 0.18180538855395528
+     },
+     {
+      "from": 1,
+      "to": 2,
+      "ratio": 0.15779624827537053
+     },
+     {
+      "from": 2,
+      "to": 3,
+      "ratio": 0.17817699799545553
+     }
+    ],
+    "meanRatio": 0.17259287827492711,
+    "falls": true,
+    "withinWindow": false,
+    "everyStepWithin": false,
+    "fair": {
+     "depths": [
+      0,
+      1,
+      2
+     ],
+     "steps": [
+      {
+       "from": 0,
+       "to": 1,
+       "ratio": 0.18180538855395528
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "ratio": 0.15779624827537053
+      }
+     ],
+     "meanRatio": 0.1698008184146629,
+     "falls": true,
+     "withinWindow": false
+    }
+   }
+  ],
+  "anyWithinWindow": false
  },
  "verdicts": {
   "F1": null,

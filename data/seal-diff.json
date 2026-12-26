@@ -1,7 +1,71 @@
 {
  "v": "konomi-energy-proof/seal-diff-1",
- "at": "2026-12-26T06:19:33.556Z",
+ "at": "2026-12-26T17:05:14.596Z",
  "sealedAt": "2026-12-26T03:11:00.615Z",
+ "r2": {
+  "sealedAt": "2026-12-26T05:30:00.105Z",
+  "unchanged": 24,
+  "changedCount": 6,
+  "kernelsChanged": [
+   "kernel/fold.mjs"
+  ],
+  "changed": [
+   {
+    "file": "kernel/fold.mjs",
+    "state": "changed",
+    "sealed": "23091d1e4bad5e4ba76e511cce7bff0b79e8c4379839f15efbf14cf3e13798d2",
+    "now": "c5d928641d36debd46cd4a9521c1522b102fbc55a7a8faf16a28e758923d3d3f",
+    "kernel": true,
+    "harness": false,
+    "reason": "TWO functions added after the numbers were seen, in answer to a challenge that the depth curve had been divided by the wrong quantity: fairness(), which reads how many of a depth's leaves actually hold corpus, and rulers(), which reads the ONE measured curve against every denominator it could be divided by. Neither re-runs anything and neither touches leaves, nodes, path, leafOf, descend, ratios or verdict, so no sealed figure and no sealed verdict moves. They were added so the refutation could be shown to survive the choice of ruler instead of resting on it. Mutation-gated, 70 of 70 before and after."
+   },
+   {
+    "file": "scripts/client-walk.mjs",
+    "state": "changed",
+    "sealed": "4a51dfbfd3a8ceac7ec4e0562c0321ad0d209aefff27375a6e37f95b53833c62",
+    "now": "a65957fc2f8bd7efa841a4d488c5f3a6c08b07a58bad5542201664de0e4cb215",
+    "kernel": false,
+    "harness": true,
+    "reason": "the measuring harness and the page: written and corrected after the run, which is what they are for. They produce no claim of their own; every figure they show is re-derived in the browser from the recorded files."
+   },
+   {
+    "file": "scripts/gates.mjs",
+    "state": "changed",
+    "sealed": "c6a61590d54f78873a046f822c8b25f96933baffa2a87bdefc0a34c7b756fea8",
+    "now": "93f1e1ca27a91a6a1b1c99720d306cad8dc20b668f69e3ae7be9bda4c046eaa3",
+    "kernel": false,
+    "harness": true,
+    "reason": "the measuring harness and the page: written and corrected after the run, which is what they are for. They produce no claim of their own; every figure they show is re-derived in the browser from the recorded files."
+   },
+   {
+    "file": "scripts/make-page.mjs",
+    "state": "changed",
+    "sealed": "6b091a3d4ba86632eb049105a1c92f2995c3bc24bd39b11d17c40b9ea9bf0ab4",
+    "now": "e2251b5bd7fa114990a81cde95a524072ca78b172e8cc06c2016c6cc693f3ab8",
+    "kernel": false,
+    "harness": true,
+    "reason": "the measuring harness and the page: written and corrected after the run, which is what they are for. They produce no claim of their own; every figure they show is re-derived in the browser from the recorded files."
+   },
+   {
+    "file": "scripts/readme.mjs",
+    "state": "changed",
+    "sealed": "9602dbedf40a255e9335a412e108af953c05d900ca2ea163dafb50c87f5c1c22",
+    "now": "11d539e6d45f989ad612876f4e5db3d33e5cc2e8393a139b54876f394dc2fb05",
+    "kernel": false,
+    "harness": true,
+    "reason": "the measuring harness and the page: written and corrected after the run, which is what they are for. They produce no claim of their own; every figure they show is re-derived in the browser from the recorded files."
+   },
+   {
+    "file": "scripts/seal-diff.mjs",
+    "state": "changed",
+    "sealed": "8548aa2c70301e585c7a2e01f5af272dc3e5cacfb48f5b86aa3fe761158e0902",
+    "now": "d39e5f5480d798cbc2d75c08c744da1b93e9f2f4c0389933245443880b51b3d0",
+    "kernel": false,
+    "harness": true,
+    "reason": "the measuring harness and the page: written and corrected after the run, which is what they are for. They produce no claim of their own; every figure they show is re-derived in the browser from the recorded files."
+   }
+  ]
+ },
  "unchanged": 6,
  "changedCount": 2,
  "kernelsChanged": [],
@@ -54,10 +118,20 @@
    "effect": "The bar stayed where it was sealed. The endpoint comparison (5.46% mean) is published beside the correct one (2.92% mean) rather than dropped."
   },
   {
+   "what": "the depth curve was read against every denominator, not only the sealed one",
+   "detail": "a challenge held that dividing by answers was the wrong ruler, because a question costs 9 replies at depth 0 and 36 at depth 3, and that per reply the curve is flat. The arithmetic is right. The reading is not: the figure was always per 1,000 ANSWERED QUESTIONS - the same 120 questions over the same 10,038 notes at every depth - so the delivered task is held fixed and the extra replies are cost, not work. The sealed ruler was kept and all three published: per answer 1.5533, per reply 0.9892, per leaf 0.1726.",
+   "effect": "NEITHER WAY, and the result is stronger for it. The window sealed first was 0.498 to 0.738; no ruler lands inside it, and none does on the fully-populated depths alone either. The refutation does not depend on the choice of ruler."
+  },
+  {
+   "what": "depth 3 was found to be unfair ground, and is now named as such",
+   "detail": "the same challenge pointed at a number already in data/fold.json: at depth 3 only 4,791 of 5,832 leaves hold any corpus, 1.72 notes each, so that depth is partly measuring the cost of addressing empty air. fairness() now reads the share for every depth and the fully-populated depths are reported on their own.",
+   "effect": "STRICTER, and the refutation survives it. Depths 0, 1 and 2 are fully populated, 1.000 each. On those alone the steps are 1.6362 and 1.4202, a mean of 1.5282 - still far above the window. The prediction fails on perfectly fair ground."
+  },
+  {
    "what": "a longer secondary measurement was run",
    "detail": "a --repeat flag was added to the runner so the same sealed corpus and the same sealed questions could be put through the cube eight times over, making the work phase long against the setup.",
    "effect": "It is a SECONDARY figure and is labelled so everywhere. The sealed primary figure and every sealed verdict stand unchanged, E2 and E3 red included."
   }
  ],
- "statement": "The claims, the tolerances, the corpus, the quiz and the cube topology are exactly as sealed. No bar was moved after a number was seen: the one verdict that changed after the numbers were seen went from a false pass to a red."
+ "statement": "The claims, the tolerances, the corpus, the quiz and the cube topology are exactly as sealed, in both rounds. No bar was moved after a number was seen: the one verdict that changed after the numbers were seen went from a false pass to a red, and the one ruler that was challenged was kept and published beside the two it was challenged with."
 }

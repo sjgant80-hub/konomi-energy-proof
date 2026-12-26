@@ -88,6 +88,62 @@ energy read from the card's own power sensor at 5 Hz and integrated. Its first r
 included reading the model into the card; the published figure is the warm one, which is the figure that favours
 the rented side.
 
+## Round 2 — energy against fold depth, predicted before the run and refuted by it
+
+Written down in [CLAIMS-r2.md](CLAIMS-r2.md) and frozen in [SEAL-r2.json](SEAL-r2.json) at
+2026-12-26 05:30 UTC, before any work-phase number existed: fold the mesh deeper and energy per
+answer falls at a steady ratio near **0.618**, window 0.498 to 0.738.
+
+| depth | leaves | holding corpus | notes each | replies / question | Wh / 1,000 answers | right |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 8 | 8 | 1254.75 | 9 | **0.1410** ±0.0337 | 15.0% |
+| 1 | 72 | 72 | 139.42 | 18 | **0.2307** ±0.0386 | 6.3% |
+| 2 | 648 | 648 | 15.49 | 27 | **0.3276** ±0.0287 | 7.5% |
+| 3 | 5,832 | 4,791 | 1.72 | 36 | **0.5254** ±0.0516 | 6.3% |
+
+**It rose at every fold:** 1.6362 · 1.4202 · 1.6036 — a mean step of
+**1.5533×** where 0.618 was predicted. The same 10,038 notes and the same
+120 questions at every depth, 3 repeats of the whole ladder.
+
+**Why, measured rather than argued.** Each fold adds one routing level, so a question costs
+9 replies at depth 0 and 36 at depth 3, while the cost of one reply barely
+moves: 0.01380 ± 0.00162 Wh per 1,000 **replies**. A reply is paid mostly in
+fixed overhead, so the saving from each node holding a ninth as much never arrives.
+
+**What folding did buy.** 729× the nodes on the same machine, 8 to
+5,832 leaves, for 3.73× the energy per answer. More mesh in the same box is real
+and measured. Cheaper answers are not.
+
+**Weaker than a plain failure.** F3, sealed before the run, says a depth losing more than 5 points of recall
+cannot lend its energy figure to the prediction. Every deeper fold did, so on its own sealed terms the prediction is
+**not tested** here — and the raw figures are published anyway and move the other way.
+
+### Does the answer depend on how the work was counted? No.
+
+A reading of this run held the curve had been divided by the wrong quantity, because a question costs
+9 replies at depth 0 and 36 at depth 3, and that per reply the curve is flat. The arithmetic is right.
+The figure is per 1,000 **answered questions** — the same 120 questions over the same 10,038 notes at every
+depth — so the delivered task is held fixed and the extra replies are cost, not work. The sealed ruler was kept and
+all three are published, because a result that survives every ruler beats one that needs the right ruler.
+
+| ruler | step by step | mean step | window 0.498–0.738 | fully-populated depths only |
+| --- | --- | --- | --- | --- |
+| per answer | 1.6362 · 1.4202 · 1.6036 | **1.5533×** | **outside** | 1.5282× **outside** |
+| per reply | 0.8181 · 0.9468 · 1.2027 | **0.9892×** | **outside** | 0.8825× **outside** |
+| per leaf | 0.1818 · 0.1578 · 0.1782 | **0.1726×** | **outside** | 0.1698× **outside** |
+
+**No ruler lands inside the window declared before the run.** Per reply the curve is flat, and flat is not a fall.
+Per leaf it falls far faster than 0.618, which is what dividing by a count that grows nine-fold a step does to any mesh.
+
+The same reading also found depth 3 is not fair ground: only
+4,791 of its
+5,832 leaves hold any corpus, so it is partly measuring the cost of addressing
+empty air. Depths 0, 1, 2 are fully populated. On those alone the mean step is
+**1.5282×**. The prediction fails on perfectly fair ground too.
+
+**F4, and it governs every energy claim made on this machine.** Twelve verified busy processes move the package by
+-0.13 W. The part is at its sustained 15.1 W limit, so work here is paid in **time**, not in extra watts.
+
 ## What changed after the seal
 
 2.92% is not a number that moved. The claims, the tolerances, the corpus, the quiz and the cube

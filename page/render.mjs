@@ -3,6 +3,7 @@
 // served and what their browser works out are never two different things.
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }) : '\u2014');
+const list = (a) => (a.length < 2 ? String(a[0] ?? '') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 const sig = (x) => (!Number.isFinite(x) ? '\u2014' : x >= 100 ? fmt(x, 0) : x >= 10 ? fmt(x, 1) : x >= 1 ? fmt(x, 2) : fmt(x, 4));
 const ratio = (a, b) => (Number.isFinite(a) && Number.isFinite(b) && b !== 0 ? a / b : NaN);
 
@@ -98,7 +99,9 @@ export function facetText(R, D) {
 /** foldHtml(D) — round 2's headline: the curve, short, with the reasoning one click away. */
 export function foldHtml(D) {
   if (!D || !Array.isArray(D.curve) || !D.curve.length) return '<p>Sealing now.</p>';
-  const rows = D.curve.map((c) => `<tr><td class="n">${c.depth}</td><td class="n">${fmt(c.leaves, 0)}</td>`
+  const rows = D.curve.map((c) => `<tr><td class="n">${c.depth}</td>`
+    + `<td class="n">${fmt(c.leaves, 0)}`
+    + (c.leavesHolding === c.leaves ? '' : `<span class="sub">${fmt(c.leavesHolding, 0)} holding</span>`) + `</td>`
     + `<td class="n">${fmt(c.notesPerLeaf, 1)}</td><td class="n">${fmt(c.repliesPerQuestion, 0)}</td>`
     + `<td class="n">${sig(c.whPerThousand)}</td><td class="n">\u00b1${sig(c.sd)}</td>`
     + `<td class="n">${fmt(c.recall * 100, 1)}%</td></tr>`).join('');
@@ -107,16 +110,54 @@ export function foldHtml(D) {
   return `<p>Written down before the run: fold the mesh deeper and energy per answer falls, at a steady ratio near <b>${D.prediction.target}</b>. <b class="fail">It did not.</b></p>`
     + `<table class="m"><thead><tr><th>depth</th><th>leaves</th><th>notes each</th><th>replies / question</th><th>Wh / 1,000</th><th>spread</th><th>right</th></tr></thead><tbody>${rows}</tbody></table>`
     + `<p>It rose at every fold: ${steps}. A mean step of <b>${sig(D.F2.raw.meanRatio)}\u00d7</b> where ${D.prediction.target} was predicted.</p>`
-    + `<p>${D.repeats} repeats of the whole ladder, the same corpus and the same ${D.questions} questions at every depth.</p>`
+    + `<p>${D.repeats} repeats, the same corpus and the same ${D.questions} questions at every depth.</p>`
     + `<details class="honest"><summary>Why it rose, what folding did buy, and why this run cannot even test the prediction</summary><div class="in">`
     + `<p><b>Why, measured rather than argued.</b> Each fold adds one routing level. A question costs ${D.curve[0].repliesPerQuestion} replies at depth ${D.curve[0].depth} and ${fmt(last.repliesPerQuestion, 0)} at depth ${last.depth}.</p>`
-    + `<p>The cost of one reply barely moves: ${sig(D.bought.whPerReplyFlat.mean)} \u00b1 ${sig(D.bought.whPerReplyFlat.sd)} Wh per 1,000. A reply is paid mostly in fixed overhead.</p>`
+    + `<p>The cost of one reply barely moves: ${sig(D.bought.whPerReplyFlat.mean)} \u00b1 ${sig(D.bought.whPerReplyFlat.sd)} Wh per 1,000 replies. A reply is paid mostly in fixed overhead.</p>`
     + `<p>So the saving from each node holding a ninth as much never arrives, and the extra level is paid in full.</p>`
     + `<p><b>What folding did buy.</b> ${fmt(D.bought.capacityTimes, 0)}\u00d7 the nodes on the same machine, ${D.bought.leavesFrom} to ${fmt(D.bought.leavesTo, 0)} leaves, for ${sig(D.bought.energyPerAnswerTimes)}\u00d7 the energy per answer.</p>`
     + `<p>More mesh in the same box is real and measured. Cheaper answers are not.</p>`
     + `<p><b>Weaker than a plain failure.</b> A rule sealed before the run says a depth losing more than ${D.F3.maxDropPoints} points of recall cannot lend its energy figure to the prediction. Every deeper fold did.</p>`
     + `<p>So on its own sealed terms the prediction is <b>not tested</b> here, and the raw figures move the other way. The next round must make the routing hold its accuracy before the curve means anything.</p>`
-    + `</div></details>`;
+    + `</div></details>`
+    + rulersHtml(D);
+}
+
+/** rulersHtml(D) — the one measured curve read against every denominator, after a challenge that it had been
+ *  divided by the wrong one. Every figure comes from D.rulers, which the kernel derives from the recorded run. */
+export function rulersHtml(D) {
+  const R = D && D.rulers;
+  if (!R || !Array.isArray(R.rulers)) return '';
+  const name = { answers: 'per answer', replies: 'per reply', leaves: 'per leaf' };
+  const note = { answers: 'the sealed ruler \u2014 the same questions over the same corpus at every depth',
+    replies: "divides by the mesh's own internal messages", leaves: 'divides by the node count' };
+  const first = D.curve[0], last = D.curve[D.curve.length - 1];
+  const unfair = R.fairness.filter((f) => !f.counts);
+  const byName = Object.fromEntries(R.rulers.map((r) => [r.name, r]));
+  const rows = R.rulers.map((r) => `<tr><td><b>${name[r.name] || r.name}</b><br><span class="sub">${esc(note[r.name] || '')}</span></td>`
+    + `<td class="n">${r.steps.map((s) => fmt(s.ratio, 4)).join(' \u00b7 ')}</td>`
+    + `<td class="n"><b>${fmt(r.meanRatio, 4)}\u00d7</b></td>`
+    + `<td class="n"><span class="tag ${r.withinWindow ? 'cy' : 'rd'}">${r.withinWindow ? 'inside' : 'outside'}</span></td></tr>`).join('');
+  let out = `<details class="honest"><summary>Whether this answer depends on how the work was counted</summary><div class="in">`
+    + `<p>A reading of this run held that the curve was divided by the wrong thing: a question costs ${fmt(first.repliesPerQuestion, 0)} replies at depth ${first.depth} and ${fmt(last.repliesPerQuestion, 0)} at depth ${last.depth}, so dividing by answers charges the deeper folds for work they did. The arithmetic is right.</p>`
+    + `<p>The ruler was kept, and here is why. The figure is per 1,000 <b>answered questions</b>: the same ${D.questions} questions over the same ${fmt(D.corpus.notes, 0)} notes at every depth. The delivered task never changes.</p>`
+    + `<p>A design needing four times the internal messages to answer the same question has spent four times as much. Dividing by those messages charges the reader for the machinery and calls it work.</p>`
+    + `<p>So all three readings are published. A result that survives every ruler is worth more than one that needs the right ruler.</p>`
+    + `<table class="m"><thead><tr><th>ruler</th><th>step by step</th><th>mean step</th><th>window ${D.prediction.window[0]}\u2013${D.prediction.window[1]}</th></tr></thead><tbody>${rows}</tbody></table>`
+    + `<p><b>No ruler lands inside the window declared before the run.</b> Per reply the curve is flat, and flat is not a fall. Per leaf it falls far faster than ${D.prediction.target}, which is what dividing by a count that grows nine-fold a step does to any mesh.</p>`;
+  const pr = D.curve.map((c) => ({ d: c.depth, v: c.whPerThousand / c.repliesPerQuestion }));
+  const low = pr.reduce((a, b) => (b.v < a.v ? b : a));
+  if (low.d !== pr[pr.length - 1].d) {
+    out += `<p><b>And flat describes the mean, not the shape.</b> A reply costs ${sig(pr[0].v * 1000)} at depth ${pr[0].d}, falls to ${sig(low.v * 1000)} at depth ${low.d}, then rises to ${sig(pr[pr.length - 1].v * 1000)} at depth ${pr[pr.length - 1].d}, in millionths of a watt-hour.</p>`
+      + `<p>A probe costs more at the deepest fold than at the one above it, though its node holds nine times less. That upturn lands exactly where the corpus runs out.</p>`;
+  }
+  if (unfair.length) {
+    const u = unfair[0], fair = byName.answers && byName.answers.fair;
+    const urow = D.curve.find((c) => c.depth === u.depth);
+    out += `<p><b>Fair ground.</b> The same reading found depth ${u.depth} is not fair ground: only ${fmt(u.holding, 0)} of its ${fmt(u.leaves, 0)} leaves hold any corpus, ${fmt(urow.notesPerLeaf, 2)} notes each, so it is partly measuring the cost of addressing empty air.</p>`;
+    if (fair) out += `<p>Depths ${list(fair.depths)} are fully populated. On those alone the steps are ${fair.steps.map((s) => fmt(s.ratio, 4)).join(' and ')}, a mean of <b>${fmt(fair.meanRatio, 4)}\u00d7</b>. <b class="fail">The prediction fails on perfectly fair ground too.</b></p>`;
+  }
+  return out + `</div></details>`;
 }
 
 /** foldClaimsHtml(D) — F1 to F5, judged against the bars sealed before the run */

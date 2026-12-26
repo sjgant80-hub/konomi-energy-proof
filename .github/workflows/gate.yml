@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - name: the kernels' own tests
-        run: node --test test/cube.test.mjs test/energy.test.mjs test/receipt.test.mjs test/organs.test.mjs
+        run: node --test test/cube.test.mjs test/energy.test.mjs test/receipt.test.mjs test/fold.test.mjs test/organs.test.mjs
       - name: the page is built and holds to the house standard
         run: node scripts/make-page.mjs && node --test test/page.test.mjs
       - name: every figure on the page comes from the recorded run
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kernel: ['kernel/cube.mjs', 'kernel/energy.mjs', 'kernel/receipt.mjs']
+        kernel: ['kernel/cube.mjs', 'kernel/energy.mjs', 'kernel/receipt.mjs', 'kernel/fold.mjs']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

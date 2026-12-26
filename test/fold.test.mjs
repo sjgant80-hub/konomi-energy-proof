@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BRANCH, leaves, nodes, repliesPerQuestion, notesPerLeaf, path, leafOf, descend, ratios, verdict } from '../kernel/fold.mjs';
+import { BRANCH, leaves, nodes, repliesPerQuestion, notesPerLeaf, path, leafOf, descend, ratios, verdict, fairness, rulers } from '../kernel/fold.mjs';
 
 test('the ladder is the one the fold defines: 8, 72, 648, 5832 leaves', () => {
   assert.equal(BRANCH, 9);
@@ -188,4 +188,124 @@ test('a curve with a hole in it is no curve, whichever end the hole is at', () =
   assert.equal(ratios([{ depth: 0, whPerThousand: 0 }, next]), null, 'nothing cannot be divided into');
   assert.ok(ratios([good, { depth: 1, whPerThousand: 0 }]) !== null, 'but a later zero is a real reading');
   assert.equal(ratios([good, next])[0].ratio, 0.5);
+});
+
+// ---- the fairness gate: a depth whose leaves are not all holding corpus is measuring empty air ----------------
+test('fairness is the share of leaves actually holding corpus, and refuses a reading it cannot make', () => {
+  assert.equal(fairness({ leaves: 8, leavesHolding: 8 }), 1);
+  assert.equal(fairness({ leaves: 5832, leavesHolding: 4791 }), 4791 / 5832);
+  assert.equal(fairness({ leaves: 8, leavesHolding: 0 }), 0, 'a fold holding nothing is a real reading of zero');
+  for (const bad of [null, undefined, {}, { leaves: 8 }, { leavesHolding: 8 },
+    { leaves: 0, leavesHolding: 0 }, { leaves: -8, leavesHolding: 1 },
+    { leaves: 8, leavesHolding: 9 }, { leaves: 8, leavesHolding: -1 },
+    { leaves: 8, leavesHolding: NaN }, { leaves: NaN, leavesHolding: 8 }]) {
+    assert.equal(fairness(bad), null, `must refuse ${JSON.stringify(bad)}`);
+  }
+});
+
+const CURVE = [
+  { depth: 0, leaves: 8, leavesHolding: 8, repliesPerQuestion: 9, whPerThousand: 0.14099556944166666 },
+  { depth: 1, leaves: 72, leavesHolding: 72, repliesPerQuestion: 18, whPerThousand: 0.23070378858055554 },
+  { depth: 2, leaves: 648, leavesHolding: 648, repliesPerQuestion: 27, whPerThousand: 0.32763773070833335 },
+  { depth: 3, leaves: 5832, leavesHolding: 4791, repliesPerQuestion: 36, whPerThousand: 0.5253975655888888 },
+];
+
+test('rulers reads the one measured curve against every denominator it could be divided by', () => {
+  const r = rulers(CURVE, 0.618, 0.12);
+  assert.equal(r.sealedRuler, 'answers', 'the sealed ruler is named, so swapping it cannot pass unnoticed');
+  assert.deepEqual(r.rulers.map((x) => x.name), ['answers', 'replies', 'leaves']);
+  const by = Object.fromEntries(r.rulers.map((x) => [x.name, x]));
+  // per answer: the delivered task is identical at every depth, so this is the cost of the same work
+  assert.ok(Math.abs(by.answers.meanRatio - 1.5533) < 1e-3, `per answer ${by.answers.meanRatio}`);
+  // per reply: dividing by the mesh's own internal messages flattens it, and it is still not a fall
+  assert.ok(Math.abs(by.replies.meanRatio - 0.9892) < 1e-3, `per reply ${by.replies.meanRatio}`);
+  assert.equal(by.replies.falls, false, 'flat is not a fall');
+  // per leaf: dividing by the node count makes any mesh look efficient by growing it
+  assert.ok(Math.abs(by.leaves.meanRatio - 0.1726) < 1e-3, `per leaf ${by.leaves.meanRatio}`);
+  assert.equal(by.leaves.falls, true, 'it does fall, because the denominator grew nine-fold a step');
+});
+
+test('the prediction fails under every ruler, so the result does not depend on the choice', () => {
+  const r = rulers(CURVE, 0.618, 0.12);
+  assert.equal(r.anyWithinWindow, false);
+  for (const x of r.rulers) {
+    assert.equal(x.withinWindow, false, `${x.name} must sit outside 0.498..0.738, mean ${x.meanRatio}`);
+    assert.equal(x.fair.withinWindow, false, `${x.name} on fully-populated ground too, mean ${x.fair.meanRatio}`);
+  }
+});
+
+test('only the fully-populated depths count as fair ground, and the refutation survives there alone', () => {
+  const r = rulers(CURVE, 0.618, 0.12);
+  assert.deepEqual(r.fullyPopulated, [0, 1, 2], 'depth 3 has 1,041 empty leaves');
+  assert.deepEqual(r.fairness.map((f) => f.counts), [true, true, true, false]);
+  assert.equal(r.fairness[3].share, 4791 / 5832);
+  const by = Object.fromEntries(r.rulers.map((x) => [x.name, x]));
+  assert.deepEqual(by.answers.fair.depths, [0, 1, 2]);
+  assert.equal(by.answers.fair.steps.length, 2, 'two steps across three fair depths');
+  assert.ok(Math.abs(by.answers.fair.meanRatio - 1.5282) < 1e-3, `fair per answer ${by.answers.fair.meanRatio}`);
+  assert.equal(by.answers.fair.falls, false, 'it rises on perfectly fair ground as well');
+});
+
+test('rulers refuses any curve it cannot honestly divide, rather than returning a number', () => {
+  assert.equal(rulers(CURVE.slice(0, 1), 0.618, 0.12), null, 'one point is no curve');
+  assert.equal(rulers(null, 0.618, 0.12), null);
+  assert.equal(rulers(undefined, 0.618, 0.12), null);
+  assert.equal(rulers(CURVE, NaN, 0.12), null, 'no target is no prediction to judge');
+  assert.equal(rulers(CURVE, 0.618, NaN), null);
+  assert.equal(rulers(CURVE, 0.618, -0.1), null, 'a negative tolerance is no window');
+  // every bad field, at every position, and the LAST position especially: a trailing zero is the one place a
+  // ratio can still be computed from nonsense, so a guard that only covers the middle is no guard
+  for (const at of [0, 2, CURVE.length - 1]) {
+    const hole = (k, v) => CURVE.map((c, i) => (i === at ? { ...c, [k]: v } : c));
+    for (const [k, v] of [['whPerThousand', 0], ['whPerThousand', NaN], ['whPerThousand', -1],
+      ['whPerThousand', undefined], ['leaves', 0], ['leaves', NaN], ['leaves', -8],
+      ['repliesPerQuestion', 0], ['repliesPerQuestion', NaN], ['repliesPerQuestion', -9],
+      ['repliesPerQuestion', undefined], ['leavesHolding', NaN], ['leavesHolding', undefined]]) {
+      assert.equal(rulers(hole(k, v), 0.618, 0.12), null, `must refuse ${k}=${v} at position ${at}`);
+    }
+    assert.equal(rulers(CURVE.map((c, i) => (i === at ? null : c)), 0.618, 0.12), null,
+      `a missing row at position ${at} must be refused, not thrown over`);
+  }
+  assert.equal(rulers([{ ...CURVE[0] }, { ...CURVE[1], leavesHolding: 73 }], 0.618, 0.12), null,
+    'more leaves holding than there are leaves is not a reading');
+});
+
+test('two points are a curve, and a zero-width window is a window', () => {
+  const two = CURVE.slice(0, 2);
+  const r = rulers(two, 0.618, 0.12);
+  assert.ok(r, 'exactly two depths must be read, not refused for being short');
+  assert.equal(r.rulers[0].steps.length, 1);
+  assert.ok(Math.abs(r.rulers[0].meanRatio - 1.6362) < 1e-3);
+  assert.deepEqual(r.fullyPopulated, [0, 1]);
+  assert.ok(r.rulers[0].fair, 'two fully-populated depths are enough fair ground to read');
+
+  const m = rulers(CURVE, 0.618, 0.12).rulers[0].meanRatio;
+  const exact = rulers(CURVE, m, 0);
+  assert.ok(exact, 'a tolerance of zero is a real window, not a missing one');
+  assert.equal(exact.rulers[0].withinWindow, true, 'the mean step sits exactly on that target');
+  assert.equal(rulers(CURVE, m - 1e-9, 0).rulers[0].withinWindow, false, 'and a hair off it does not');
+});
+
+test('fair ground needs two fully-populated depths, and exactly two is enough', () => {
+  const twoFair = CURVE.map((c, i) => (i >= 2 ? { ...c, leavesHolding: c.leaves - 1 } : c));
+  const r = rulers(twoFair, 0.618, 0.12);
+  assert.deepEqual(r.fullyPopulated, [0, 1], 'only depths 0 and 1 are full here');
+  for (const x of r.rulers) {
+    assert.ok(x.fair, `${x.name} must read the two fair depths rather than give up`);
+    assert.equal(x.fair.steps.length, 1);
+  }
+  assert.ok(Math.abs(r.rulers[0].fair.meanRatio - 1.6362) < 1e-3);
+
+  const oneFair = CURVE.map((c, i) => (i >= 1 ? { ...c, leavesHolding: c.leaves - 1 } : c));
+  const r1 = rulers(oneFair, 0.618, 0.12);
+  assert.deepEqual(r1.fullyPopulated, [0]);
+  for (const x of r1.rulers) assert.equal(x.fair, null, `${x.name}: one depth is no curve, and none is invented`);
+});
+
+test('with fewer than two fully-populated depths there is no fair ground, and none is invented', () => {
+  const thin = [{ ...CURVE[0], leavesHolding: 7 }, { ...CURVE[1], leavesHolding: 70 }, CURVE[2]];
+  const r = rulers(thin, 0.618, 0.12);
+  assert.deepEqual(r.fullyPopulated, [2]);
+  for (const x of r.rulers) assert.equal(x.fair, null, `${x.name} must report no fair ground, not a guess`);
+  assert.ok(Number.isFinite(r.rulers[0].meanRatio), 'the raw reading is still made');
 });

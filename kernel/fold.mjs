@@ -111,3 +111,54 @@ export function verdict(curve, target, tol) {
   return { H1: falls, H2: within, steps: rs, meanRatio: mean, target, tol,
     meanWithin: Math.abs(mean - target) <= tol };
 }
+/** fairness(row) → the share of a depth's leaves that actually hold corpus.
+ *  Below 1 the depth is partly measuring the cost of addressing empty air, so it cannot carry the prediction. */
+export function fairness(row) {
+  if (!row || !Number.isFinite(row.leaves) || row.leaves <= 0) return null;
+  if (!Number.isFinite(row.leavesHolding) || row.leavesHolding < 0 || row.leavesHolding > row.leaves) return null;
+  return row.leavesHolding / row.leaves;
+}
+
+/** rulers(curve, target, tol) → the same measured curve read against each denominator it could be divided by, and
+ *  against the fully-populated depths alone.
+ *
+ *  'answers' is the denominator the prediction was sealed against, and the only one that holds the delivered task
+ *  fixed: the same questions over the same corpus at every depth. 'replies' divides by the mesh's own internal
+ *  messages, so a design that needs more of them to answer the same question reads as cheaper. 'leaves' divides by
+ *  the node count, so any mesh is made arbitrarily efficient by growing it. Both are reported because a result that
+ *  survives every ruler is worth more than one that needs the right ruler.
+ *
+ *  Pure arithmetic over numbers already measured: it re-reads the run, it does not re-run it. */
+export function rulers(curve, target, tol) {
+  if (!Array.isArray(curve)) return null;
+  // One test a field. `> 0` rejects a missing, unreadable, zero or negative reading in a single comparison, and a
+  // negative count would otherwise divide into a perfectly finite number and pass for a measurement. Everything
+  // else a bad curve can be is refused downstream, by fairness() on the leaf counts and by ratios() on the rest,
+  // so it is not guarded twice here: a guard that can never be the one to refuse is dead code.
+  // One check a line, deliberately: witness signs a baseline entry by the code line, truncated, so two guards
+  // sharing a line also share a signature and exempting one would quietly exempt the other.
+  for (const c of curve) {
+    if (!c || !(c.whPerThousand > 0)) return null;
+    if (!(c.repliesPerQuestion > 0)) return null;
+  }
+  const share = curve.map(fairness);
+  if (share.some((s) => s === null)) return null;
+  const populated = curve.filter((c, i) => share[i] === 1);
+  const read = (name, div) => {
+    const as = (rows) => rows.map((c) => ({ depth: c.depth, whPerThousand: c.whPerThousand / div(c) }));
+    const all = verdict(as(curve), target, tol);
+    if (!all) return null;
+    const onFair = populated.length >= 2 ? verdict(as(populated), target, tol) : null;
+    return { name, steps: all.steps, meanRatio: all.meanRatio, falls: all.H1, withinWindow: all.meanWithin,
+      everyStepWithin: all.H2,
+      fair: onFair ? { depths: populated.map((c) => c.depth), steps: onFair.steps, meanRatio: onFair.meanRatio,
+        falls: onFair.H1, withinWindow: onFair.meanWithin } : null };
+  };
+  const out = [read('answers', () => 1), read('replies', (c) => c.repliesPerQuestion), read('leaves', (c) => c.leaves)];
+  if (out.some((r) => r === null)) return null;
+  return { sealedRuler: 'answers', target, tol,
+    fairness: curve.map((c, i) => ({ depth: c.depth, leaves: c.leaves, holding: c.leavesHolding,
+      share: share[i], counts: share[i] === 1 })),
+    fullyPopulated: populated.map((c) => c.depth),
+    rulers: out, anyWithinWindow: out.some((r) => r.withinWindow) };
+}
