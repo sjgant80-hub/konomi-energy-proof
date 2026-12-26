@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—');
 const sig = (x) => (!Number.isFinite(x) ? '—' : x >= 100 ? fmt(x, 0) : x >= 10 ? fmt(x, 1) : x >= 1 ? fmt(x, 2) : fmt(x, 4));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-let R = null, crystal = null;
+let R = null, FOLD = null, crystal = null;
 
 function drawCube() {
   const svg = $('cubeDiagram'); if (!svg) return;
@@ -59,7 +59,7 @@ function calc() {
 
 function render() {
   const m = R.modes.omega, g = R.ratio, e4 = R.E4;
-  $('facet').textContent = RENDER.facetText(R);
+  $('facet').textContent = RENDER.facetText(R, FOLD);
   $('receipts').innerHTML = RENDER.receiptsHtml(R);
   $('claimStack').innerHTML = RENDER.claimStackHtml(R);
   const L = R.E5.ladder;
@@ -67,7 +67,7 @@ function render() {
     ['Each corner holds an eighth', `This run dealt ${R.modes.omega.units ? '' : ''}the notes to eight corners by a hash, so each held only its own share. Asked alone, a corner found the right note ${fmt(R.modes.alone.recall * 100, 1)}% of the time — it cannot see the other seven eighths.`],
     ['Without a centre, the corners talk round the cube', `Each corner passes what it holds to the three corners one bit away. One round reaches ${fmt(L[0].recall * 100, 1)}%, two rounds ${fmt(L[1].recall * 100, 1)}%, three rounds ${fmt(L[2].recall * 100, 1)}% — three rounds is where every corner has heard from every corner.`],
     ['With a centre, it takes one hop', `The ninth node reads all eight messages at once and gets ${fmt(R.modes.omega.recall * 100, 1)}% — the same answer the ring needs three rounds for, on ${sig(R.E3.wireRatio)}\u00d7 fewer messages and ${sig(R.E3.energyRatio)}\u00d7 less current.`],
-    ['The whole thing is measured, not reasoned', `Energy comes from the processor's own counters, read once before and once after each run, so the meter puts no load on what it measures. ${R.E1.n} runs, ${R.modes.omega.repeats} repeats a mode.`],
+    ['The whole thing is measured, not reasoned', `Energy comes from the processor's own counters, so the meter puts no load on what it measures. ${R.modes.omega.repeats} repeats a mode.`],
   ].map(([a, b], i) => `<div class="srow"><div class="d">${i + 1}</div><div class="nm"><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
 
   $('blueprintStack').innerHTML = [
@@ -82,9 +82,9 @@ function render() {
   $('adoptStack').innerHTML = [
     ['You already own the machine', `The work in this run ran on one ordinary laptop processor while it was doing other things. It drew ${sig(R.E2.aboveIdleWhPerThousand)} Wh per 1,000 answers above what the machine was already using.`],
     ['Your material does not leave', 'Each node holds only its own share, on your own hardware. Nothing in this run left the device it ran on, and nothing on this page is sent anywhere.'],
-    ['It gets cheaper as you grow', `A corner answers from its own share, so adding corners adds capacity without adding a bigger machine. The centre still reads them in one hop, however many there are.`],
+    ['It gets cheaper as you grow', `A corner answers from its own share, so adding corners adds capacity without a bigger machine.`],
     ['Roll it out a department at a time', 'Start with one bounded job — classifying documents, triaging a mailbox, grounding a transcript. Measure it with this method. Keep the receipt. Then take the next job.'],
-    ['What to ask us for', 'The measurement run on your own workload and your own machines, with the receipt and the gate, so the figure is yours and not ours.'],
+    ['What to ask us for', 'The measurement run on your own workload and machines, so the figure is yours and not ours.'],
   ].map(([a, b], i) => `<div class="srow"><div class="d">${i + 1}</div><div class="nm"><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
 
   $('methodIn').innerHTML = [
@@ -96,6 +96,7 @@ function render() {
   ].join('');
 
   $('againstIn').innerHTML = RENDER.againstUsHtml(R);
+  if (FOLD) { $('foldIn').innerHTML = RENDER.foldHtml(FOLD); $('foldClaims').innerHTML = RENDER.foldClaimsHtml(FOLD); }
   $('exclIn').innerHTML = [
     '<p><b>Memory.</b> This processor does not wire up its memory-energy counter, so memory is outside the figure on the owned side.</p>',
     '<p><b>The rest of the machine.</b> The figure is the processor package: not the screen, the disk, the fans or the power supply. The rented figure is the GPU board, not its host or the building.</p>',
@@ -164,6 +165,7 @@ const ready = (async function boot() {
   drawCube();
   try {
     R = await (await fetch('data/result.json', { cache: 'no-store' })).json();
+    try { FOLD = await (await fetch('data/fold.json', { cache: 'no-store' })).json(); } catch { FOLD = null; }
   } catch (err) {
     $('facet').textContent = 'The recorded run is not on this page yet.';
     return;
@@ -172,11 +174,12 @@ const ready = (async function boot() {
   for (const id of ['docs', 'tariff']) $(id).addEventListener('input', calc);
   $('exportBtn').addEventListener('click', exportReceipt);
   $('rejudge').addEventListener('click', rejudge);
-  const keys = Object.keys(R.verdicts);
+  const keys = [...Object.keys(FOLD ? FOLD.verdicts : {}), ...Object.keys(R.verdicts)];
+  const allV = { ...(FOLD ? FOLD.verdicts : {}), ...R.verdicts };
   crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (crystal) {
-    crystal.setFaces(Array.from({ length: 32 }, (_, i) => (keys[i] ? (R.verdicts[keys[i]] ? 1 : 3) : 0)));
-    crystal.onHover((i) => { const k = keys[i]; if (k) $('facet').textContent = `${k} \u00b7 ${R.verdicts[k] ? 'pass' : 'red, kept'}`; });
+    crystal.setFaces(Array.from({ length: 32 }, (_, i) => (keys[i] ? (allV[keys[i]] === true ? 1 : allV[keys[i]] === null ? 2 : 3) : 0)));
+    crystal.onHover((i) => { const k = keys[i]; if (k) $('facet').textContent = `${k} \u00b7 ${allV[k] === true ? 'pass' : allV[k] === null ? 'not tested' : 'red, kept'}`; });
     HOUSE.bindScroll(crystal, 0.9);
   }
   HOUSE.reveal(document); HOUSE.light(document);

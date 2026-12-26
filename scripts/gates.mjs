@@ -9,12 +9,13 @@ export const GATED = [
   ['kernel/cube.mjs', ['test/cube.test.mjs']],
   ['kernel/energy.mjs', ['test/energy.test.mjs']],
   ['kernel/receipt.mjs', ['test/receipt.test.mjs']],
+  ['kernel/fold.mjs', ['test/fold.test.mjs']],
 ];
 export const NOTHING_TO_MUTATE = {
   'vendor/organs/konomi-mesh/**': 'konomi-mesh and the organs it carries, byte for byte: pinned by SHA-256 in vendor/organs/konomi-mesh/SOURCE.json and held by test/organs.test.mjs; each is mutation-gated in its own repository',
   'vendor/house/**': 'the house kit and its ship gate, byte for byte; gated in house-standard',
   'vendor/light/**': 'LIGHT, byte for byte, pinned by SHA-256; gated in konomi-tongue',
-  'scripts/*.mjs, scripts/*.ps1, scripts/*.py, page/app.js': 'the measuring harness and the page glue: the runners that drive the cube, the meter that reads the counters, the rented-side harness, the analysis and the page build. Not kernels. They are held instead by the sealed run itself (the numbers they produce are re-derived in the browser from the recorded files) and by test/page.test.mjs.',
+  'scripts/*.mjs, scripts/*.ps1, scripts/*.py, page/app.js, page/render.mjs': 'the measuring harness and the page glue: the runners that drive the cube, the meter that reads the counters, the rented-side harness, the analysis and the page build. Not kernels. They are held instead by the sealed run itself (the numbers they produce are re-derived in the browser from the recorded files) and by test/page.test.mjs.',
 };
 
 const args = process.argv.slice(2);

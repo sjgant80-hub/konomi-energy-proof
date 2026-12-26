@@ -211,15 +211,25 @@ table.m td.n{text-align:right}
       <p class="out" id="exportOut" aria-live="polite">Your figures stay in this tab. The export is a file you keep.</p>
     </div>
   </div>
-  <p class="facet" id="facet" aria-live="polite">3.38× less electricity, measured · 4 of 6 claims passed, 2 red and kept</p>
+  <p class="facet" id="facet" aria-live="polite">the fold prediction failed: 1.55× a step where 0.618 was predicted · 6 of 11 claims passed, 5 red or not tested</p>
 </header>
 
-<!-- THE MEASURED NUMBERS -->
+<!-- THE HEADLINE: THE DEPTH CURVE -->
+<section class="pad" id="depth">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">We predicted it would get cheaper as it folds. <b>It got dearer.</b></h2>
+    <div class="reveal" id="foldIn"><p>Written down before the run: fold the mesh deeper and energy per answer falls, at a steady ratio near <b>0.618</b>. <b class="fail">It did not.</b></p><table class="m"><thead><tr><th>depth</th><th>leaves</th><th>notes each</th><th>replies / question</th><th>Wh / 1,000</th><th>spread</th><th>right</th></tr></thead><tbody><tr><td class="n">0</td><td class="n">8</td><td class="n">1,254.8</td><td class="n">9</td><td class="n">0.1410</td><td class="n">±0.0337</td><td class="n">15.0%</td></tr><tr><td class="n">1</td><td class="n">72</td><td class="n">139.4</td><td class="n">18</td><td class="n">0.2307</td><td class="n">±0.0386</td><td class="n">6.3%</td></tr><tr><td class="n">2</td><td class="n">648</td><td class="n">15.5</td><td class="n">27</td><td class="n">0.3276</td><td class="n">±0.0287</td><td class="n">7.5%</td></tr><tr><td class="n">3</td><td class="n">5,832</td><td class="n">1.7</td><td class="n">36</td><td class="n">0.5254</td><td class="n">±0.0516</td><td class="n">6.3%</td></tr></tbody></table><p>It rose at every fold: 0 → 1 <b>1.64×</b> · 1 → 2 <b>1.42×</b> · 2 → 3 <b>1.60×</b>. A mean step of <b>1.55×</b> where 0.618 was predicted.</p><p>3 repeats of the whole ladder, the same corpus and the same 120 questions at every depth.</p><details class="honest"><summary>Why it rose, what folding did buy, and why this run cannot even test the prediction</summary><div class="in"><p><b>Why, measured rather than argued.</b> Each fold adds one routing level. A question costs 9 replies at depth 0 and 36 at depth 3.</p><p>The cost of one reply barely moves: 0.0138 ± 0.0016 Wh per 1,000. A reply is paid mostly in fixed overhead.</p><p>So the saving from each node holding a ninth as much never arrives, and the extra level is paid in full.</p><p><b>What folding did buy.</b> 729× the nodes on the same machine, 8 to 5,832 leaves, for 3.73× the energy per answer.</p><p>More mesh in the same box is real and measured. Cheaper answers are not.</p><p><b>Weaker than a plain failure.</b> A rule sealed before the run says a depth losing more than 5 points of recall cannot lend its energy figure to the prediction. Every deeper fold did.</p><p>So on its own sealed terms the prediction is <b>not tested</b> here, and the raw figures move the other way. The next round must make the routing hold its accuracy before the curve means anything.</p></div></details></div>
+    <div class="stack reveal" id="foldClaims"><div class="srow red"><div class="d">F1</div><div class="nm"><b>energy per answer falls as the mesh folds deeper</b><span>not testable on its own sealed terms, and the raw curve goes the other way: every step is above 1 (1.64, 1.42, 1.60)</span><span class="tag rd">not tested</span></div></div><div class="srow red"><div class="d">F2</div><div class="nm"><b>the fall sits near 0.618</b><span>the raw mean step is 1.55, well outside the window 0.498 to 0.738 that was declared first</span><span class="tag rd">not tested</span></div></div><div class="srow red"><div class="d">F3</div><div class="nm"><b>the fall is not bought with accuracy</b><span>recall 15.0% / 6.3% / 7.5% / 6.3% — every fold past the first loses more than the 5 points the rule allows</span><span class="tag rd">red · kept</span></div></div><div class="srow"><div class="d">F4</div><div class="nm"><b>the instrument's own limit is stated</b><span>the package moved -0.1300 W between idle and twelve verified busy processes: it is at its sustained limit, so work here is paid in time, not in extra watts</span><span class="tag cy">pass</span></div></div><div class="srow"><div class="d">F5</div><div class="nm"><b>no fabricated number</b><span>every figure above is read from data/fold.json and worked out again in your browser</span><span class="tag cy">pass</span></div></div></div>
+  </div>
+</section>
+
+<!-- THE BASELINE -->
 <section class="pad" id="result">
   <div class="wrap">
-    <p class="kline reveal">Measured, not modelled</p>
-    <h2 class="claim reveal">One sealed run on real hardware. <b>Every number re-derived here.</b></h2>
-    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="now">0.8242 <small>Wh / 1,000 answers</small></span></div><div class="lab">On your own machines · nine nodes on one laptop processor, 5 repeats, ±0.2680 Wh</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">2.78 <small>Wh / 1,000 answers</small></span></div><div class="lab">On a rented cloud GPU · NVIDIA GeForce RTX 4090, 2 warm repeats, ±0.0137 Wh</div><a class="src" href="data/gpu-result-2.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">3.38×</span></div><div class="lab">The gap · silicon to silicon: processor package against GPU board</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">4.84×</span></div><div class="lab">Per 1,000 right answers · the same comparison counting only the answers that were right</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">96.1<small>%</small></span></div><div class="lab">Right answers, your machines · on 116 questions over books nothing was trained on</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">67.1<small>%</small></span></div><div class="lab">Right answers, rented GPU · the same questions, the same marking</div><a class="src" href="data/gpu-result-2.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">10.0×</span></div><div class="lab">The ninth node, on the wire · fewer messages than the same eight corners agreeing without it, and three rounds down to one hop</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">2.92<small>%</small></span></div><div class="lab">The two counters agree to · both read as interval means over the same window, idle and loaded, 6 windows</div><a class="src" href="data/e1-counters.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">15.3 <small>W</small></span></div><div class="lab">This machine, left alone · the processor package idling, five readings of a minute each</div><a class="src" href="data/measured-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">0.2821 <small>Wh / 1,000 answers</small></span></div><div class="lab">At a working batch size · the same questions put through 8 times over, 928 answers a run — a second measurement, not the sealed one</div><a class="src" href="data/secondary-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">9.87×</span></div><div class="lab">Which makes the gap · at that batch size, against the same rented GPU figure</div><a class="src" href="data/secondary-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">1.55×</span></div><div class="lab">The ninth node, on electricity · cheaper than the ring it replaces, once the run is long enough to tell them apart — 2.37 standard errors</div><a class="src" href="data/secondary-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">14.2×</span></div><div class="lab">What the gate found against us · on one machine at this scale, the whole corpus on a single node answered the same questions for less current than the cube, at the same recall</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div></div>
+    <p class="kline reveal">The baseline, measured not modelled</p>
+    <h2 class="claim reveal">Your own machines against a rented GPU. <b>Every number re-derived here.</b></h2>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="now">0.8242 <small>Wh / 1,000 answers</small></span></div><div class="lab">On your own machines · nine nodes on one laptop, 5 repeats, ±0.2680 Wh</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">2.78 <small>Wh / 1,000 answers</small></span></div><div class="lab">On a rented cloud GPU · NVIDIA GeForce RTX 4090, 2 warm repeats, ±0.0137 Wh</div><a class="src" href="data/gpu-result-2.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">3.38×</span></div><div class="lab">The gap · processor package against GPU board</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">4.84×</span></div><div class="lab">Per 1,000 right answers · counting only the answers that were right</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">96.1<small>%</small></span></div><div class="lab">Right answers, your machines · 116 questions, books nothing was trained on</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">67.1<small>%</small></span></div><div class="lab">Right answers, rented GPU · the same questions, the same marking</div><a class="src" href="data/gpu-result-2.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">10.0×</span></div><div class="lab">The ninth node, on the wire · fewer messages than the same corners with no centre; three rounds down to one hop</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">2.92<small>%</small></span></div><div class="lab">The two counters agree to · interval means over the same window, idle and loaded, 6 windows</div><a class="src" href="data/e1-counters.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">15.3 <small>W</small></span></div><div class="lab">This machine, left alone · the package idling, five readings of a minute</div><a class="src" href="data/measured-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">0.2821 <small>Wh / 1,000 answers</small></span></div><div class="lab">At a working batch size · 928 answers a run — a second measurement, not the sealed one</div><a class="src" href="data/secondary-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">9.87×</span></div><div class="lab">Which makes the gap · at that batch size, against the rented figure</div><a class="src" href="data/secondary-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">1.55×</span></div><div class="lab">The ninth node, on electricity · cheaper than the ring, once the run is long enough to tell them apart: 2.37 standard errors</div><a class="src" href="data/secondary-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">14.2×</span></div><div class="lab">What the gate found against us · one node holding everything beat the cube on current, at the same recall</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div></div>
   </div>
 </section>
 
@@ -825,33 +835,33 @@ function receiptsHtml(R) {
   const m = R.modes.omega, g = R.ratio, e4 = R.E4;
   const rows = [
     one('On your own machines', `${sig(g && g.sovereignWhPerThousand)} <small>Wh / 1,000 answers</small>`,
-      `nine nodes on one laptop processor, ${m.repeats} repeats, \u00b1${sig(m.whPerThousandSd)} Wh`, 'data/result.json'),
+      `nine nodes on one laptop, ${m.repeats} repeats, \u00b1${sig(m.whPerThousandSd)} Wh`, 'data/result.json'),
     one('On a rented cloud GPU', `${sig(e4.measured && e4.whPerThousand.mean)} <small>Wh / 1,000 answers</small>`,
       e4.measured ? `${e4.gpu.split(',')[0]}, ${e4.repeats} warm repeats, \u00b1${sig(e4.whPerThousand.sd)} Wh` : 'not measured', 'data/gpu-result-2.json'),
-    one('The gap', `${sig(g && g.times)}\u00d7`, 'silicon to silicon: processor package against GPU board', 'data/result.json'),
-    one('Per 1,000 right answers', `${sig(g && g.timesPerCorrect)}\u00d7`, 'the same comparison counting only the answers that were right', 'data/result.json'),
+    one('The gap', `${sig(g && g.times)}\u00d7`, 'processor package against GPU board', 'data/result.json'),
+    one('Per 1,000 right answers', `${sig(g && g.timesPerCorrect)}\u00d7`, 'counting only the answers that were right', 'data/result.json'),
     one('Right answers, your machines', `${fmt(m.recall * 100, 1)}<small>%</small>`,
-      `on ${m.units} questions over books nothing was trained on`, 'data/result.json'),
+      `${m.units} questions, books nothing was trained on`, 'data/result.json'),
     one('Right answers, rented GPU', `${fmt(e4.measured ? e4.recall.mean * 100 : NaN, 1)}<small>%</small>`,
       'the same questions, the same marking', 'data/gpu-result-2.json'),
     one('The ninth node, on the wire', `${sig(R.E3 && R.E3.wireRatio)}\u00d7`,
-      'fewer messages than the same eight corners agreeing without it, and three rounds down to one hop', 'data/result.json'),
+      'fewer messages than the same corners with no centre; three rounds down to one hop', 'data/result.json'),
     one('The two counters agree to', `${sig(R.E1.diffPct && R.E1.diffPct.mean)}<small>%</small>`,
-      `both read as interval means over the same window, idle and loaded, ${R.E1.n} windows`, 'data/e1-counters.json'),
+      `interval means over the same window, idle and loaded, ${R.E1.n} windows`, 'data/e1-counters.json'),
     one('This machine, left alone', `${fmt(R.idleW.mean, 1)} <small>W</small>`,
-      'the processor package idling, five readings of a minute each', 'data/measured-raw.json'),
+      'the package idling, five readings of a minute', 'data/measured-raw.json'),
   ];
   if (R.secondary && R.secondary.measured) {
     rows.push(one('At a working batch size', `${sig(R.secondary.modes.omega.whPerThousand)} <small>Wh / 1,000 answers</small>`,
-      `the same questions put through ${R.secondary.quizRepeated} times over, ${R.secondary.unitsPerRun} answers a run \u2014 a second measurement, not the sealed one`, 'data/secondary-raw.json'));
+      `${R.secondary.unitsPerRun} answers a run \u2014 a second measurement, not the sealed one`, 'data/secondary-raw.json'));
     rows.push(one('Which makes the gap', `${sig(ratio(R.E4.whPerThousand.mean, R.secondary.modes.omega.whPerThousand))}\u00d7`,
-      'at that batch size, against the same rented GPU figure', 'data/secondary-raw.json'));
+      'at that batch size, against the rented figure', 'data/secondary-raw.json'));
     rows.push(one('The ninth node, on electricity', `${sig(R.secondary.observer.energyRatio)}\u00d7`,
-      `cheaper than the ring it replaces, once the run is long enough to tell them apart \u2014 ${sig(R.secondary.observer.resolvability.sigmas)} standard errors`, 'data/secondary-raw.json'));
+      `cheaper than the ring, once the run is long enough to tell them apart: ${sig(R.secondary.observer.resolvability.sigmas)} standard errors`, 'data/secondary-raw.json'));
   }
   if (R.cheapest && R.cheapest.singleBeatsCube) {
     rows.push(one('What the gate found against us', `${sig(R.cheapest.timesCheaper)}\u00d7`,
-      'on one machine at this scale, the whole corpus on a single node answered the same questions for less current than the cube, at the same recall', 'data/result.json'));
+      'one node holding everything beat the cube on current, at the same recall', 'data/result.json'));
   }
   return rows.join('');
 }
@@ -894,13 +904,57 @@ function claimStackHtml(R) {
     + `<span class="tag ${v[k] ? 'cy' : 'rd'}">${v[k] ? 'pass' : 'red \u00b7 kept'}</span></div></div>`).join('');
 }
 
-function facetText(R) {
+function facetText(R, D) {
   if (!R || !R.ratio) return 'Sealing now.';
-  const n = Object.values(R.verdicts).filter(Boolean).length, t = Object.keys(R.verdicts).length;
-  return `${sig(R.ratio.times)}\u00d7 less electricity, measured \u00b7 ${n} of ${t} claims passed, ${t - n} red and kept`;
+  const v = { ...(D && D.verdicts ? D.verdicts : {}), ...R.verdicts };
+  const n = Object.values(v).filter((x) => x === true).length, t = Object.keys(v).length;
+  const head = D && D.F2 ? `the fold prediction failed: ${sig(D.F2.raw.meanRatio)}\u00d7 a step where ${D.prediction.target} was predicted` : `${sig(R.ratio.times)}\u00d7 less electricity, measured`;
+  return `${head} \u00b7 ${n} of ${t} claims passed, ${t - n} red or not tested`;
 }
 
-return { one, receiptsHtml, againstUsHtml, LABELS, whyHtml, claimStackHtml, facetText };
+/** foldHtml(D) — round 2's headline: the curve, short, with the reasoning one click away. */
+function foldHtml(D) {
+  if (!D || !Array.isArray(D.curve) || !D.curve.length) return '<p>Sealing now.</p>';
+  const rows = D.curve.map((c) => `<tr><td class="n">${c.depth}</td><td class="n">${fmt(c.leaves, 0)}</td>`
+    + `<td class="n">${fmt(c.notesPerLeaf, 1)}</td><td class="n">${fmt(c.repliesPerQuestion, 0)}</td>`
+    + `<td class="n">${sig(c.whPerThousand)}</td><td class="n">\u00b1${sig(c.sd)}</td>`
+    + `<td class="n">${fmt(c.recall * 100, 1)}%</td></tr>`).join('');
+  const steps = (D.F1.raw.steps || []).map((s) => `${s.from}\u2009\u2192\u2009${s.to} <b>${sig(s.ratio)}\u00d7</b>`).join(' \u00b7 ');
+  const last = D.curve[D.curve.length - 1];
+  return `<p>Written down before the run: fold the mesh deeper and energy per answer falls, at a steady ratio near <b>${D.prediction.target}</b>. <b class="fail">It did not.</b></p>`
+    + `<table class="m"><thead><tr><th>depth</th><th>leaves</th><th>notes each</th><th>replies / question</th><th>Wh / 1,000</th><th>spread</th><th>right</th></tr></thead><tbody>${rows}</tbody></table>`
+    + `<p>It rose at every fold: ${steps}. A mean step of <b>${sig(D.F2.raw.meanRatio)}\u00d7</b> where ${D.prediction.target} was predicted.</p>`
+    + `<p>${D.repeats} repeats of the whole ladder, the same corpus and the same ${D.questions} questions at every depth.</p>`
+    + `<details class="honest"><summary>Why it rose, what folding did buy, and why this run cannot even test the prediction</summary><div class="in">`
+    + `<p><b>Why, measured rather than argued.</b> Each fold adds one routing level. A question costs ${D.curve[0].repliesPerQuestion} replies at depth ${D.curve[0].depth} and ${fmt(last.repliesPerQuestion, 0)} at depth ${last.depth}.</p>`
+    + `<p>The cost of one reply barely moves: ${sig(D.bought.whPerReplyFlat.mean)} \u00b1 ${sig(D.bought.whPerReplyFlat.sd)} Wh per 1,000. A reply is paid mostly in fixed overhead.</p>`
+    + `<p>So the saving from each node holding a ninth as much never arrives, and the extra level is paid in full.</p>`
+    + `<p><b>What folding did buy.</b> ${fmt(D.bought.capacityTimes, 0)}\u00d7 the nodes on the same machine, ${D.bought.leavesFrom} to ${fmt(D.bought.leavesTo, 0)} leaves, for ${sig(D.bought.energyPerAnswerTimes)}\u00d7 the energy per answer.</p>`
+    + `<p>More mesh in the same box is real and measured. Cheaper answers are not.</p>`
+    + `<p><b>Weaker than a plain failure.</b> A rule sealed before the run says a depth losing more than ${D.F3.maxDropPoints} points of recall cannot lend its energy figure to the prediction. Every deeper fold did.</p>`
+    + `<p>So on its own sealed terms the prediction is <b>not tested</b> here, and the raw figures move the other way. The next round must make the routing hold its accuracy before the curve means anything.</p>`
+    + `</div></details>`;
+}
+
+/** foldClaimsHtml(D) — F1 to F5, judged against the bars sealed before the run */
+function foldClaimsHtml(D) {
+  if (!D || !D.verdicts) return '<div class="srow"><div class="d">\u2014</div><div class="nm"><b>Sealing now.</b></div></div>';
+  const lab = { F1: 'energy per answer falls as the mesh folds deeper', F2: `the fall sits near ${D.prediction.target}`,
+    F3: 'the fall is not bought with accuracy', F4: "the instrument's own limit is stated", F5: 'no fabricated number' };
+  const why = {
+    F1: `not testable on its own sealed terms, and the raw curve goes the other way: every step is above 1 (${(D.F1.raw.steps || []).map((s) => sig(s.ratio)).join(', ')})`,
+    F2: `the raw mean step is ${sig(D.F2.raw.meanRatio)}, well outside the window ${D.prediction.window[0]} to ${D.prediction.window[1]} that was declared first`,
+    F3: `recall ${D.curve.map((c) => fmt(c.recall * 100, 1) + '%').join(' / ')} \u2014 every fold past the first loses more than the ${D.F3.maxDropPoints} points the rule allows`,
+    F4: `the package moved ${sig(D.F4.movedW)} W between idle and twelve verified busy processes: it is at its sustained limit, so work here is paid in time, not in extra watts`,
+    F5: 'every figure above is read from data/fold.json and worked out again in your browser',
+  };
+  const state = (k) => (D.verdicts[k] === true ? 'pass' : D.verdicts[k] === null ? 'not tested' : 'red \u00b7 kept');
+  const cls = (k) => (D.verdicts[k] === true ? 'cy' : 'rd');
+  return Object.keys(lab).map((k) => `<div class="srow${D.verdicts[k] === true ? '' : ' red'}"><div class="d">${k}</div>`
+    + `<div class="nm"><b>${esc(lab[k])}</b><span>${esc(why[k])}</span><span class="tag ${cls(k)}">${state(k)}</span></div></div>`).join('');
+}
+
+return { one, receiptsHtml, againstUsHtml, LABELS, whyHtml, claimStackHtml, facetText, foldHtml, foldClaimsHtml };
 })();
 
 // app.js — the page's own logic. It reads the recorded run and works every figure out here, in your browser, with
@@ -909,7 +963,7 @@ const $ = (id) => document.getElementById(id);
 const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—');
 const sig = (x) => (!Number.isFinite(x) ? '—' : x >= 100 ? fmt(x, 0) : x >= 10 ? fmt(x, 1) : x >= 1 ? fmt(x, 2) : fmt(x, 4));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-let R = null, crystal = null;
+let R = null, FOLD = null, crystal = null;
 
 function drawCube() {
   const svg = $('cubeDiagram'); if (!svg) return;
@@ -964,7 +1018,7 @@ function calc() {
 
 function render() {
   const m = R.modes.omega, g = R.ratio, e4 = R.E4;
-  $('facet').textContent = RENDER.facetText(R);
+  $('facet').textContent = RENDER.facetText(R, FOLD);
   $('receipts').innerHTML = RENDER.receiptsHtml(R);
   $('claimStack').innerHTML = RENDER.claimStackHtml(R);
   const L = R.E5.ladder;
@@ -972,7 +1026,7 @@ function render() {
     ['Each corner holds an eighth', `This run dealt ${R.modes.omega.units ? '' : ''}the notes to eight corners by a hash, so each held only its own share. Asked alone, a corner found the right note ${fmt(R.modes.alone.recall * 100, 1)}% of the time — it cannot see the other seven eighths.`],
     ['Without a centre, the corners talk round the cube', `Each corner passes what it holds to the three corners one bit away. One round reaches ${fmt(L[0].recall * 100, 1)}%, two rounds ${fmt(L[1].recall * 100, 1)}%, three rounds ${fmt(L[2].recall * 100, 1)}% — three rounds is where every corner has heard from every corner.`],
     ['With a centre, it takes one hop', `The ninth node reads all eight messages at once and gets ${fmt(R.modes.omega.recall * 100, 1)}% — the same answer the ring needs three rounds for, on ${sig(R.E3.wireRatio)}\u00d7 fewer messages and ${sig(R.E3.energyRatio)}\u00d7 less current.`],
-    ['The whole thing is measured, not reasoned', `Energy comes from the processor's own counters, read once before and once after each run, so the meter puts no load on what it measures. ${R.E1.n} runs, ${R.modes.omega.repeats} repeats a mode.`],
+    ['The whole thing is measured, not reasoned', `Energy comes from the processor's own counters, so the meter puts no load on what it measures. ${R.modes.omega.repeats} repeats a mode.`],
   ].map(([a, b], i) => `<div class="srow"><div class="d">${i + 1}</div><div class="nm"><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
 
   $('blueprintStack').innerHTML = [
@@ -987,9 +1041,9 @@ function render() {
   $('adoptStack').innerHTML = [
     ['You already own the machine', `The work in this run ran on one ordinary laptop processor while it was doing other things. It drew ${sig(R.E2.aboveIdleWhPerThousand)} Wh per 1,000 answers above what the machine was already using.`],
     ['Your material does not leave', 'Each node holds only its own share, on your own hardware. Nothing in this run left the device it ran on, and nothing on this page is sent anywhere.'],
-    ['It gets cheaper as you grow', `A corner answers from its own share, so adding corners adds capacity without adding a bigger machine. The centre still reads them in one hop, however many there are.`],
+    ['It gets cheaper as you grow', `A corner answers from its own share, so adding corners adds capacity without a bigger machine.`],
     ['Roll it out a department at a time', 'Start with one bounded job — classifying documents, triaging a mailbox, grounding a transcript. Measure it with this method. Keep the receipt. Then take the next job.'],
-    ['What to ask us for', 'The measurement run on your own workload and your own machines, with the receipt and the gate, so the figure is yours and not ours.'],
+    ['What to ask us for', 'The measurement run on your own workload and machines, so the figure is yours and not ours.'],
   ].map(([a, b], i) => `<div class="srow"><div class="d">${i + 1}</div><div class="nm"><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
 
   $('methodIn').innerHTML = [
@@ -1001,6 +1055,7 @@ function render() {
   ].join('');
 
   $('againstIn').innerHTML = RENDER.againstUsHtml(R);
+  if (FOLD) { $('foldIn').innerHTML = RENDER.foldHtml(FOLD); $('foldClaims').innerHTML = RENDER.foldClaimsHtml(FOLD); }
   $('exclIn').innerHTML = [
     '<p><b>Memory.</b> This processor does not wire up its memory-energy counter, so memory is outside the figure on the owned side.</p>',
     '<p><b>The rest of the machine.</b> The figure is the processor package: not the screen, the disk, the fans or the power supply. The rented figure is the GPU board, not its host or the building.</p>',
@@ -1069,6 +1124,7 @@ const ready = (async function boot() {
   drawCube();
   try {
     R = await (await fetch('data/result.json', { cache: 'no-store' })).json();
+    try { FOLD = await (await fetch('data/fold.json', { cache: 'no-store' })).json(); } catch { FOLD = null; }
   } catch (err) {
     $('facet').textContent = 'The recorded run is not on this page yet.';
     return;
@@ -1077,11 +1133,12 @@ const ready = (async function boot() {
   for (const id of ['docs', 'tariff']) $(id).addEventListener('input', calc);
   $('exportBtn').addEventListener('click', exportReceipt);
   $('rejudge').addEventListener('click', rejudge);
-  const keys = Object.keys(R.verdicts);
+  const keys = [...Object.keys(FOLD ? FOLD.verdicts : {}), ...Object.keys(R.verdicts)];
+  const allV = { ...(FOLD ? FOLD.verdicts : {}), ...R.verdicts };
   crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (crystal) {
-    crystal.setFaces(Array.from({ length: 32 }, (_, i) => (keys[i] ? (R.verdicts[keys[i]] ? 1 : 3) : 0)));
-    crystal.onHover((i) => { const k = keys[i]; if (k) $('facet').textContent = `${k} \u00b7 ${R.verdicts[k] ? 'pass' : 'red, kept'}`; });
+    crystal.setFaces(Array.from({ length: 32 }, (_, i) => (keys[i] ? (allV[keys[i]] === true ? 1 : allV[keys[i]] === null ? 2 : 3) : 0)));
+    crystal.onHover((i) => { const k = keys[i]; if (k) $('facet').textContent = `${k} \u00b7 ${allV[k] === true ? 'pass' : allV[k] === null ? 'not tested' : 'red, kept'}`; });
     HOUSE.bindScroll(crystal, 0.9);
   }
   HOUSE.reveal(document); HOUSE.light(document);

@@ -44,10 +44,13 @@ if (existsSync(RESULT)) {
     const gt = page.indexOf('>', open), close = page.indexOf('</', gt);
     page = page.slice(0, gt + 1) + html + page.slice(close);
   };
+  const FOLDFILE = join(ROOT, 'data', 'fold.json');
+  const D = existsSync(FOLDFILE) ? JSON.parse(readFileSync(FOLDFILE, 'utf8').replace(/^\uFEFF/, '')) : null;
   bake('receipts', RENDER.receiptsHtml(R));
   bake('claimStack', RENDER.claimStackHtml(R));
-  bake('facet', RENDER.facetText(R));
-  console.log('baked: receipts, claimStack, facet');
+  bake('facet', RENDER.facetText(R, D));
+  if (D) { bake('foldIn', RENDER.foldHtml(D)); bake('foldClaims', RENDER.foldClaimsHtml(D)); }
+  console.log(`baked: receipts, claimStack, facet${D ? ', foldIn, foldClaims' : ''}`);
 }
 writeFileSync(join(ROOT, 'index.html'), page);
 console.log(`index.html written · ${(page.length / 1024).toFixed(0)} KB · ${page.split(/\s+/).length} tokens`);

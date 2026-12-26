@@ -1,0 +1,4 @@
+NOT CLEAN 68/70  kernel/fold.mjs
+  survivor: {"line":83,"mutation":"|| → &&","snippet":"if (!r || !Number.isInteger(r.pick) || r.pick < 0 || r.pick >= width) return { route, repl"}
+  survivor: {"line":97,"mutation":"|| → &&","snippet":"if (!a || !b || !Number.isFinite(a.whPerThousand) || !Number.isFinite(b.whPerThousand) || "}
+EXIT=1

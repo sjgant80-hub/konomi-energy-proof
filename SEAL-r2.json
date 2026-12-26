@@ -1,0 +1,206 @@
+{
+ "v": "konomi-energy-proof/seal-2",
+ "round": 2,
+ "substrate": "topology",
+ "sealedAt": "2026-12-26T05:30:00.105Z",
+ "claims": [
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5"
+ ],
+ "prediction": {
+  "statement": "energy per unit of work falls as the mesh is folded deeper, at a constant ratio near 0.618",
+  "target": 0.618,
+  "tolerance": 0.12,
+  "window": [
+   0.498,
+   0.738
+  ],
+  "preRegistered": true,
+  "allowedToFail": true,
+  "fittedAfterwards": false
+ },
+ "ladder": {
+  "depths": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "leaves": [
+   8,
+   72,
+   648,
+   5832
+  ],
+  "branch": 9,
+  "repliesPerQuestion": [
+   9,
+   18,
+   27,
+   36
+  ],
+  "routed": true,
+  "broadcast": false
+ },
+ "workload": {
+  "bins": [
+   "seal",
+   "dev"
+  ],
+  "trainedOn": "neither",
+  "notes": 10038,
+  "questions": 120,
+  "corpusSeed": 11,
+  "quizSeed": 7,
+  "perKind": 20,
+  "holdEvery": 3,
+  "pqK": 128,
+  "pqIters": 8,
+  "routerSample": 48,
+  "unit": "one grounded answer",
+  "headline": "watt-hours per 1,000 grounded answers at each fold depth"
+ },
+ "tolerances": {
+  "F1_everyStepBelow": 1,
+  "F2_target": 0.618,
+  "F2_tolerance": 0.12,
+  "F3_maxRecallDropPoints": 5
+ },
+ "instrument": {
+  "source": "Intel RAPL via the Windows Energy Metering Interface, read in-process at phase boundaries",
+  "knownLimit": "the package sits at its sustained 15 W limit: twelve verified busy processes move it less than 0.2 W, so energy over a phase is its duration times a nearly constant draw",
+  "measuredIdleW": 15.1,
+  "measuredTwelveProcessW": 14.97
+ },
+ "baselineCarriedForward": {
+  "round": 1,
+  "sovereignWhPerThousand": 0.8242,
+  "rentedWhPerThousand": 2.7844,
+  "times": 3.38
+ },
+ "code": {
+  "kernel/cube.mjs": {
+   "sha256": "4e14eae0573111ccc81fbe7a23f6a63bbe0acced3d9a00cacb4f200ede192652",
+   "bytes": 5311
+  },
+  "kernel/energy.mjs": {
+   "sha256": "94577c6d43f7271ab4fb22fd2291ed7aa4cc15f1626726eeed373d5be8e2447b",
+   "bytes": 6888
+  },
+  "kernel/fold.mjs": {
+   "sha256": "23091d1e4bad5e4ba76e511cce7bff0b79e8c4379839f15efbf14cf3e13798d2",
+   "bytes": 5273
+  },
+  "kernel/receipt.mjs": {
+   "sha256": "a150286ef5964cd1701024ea77de4117f46e664478ba7474475b9ce34b21fe44",
+   "bytes": 3799
+  },
+  "scripts/analyse.mjs": {
+   "sha256": "8f502195c8d56b28087f0c5a37d0137d8579d5003084bd845a3d710d3c8116c5",
+   "bytes": 22175
+  },
+  "scripts/calibrate.ps1": {
+   "sha256": "efcb750ee2d73bb367330e9174d6d5bf08dd132aae15983c12642316ef782621",
+   "bytes": 1990
+  },
+  "scripts/client-walk.mjs": {
+   "sha256": "4a51dfbfd3a8ceac7ec4e0562c0321ad0d209aefff27375a6e37f95b53833c62",
+   "bytes": 9700
+  },
+  "scripts/e1-counters.ps1": {
+   "sha256": "931cf6cd120c75e8fce9df0bd421cde0c0d98c9bd90825c7b11061c72f40b909",
+   "bytes": 3005
+  },
+  "scripts/energy-gate.mjs": {
+   "sha256": "c8f5002054488b24f53d3fcdf593c8d100ba66c224dab6bc61ae83277d8afc8b",
+   "bytes": 4158
+  },
+  "scripts/export-payload.mjs": {
+   "sha256": "bc359dee1bf7a1fa7dcd20f7e4934f4a1455a487bdfec54b6724308c1fb9e8bf",
+   "bytes": 2604
+  },
+  "scripts/gates.mjs": {
+   "sha256": "c6a61590d54f78873a046f822c8b25f96933baffa2a87bdefc0a34c7b756fea8",
+   "bytes": 5320
+  },
+  "scripts/gpu-baseline.py": {
+   "sha256": "71260affff11fda9020844abb774a8812e3768f5479c14307cb128f33c195589",
+   "bytes": 6969
+  },
+  "scripts/make-page.mjs": {
+   "sha256": "6b091a3d4ba86632eb049105a1c92f2995c3bc24bd39b11d17c40b9ea9bf0ab4",
+   "bytes": 2804
+  },
+  "scripts/measure-all.ps1": {
+   "sha256": "19132f690386602420807d5e2aca2489c7cb6d4a24c999edac4925ef0efdba02",
+   "bytes": 4245
+  },
+  "scripts/meter.ps1": {
+   "sha256": "be30dd931d02fb51cc85e18ba651ff1c2d2aebbd356c34d21e197fa9a9663482",
+   "bytes": 2802
+  },
+  "scripts/rapl-server.ps1": {
+   "sha256": "f9ffc7c69c3c50b0c8562d97f86249adc3a968c9b2b589daf118a1d0f42e1206",
+   "bytes": 1885
+  },
+  "scripts/rapl.mjs": {
+   "sha256": "77f678d8aa570fcf996fd826d2bec737192755000c16b8b51d1d868b3752c935",
+   "bytes": 2745
+  },
+  "scripts/readme.mjs": {
+   "sha256": "9602dbedf40a255e9335a412e108af953c05d900ca2ea163dafb50c87f5c1c22",
+   "bytes": 11366
+  },
+  "scripts/rp-deploy.mjs": {
+   "sha256": "7962d8580a11a9f48ab2cbf2394ad0055be56410b4777b332e975daea2799ff7",
+   "bytes": 1212
+  },
+  "scripts/rp-status.mjs": {
+   "sha256": "252e25b73a59bd41c2237c54a8064124b061f32430cc82adcefe9ee687507d99",
+   "bytes": 528
+  },
+  "scripts/rp.mjs": {
+   "sha256": "8ebe8dfabeeecd124411ab76e9eac677aa1138d1bbf4e810776d2e83905a59f2",
+   "bytes": 1997
+  },
+  "scripts/run-cube-procs.mjs": {
+   "sha256": "424691f774c6ada998f1c6220e4680edecae0e4057dcaf18b066dfe47b9432db",
+   "bytes": 9016
+  },
+  "scripts/run-cube.mjs": {
+   "sha256": "a3a29b254030163f91767d82954d6278db258d72fed2f6bb06169eb5ca53785a",
+   "bytes": 7505
+  },
+  "scripts/run-fold.mjs": {
+   "sha256": "a16b11f9774cc5fccf838f506702ef04efeb7f480d674e3396fc44211c7ec8de",
+   "bytes": 8451
+  },
+  "scripts/seal-diff.mjs": {
+   "sha256": "8548aa2c70301e585c7a2e01f5af272dc3e5cacfb48f5b86aa3fe761158e0902",
+   "bytes": 7332
+  },
+  "scripts/seal-r2.mjs": {
+   "sha256": "d0824a2471a229e8670e5a9fb7063e6a5dd03126cff590b689d373bf7199151f",
+   "bytes": 2511
+  },
+  "scripts/seal.mjs": {
+   "sha256": "3c81bf65d188cecb9a7fae32edbe5bf354616d9ff6a61555e8f654358a2be7de",
+   "bytes": 2230
+  },
+  "scripts/secondary.ps1": {
+   "sha256": "ce2751d3237f5d62158cbdb8a0366157d5272672af752da7da320bcd0699b7f6",
+   "bytes": 1887
+  },
+  "scripts/vertex.mjs": {
+   "sha256": "0f0a1a7f6c0b96e28e94015ce02d5d9efafbff73a75f593cd6732e1837ff9e9b",
+   "bytes": 2799
+  },
+  "CLAIMS-r2.md": {
+   "sha256": "5182c05516adfbf6ba9778df653b66c3c65663cc3b01e9586378b474d92e6381",
+   "bytes": 3766
+  }
+ }
+}

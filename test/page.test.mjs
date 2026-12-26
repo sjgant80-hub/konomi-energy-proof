@@ -46,15 +46,33 @@ test('every figure baked into the page is the one the recorded run gives, byte f
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
   const R = JSON.parse(readFileSync(join(ROOT, 'data', 'result.json'), 'utf8').replace(/^\uFEFF/, ''));
   const RENDER = await import('../page/render.mjs');
+  const D = existsSync(join(ROOT, 'data', 'fold.json'))
+    ? JSON.parse(readFileSync(join(ROOT, 'data', 'fold.json'), 'utf8').replace(/^\uFEFF/, '')) : null;
   // the page is served with the figures in it, and the browser works the same figures out again from the same
-  // file with these same functions. If a figure had been typed in by hand, it would not match.
-  for (const [name, html_] of [['receipts', RENDER.receiptsHtml(R)], ['claimStack', RENDER.claimStackHtml(R)]]) {
+  // files with these same functions. If a figure had been typed in by hand, it would not match.
+  const baked = [['receipts', RENDER.receiptsHtml(R)], ['claimStack', RENDER.claimStackHtml(R)]];
+  if (D) baked.push(['foldIn', RENDER.foldHtml(D)], ['foldClaims', RENDER.foldClaimsHtml(D)]);
+  for (const [name, html_] of baked) {
     assert.ok(html.includes(html_), `the baked ${name} is not what the recorded run gives`);
   }
-  assert.ok(html.includes(RENDER.facetText(R)), 'the baked headline is not what the recorded run gives');
+  assert.ok(html.includes(RENDER.facetText(R, D)), 'the baked headline is not what the recorded run gives');
   assert.ok(html.includes("fetch('data/result.json'"), 'the page must read the recorded run in the browser too');
   // and the renderers must actually be carried in the page, or the browser could not re-derive anything
   assert.ok(html.includes('receiptsHtml'), 'the renderers are not carried in the page');
+});
+
+test('the failed prediction is on the page, with its number, not quietly dropped', async () => {
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const D = JSON.parse(readFileSync(join(ROOT, 'data', 'fold.json'), 'utf8').replace(/^\uFEFF/, ''));
+  assert.ok(html.includes('It did not.'), 'the page must say plainly that the prediction failed');
+  assert.ok(html.includes(String(D.prediction.target)), 'the predicted figure must be on the page');
+  for (const k of Object.keys(D.verdicts)) assert.ok(html.includes(`<div class="d">${k}</div>`), `${k} is missing from the page`);
+  // the measured steps themselves, every one, so the failure is shown and not just described
+  for (const s of D.F1.raw.steps) {
+    const r = s.ratio >= 1 ? s.ratio.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null;
+    if (r) assert.ok(html.includes(r), `the measured step ${s.from}->${s.to} (${r}) is not on the page`);
+  }
+  assert.ok(/not tested/.test(html), 'a claim that could not be tested must say so, not read as a pass');
 });
 
 test('a red claim is shown as red, not quietly dropped', async () => {

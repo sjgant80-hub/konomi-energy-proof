@@ -1,0 +1,271 @@
+{
+ "v": "konomi-energy-proof/fold-result-1",
+ "at": "2026-12-26T05:46:35.415Z",
+ "sealedAt": "2026-12-26T05:30:00.105Z",
+ "prediction": {
+  "statement": "energy per unit of work falls as the mesh is folded deeper, at a constant ratio near 0.618",
+  "target": 0.618,
+  "tolerance": 0.12,
+  "window": [
+   0.498,
+   0.738
+  ],
+  "preRegistered": true,
+  "allowedToFail": true,
+  "fittedAfterwards": false
+ },
+ "repeats": 3,
+ "corpus": {
+  "sha256": "b9ac9d46bc8938cebccd226fb4bf66b894392aa4f01dbe8c5faa16c44086f358",
+  "notes": 10038,
+  "topics": 43,
+  "books": [
+   "pg1227",
+   "pg19213",
+   "pg42055",
+   "pg57999",
+   "pg56075",
+   "pg38219",
+   "pg991",
+   "pg10731",
+   "pg67017",
+   "pg41519",
+   "pg1579",
+   "pg18819",
+   "pg24527",
+   "pg60289",
+   "pg14000",
+   "pg1616",
+   "pg150",
+   "pg2690",
+   "pg33504",
+   "pg46058",
+   "pg38976",
+   "pg2872",
+   "pg46228",
+   "pg2088",
+   "pg41358",
+   "pg11224",
+   "pg2940",
+   "pg11984",
+   "pg3332",
+   "pg27942",
+   "pg13726",
+   "pg41214",
+   "pg20768",
+   "pg3620",
+   "pg948",
+   "pg10060",
+   "pg48138",
+   "pg10714",
+   "pg75132",
+   "pg2010",
+   "pg1642",
+   "pg38138",
+   "pg16474",
+   "pg6762"
+  ]
+ },
+ "questions": 120,
+ "curve": [
+  {
+   "depth": 0,
+   "repeats": 3,
+   "leaves": 8,
+   "leavesHolding": 8,
+   "notesPerLeaf": 1254.75,
+   "repliesPerQuestion": 9,
+   "whPerThousand": 0.14099556944166666,
+   "sd": 0.033725058258443734,
+   "relSdPct": 23.919232634041467,
+   "whPerReply": 0.015666174382407406,
+   "workMs": 4066.6666666666665,
+   "setupMs": 22567,
+   "recall": 0.15,
+   "refuseRate": 1,
+   "questions": 120
+  },
+  {
+   "depth": 1,
+   "repeats": 3,
+   "leaves": 72,
+   "leavesHolding": 72,
+   "notesPerLeaf": 139.41666666666666,
+   "repliesPerQuestion": 18,
+   "whPerThousand": 0.23070378858055554,
+   "sd": 0.038592955720585354,
+   "relSdPct": 16.728358020488134,
+   "whPerReply": 0.0128168771433642,
+   "workMs": 6583,
+   "setupMs": 29116.666666666668,
+   "recall": 0.0625,
+   "refuseRate": 1,
+   "questions": 120
+  },
+  {
+   "depth": 2,
+   "repeats": 3,
+   "leaves": 648,
+   "leavesHolding": 648,
+   "notesPerLeaf": 15.49074074074074,
+   "repliesPerQuestion": 27,
+   "whPerThousand": 0.32763773070833335,
+   "sd": 0.028657329156958854,
+   "relSdPct": 8.746651093878414,
+   "whPerReply": 0.012134730766975308,
+   "workMs": 9370.333333333334,
+   "setupMs": 51035.333333333336,
+   "recall": 0.075,
+   "refuseRate": 1,
+   "questions": 120
+  },
+  {
+   "depth": 3,
+   "repeats": 3,
+   "leaves": 5832,
+   "leavesHolding": 4791,
+   "notesPerLeaf": 1.72119341563786,
+   "repliesPerQuestion": 36,
+   "whPerThousand": 0.5253975655888888,
+   "sd": 0.05160698871790783,
+   "relSdPct": 9.822464377059767,
+   "whPerReply": 0.014594376821913578,
+   "workMs": 15053,
+   "setupMs": 74277.66666666667,
+   "recall": 0.0625,
+   "refuseRate": 1,
+   "questions": 120
+  }
+ ],
+ "F1": {
+  "testable": false,
+  "pass": null,
+  "raw": {
+   "everyStepFalls": false,
+   "steps": [
+    {
+     "from": 0,
+     "to": 1,
+     "ratio": 1.6362484969855977
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "ratio": 1.4201662344783346
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.6035929819591
+    }
+   ]
+  },
+  "note": "not testable on this run: under F3, sealed before the run, the deeper folds lost too much accuracy for their energy figures to count. The raw figures are reported anyway and move the other way."
+ },
+ "F2": {
+  "testable": false,
+  "pass": null,
+  "target": 0.618,
+  "tolerance": 0.12,
+  "window": [
+   0.498,
+   0.738
+  ],
+  "raw": {
+   "meanRatio": 1.553335904474344,
+   "withinWindow": false,
+   "steps": [
+    {
+     "from": 0,
+     "to": 1,
+     "ratio": 1.6362484969855977
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "ratio": 1.4201662344783346
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.6035929819591
+    }
+   ]
+  },
+  "note": "not testable on this run: under F3, sealed before the run, the deeper folds lost too much accuracy for their energy figures to count. The raw figures are reported anyway and move the other way."
+ },
+ "F3": {
+  "maxDropPoints": 5,
+  "rows": [
+   {
+    "depth": 0,
+    "recall": 0.15,
+    "dropPoints": 0,
+    "counts": true
+   },
+   {
+    "depth": 1,
+    "recall": 0.0625,
+    "dropPoints": 8.75,
+    "counts": false
+   },
+   {
+    "depth": 2,
+    "recall": 0.075,
+    "dropPoints": 7.5,
+    "counts": false
+   },
+   {
+    "depth": 3,
+    "recall": 0.0625,
+    "dropPoints": 8.75,
+    "counts": false
+   }
+  ],
+  "counting": [
+   0
+  ],
+  "pass": false
+ },
+ "F4": {
+  "stated": true,
+  "idleW": 15.1,
+  "loadedW": 14.97,
+  "movedW": -0.129999999999999,
+  "reading": "the package sits at its sustained 15 W limit: twelve verified busy processes move it less than 0.2 W, so energy over a phase is its duration times a nearly constant draw",
+  "pass": true
+ },
+ "F5": {
+  "pass": true
+ },
+ "bought": {
+  "leavesFrom": 8,
+  "leavesTo": 5832,
+  "capacityTimes": 729,
+  "energyPerAnswerTimes": 3.7263409599991633,
+  "repliesFrom": 9,
+  "repliesTo": 36,
+  "whPerReplyFlat": {
+   "n": 4,
+   "mean": 0.013803039778665123,
+   "sd": 0.0016179469057448733,
+   "relSdPct": 11.721670962983657,
+   "min": 0.012134730766975308,
+   "max": 0.015666174382407406
+  },
+  "reading": "folding bought nodes, not cheaper answers: the mesh held many times more nodes on the same machine, and each answer cost more, because every fold adds a routing level while a reply costs about the same however few notes its node holds."
+ },
+ "verdicts": {
+  "F1": null,
+  "F2": null,
+  "F3": false,
+  "F4": true,
+  "F5": true
+ },
+ "baseline": {
+  "round": 1,
+  "sovereignWhPerThousand": 0.8242,
+  "rentedWhPerThousand": 2.7844,
+  "times": 3.38
+ }
+}

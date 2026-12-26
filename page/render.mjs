@@ -18,33 +18,33 @@ export function receiptsHtml(R) {
   const m = R.modes.omega, g = R.ratio, e4 = R.E4;
   const rows = [
     one('On your own machines', `${sig(g && g.sovereignWhPerThousand)} <small>Wh / 1,000 answers</small>`,
-      `nine nodes on one laptop processor, ${m.repeats} repeats, \u00b1${sig(m.whPerThousandSd)} Wh`, 'data/result.json'),
+      `nine nodes on one laptop, ${m.repeats} repeats, \u00b1${sig(m.whPerThousandSd)} Wh`, 'data/result.json'),
     one('On a rented cloud GPU', `${sig(e4.measured && e4.whPerThousand.mean)} <small>Wh / 1,000 answers</small>`,
       e4.measured ? `${e4.gpu.split(',')[0]}, ${e4.repeats} warm repeats, \u00b1${sig(e4.whPerThousand.sd)} Wh` : 'not measured', 'data/gpu-result-2.json'),
-    one('The gap', `${sig(g && g.times)}\u00d7`, 'silicon to silicon: processor package against GPU board', 'data/result.json'),
-    one('Per 1,000 right answers', `${sig(g && g.timesPerCorrect)}\u00d7`, 'the same comparison counting only the answers that were right', 'data/result.json'),
+    one('The gap', `${sig(g && g.times)}\u00d7`, 'processor package against GPU board', 'data/result.json'),
+    one('Per 1,000 right answers', `${sig(g && g.timesPerCorrect)}\u00d7`, 'counting only the answers that were right', 'data/result.json'),
     one('Right answers, your machines', `${fmt(m.recall * 100, 1)}<small>%</small>`,
-      `on ${m.units} questions over books nothing was trained on`, 'data/result.json'),
+      `${m.units} questions, books nothing was trained on`, 'data/result.json'),
     one('Right answers, rented GPU', `${fmt(e4.measured ? e4.recall.mean * 100 : NaN, 1)}<small>%</small>`,
       'the same questions, the same marking', 'data/gpu-result-2.json'),
     one('The ninth node, on the wire', `${sig(R.E3 && R.E3.wireRatio)}\u00d7`,
-      'fewer messages than the same eight corners agreeing without it, and three rounds down to one hop', 'data/result.json'),
+      'fewer messages than the same corners with no centre; three rounds down to one hop', 'data/result.json'),
     one('The two counters agree to', `${sig(R.E1.diffPct && R.E1.diffPct.mean)}<small>%</small>`,
-      `both read as interval means over the same window, idle and loaded, ${R.E1.n} windows`, 'data/e1-counters.json'),
+      `interval means over the same window, idle and loaded, ${R.E1.n} windows`, 'data/e1-counters.json'),
     one('This machine, left alone', `${fmt(R.idleW.mean, 1)} <small>W</small>`,
-      'the processor package idling, five readings of a minute each', 'data/measured-raw.json'),
+      'the package idling, five readings of a minute', 'data/measured-raw.json'),
   ];
   if (R.secondary && R.secondary.measured) {
     rows.push(one('At a working batch size', `${sig(R.secondary.modes.omega.whPerThousand)} <small>Wh / 1,000 answers</small>`,
-      `the same questions put through ${R.secondary.quizRepeated} times over, ${R.secondary.unitsPerRun} answers a run \u2014 a second measurement, not the sealed one`, 'data/secondary-raw.json'));
+      `${R.secondary.unitsPerRun} answers a run \u2014 a second measurement, not the sealed one`, 'data/secondary-raw.json'));
     rows.push(one('Which makes the gap', `${sig(ratio(R.E4.whPerThousand.mean, R.secondary.modes.omega.whPerThousand))}\u00d7`,
-      'at that batch size, against the same rented GPU figure', 'data/secondary-raw.json'));
+      'at that batch size, against the rented figure', 'data/secondary-raw.json'));
     rows.push(one('The ninth node, on electricity', `${sig(R.secondary.observer.energyRatio)}\u00d7`,
-      `cheaper than the ring it replaces, once the run is long enough to tell them apart \u2014 ${sig(R.secondary.observer.resolvability.sigmas)} standard errors`, 'data/secondary-raw.json'));
+      `cheaper than the ring, once the run is long enough to tell them apart: ${sig(R.secondary.observer.resolvability.sigmas)} standard errors`, 'data/secondary-raw.json'));
   }
   if (R.cheapest && R.cheapest.singleBeatsCube) {
     rows.push(one('What the gate found against us', `${sig(R.cheapest.timesCheaper)}\u00d7`,
-      'on one machine at this scale, the whole corpus on a single node answered the same questions for less current than the cube, at the same recall', 'data/result.json'));
+      'one node holding everything beat the cube on current, at the same recall', 'data/result.json'));
   }
   return rows.join('');
 }
@@ -87,8 +87,52 @@ export function claimStackHtml(R) {
     + `<span class="tag ${v[k] ? 'cy' : 'rd'}">${v[k] ? 'pass' : 'red \u00b7 kept'}</span></div></div>`).join('');
 }
 
-export function facetText(R) {
+export function facetText(R, D) {
   if (!R || !R.ratio) return 'Sealing now.';
-  const n = Object.values(R.verdicts).filter(Boolean).length, t = Object.keys(R.verdicts).length;
-  return `${sig(R.ratio.times)}\u00d7 less electricity, measured \u00b7 ${n} of ${t} claims passed, ${t - n} red and kept`;
+  const v = { ...(D && D.verdicts ? D.verdicts : {}), ...R.verdicts };
+  const n = Object.values(v).filter((x) => x === true).length, t = Object.keys(v).length;
+  const head = D && D.F2 ? `the fold prediction failed: ${sig(D.F2.raw.meanRatio)}\u00d7 a step where ${D.prediction.target} was predicted` : `${sig(R.ratio.times)}\u00d7 less electricity, measured`;
+  return `${head} \u00b7 ${n} of ${t} claims passed, ${t - n} red or not tested`;
+}
+
+/** foldHtml(D) — round 2's headline: the curve, short, with the reasoning one click away. */
+export function foldHtml(D) {
+  if (!D || !Array.isArray(D.curve) || !D.curve.length) return '<p>Sealing now.</p>';
+  const rows = D.curve.map((c) => `<tr><td class="n">${c.depth}</td><td class="n">${fmt(c.leaves, 0)}</td>`
+    + `<td class="n">${fmt(c.notesPerLeaf, 1)}</td><td class="n">${fmt(c.repliesPerQuestion, 0)}</td>`
+    + `<td class="n">${sig(c.whPerThousand)}</td><td class="n">\u00b1${sig(c.sd)}</td>`
+    + `<td class="n">${fmt(c.recall * 100, 1)}%</td></tr>`).join('');
+  const steps = (D.F1.raw.steps || []).map((s) => `${s.from}\u2009\u2192\u2009${s.to} <b>${sig(s.ratio)}\u00d7</b>`).join(' \u00b7 ');
+  const last = D.curve[D.curve.length - 1];
+  return `<p>Written down before the run: fold the mesh deeper and energy per answer falls, at a steady ratio near <b>${D.prediction.target}</b>. <b class="fail">It did not.</b></p>`
+    + `<table class="m"><thead><tr><th>depth</th><th>leaves</th><th>notes each</th><th>replies / question</th><th>Wh / 1,000</th><th>spread</th><th>right</th></tr></thead><tbody>${rows}</tbody></table>`
+    + `<p>It rose at every fold: ${steps}. A mean step of <b>${sig(D.F2.raw.meanRatio)}\u00d7</b> where ${D.prediction.target} was predicted.</p>`
+    + `<p>${D.repeats} repeats of the whole ladder, the same corpus and the same ${D.questions} questions at every depth.</p>`
+    + `<details class="honest"><summary>Why it rose, what folding did buy, and why this run cannot even test the prediction</summary><div class="in">`
+    + `<p><b>Why, measured rather than argued.</b> Each fold adds one routing level. A question costs ${D.curve[0].repliesPerQuestion} replies at depth ${D.curve[0].depth} and ${fmt(last.repliesPerQuestion, 0)} at depth ${last.depth}.</p>`
+    + `<p>The cost of one reply barely moves: ${sig(D.bought.whPerReplyFlat.mean)} \u00b1 ${sig(D.bought.whPerReplyFlat.sd)} Wh per 1,000. A reply is paid mostly in fixed overhead.</p>`
+    + `<p>So the saving from each node holding a ninth as much never arrives, and the extra level is paid in full.</p>`
+    + `<p><b>What folding did buy.</b> ${fmt(D.bought.capacityTimes, 0)}\u00d7 the nodes on the same machine, ${D.bought.leavesFrom} to ${fmt(D.bought.leavesTo, 0)} leaves, for ${sig(D.bought.energyPerAnswerTimes)}\u00d7 the energy per answer.</p>`
+    + `<p>More mesh in the same box is real and measured. Cheaper answers are not.</p>`
+    + `<p><b>Weaker than a plain failure.</b> A rule sealed before the run says a depth losing more than ${D.F3.maxDropPoints} points of recall cannot lend its energy figure to the prediction. Every deeper fold did.</p>`
+    + `<p>So on its own sealed terms the prediction is <b>not tested</b> here, and the raw figures move the other way. The next round must make the routing hold its accuracy before the curve means anything.</p>`
+    + `</div></details>`;
+}
+
+/** foldClaimsHtml(D) — F1 to F5, judged against the bars sealed before the run */
+export function foldClaimsHtml(D) {
+  if (!D || !D.verdicts) return '<div class="srow"><div class="d">\u2014</div><div class="nm"><b>Sealing now.</b></div></div>';
+  const lab = { F1: 'energy per answer falls as the mesh folds deeper', F2: `the fall sits near ${D.prediction.target}`,
+    F3: 'the fall is not bought with accuracy', F4: "the instrument's own limit is stated", F5: 'no fabricated number' };
+  const why = {
+    F1: `not testable on its own sealed terms, and the raw curve goes the other way: every step is above 1 (${(D.F1.raw.steps || []).map((s) => sig(s.ratio)).join(', ')})`,
+    F2: `the raw mean step is ${sig(D.F2.raw.meanRatio)}, well outside the window ${D.prediction.window[0]} to ${D.prediction.window[1]} that was declared first`,
+    F3: `recall ${D.curve.map((c) => fmt(c.recall * 100, 1) + '%').join(' / ')} \u2014 every fold past the first loses more than the ${D.F3.maxDropPoints} points the rule allows`,
+    F4: `the package moved ${sig(D.F4.movedW)} W between idle and twelve verified busy processes: it is at its sustained limit, so work here is paid in time, not in extra watts`,
+    F5: 'every figure above is read from data/fold.json and worked out again in your browser',
+  };
+  const state = (k) => (D.verdicts[k] === true ? 'pass' : D.verdicts[k] === null ? 'not tested' : 'red \u00b7 kept');
+  const cls = (k) => (D.verdicts[k] === true ? 'cy' : 'rd');
+  return Object.keys(lab).map((k) => `<div class="srow${D.verdicts[k] === true ? '' : ' red'}"><div class="d">${k}</div>`
+    + `<div class="nm"><b>${esc(lab[k])}</b><span>${esc(why[k])}</span><span class="tag ${cls(k)}">${state(k)}</span></div></div>`).join('');
 }
