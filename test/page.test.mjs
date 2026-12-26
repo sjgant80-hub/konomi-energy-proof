@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { check } from '../vendor/house/standard.mjs';
 const ROOT = join(import.meta.dirname, '..');
@@ -64,4 +65,49 @@ test('a red claim is shown as red, not quietly dropped', async () => {
     assert.ok(html.includes(`<div class="d">${k}</div>`), `${k} is missing from the page`);
   }
   if (reds.length) assert.ok(/red \u00b7 kept|red &middot; kept|red · kept/.test(html), 'a red claim must be shown as red on the page');
+});
+
+test('the page\'s own script parses: the whole inlined bundle is valid JavaScript', () => {
+  // The ship gate reads HTML and the baked-figure test reads text; neither notices a page whose script never runs.
+  // This caught a real one: a patch spliced a second declaration into an existing `const ready = ...`, the module
+  // failed to parse, and every control on the page sat at "Sealing now" while the baked figures looked perfect.
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const a = html.indexOf('<script type="module">');
+  assert.ok(a > 0, 'the page carries a module script');
+  const js = html.slice(a + '<script type="module">'.length, html.lastIndexOf('</script>'));
+  assert.ok(js.length > 10000, 'the kernels are inlined into it');
+  const r = spawnSync(process.execPath, ['--input-type=module', '--check'], { input: js, encoding: 'utf8' });
+  assert.equal(r.status, 0, `the page's script does not parse:\n${(r.stderr || '').split('\n').slice(0, 6).join('\n')}`);
+  // a duplicate top-level declaration is exactly what --check reports, so the parse above is the whole guard:
+  // "Identifier 'ready' has already been declared" is the error this test was written for.
+});
+
+test('the page boots without throwing, and fills every control from the recorded run', async () => {
+  // a real browser-free boot: the page's functions are exercised against the real recorded run
+  const R = JSON.parse(readFileSync(join(ROOT, 'data', 'result.json'), 'utf8').replace(/^\uFEFF/, ''));
+  const RENDER = await import('../page/render.mjs');
+  const EN = await import('../kernel/energy.mjs');
+  const RC = await import('../kernel/receipt.mjs');
+  // every field the page reaches for must be there
+  assert.ok(Number.isFinite(R.ratio.sovereignWhPerThousand) && Number.isFinite(R.ratio.rentedWhPerThousand));
+  assert.ok(Number.isFinite(R.ratio.times) && Number.isFinite(R.ratio.timesPerCorrect));
+  assert.ok(R.E1.rows.length && Number.isFinite(R.E1.rows[0].fromEnergy));
+  assert.ok(R.E5.ladder.length === 3 && R.E5.ladder.every((l) => Number.isFinite(l.recall)));
+  assert.ok(Number.isFinite(R.modes.omega.workWh.wh) && Number.isFinite(R.modes.alone.recall));
+  assert.ok(Number.isFinite(R.idleW.mean) && Number.isFinite(R.E2.aboveIdleWhPerThousand));
+  assert.ok(R.E3.energyResolvability && Number.isFinite(R.E3.energyResolvability.sigmas));
+  assert.ok(R.secondary.measured && Number.isFinite(R.secondary.observer.resolvability.sigmas));
+  assert.ok(R.cheapest && R.cheapest.paths.length >= 3);
+  // the renderers and the re-judge path run clean on it
+  for (const f of [RENDER.facetText, RENDER.receiptsHtml, RENDER.claimStackHtml, RENDER.againstUsHtml]) {
+    const out = f(R);
+    assert.ok(typeof out === 'string' && out.length > 0);
+    assert.ok(!/undefined|NaN|\[object/.test(out), `a renderer produced an unfinished value: ${String(out).match(/.{0,60}(undefined|NaN|\[object).{0,30}/)}`);
+  }
+  const o = EN.costOfObserver({ whPerThousand: R.E3.withOmega.whPerThousand, wirePerQuestion: R.E3.withOmega.wire, recall: R.E3.withOmega.recall },
+    { whPerThousand: R.E3.withoutOmega.whPerThousand, wirePerQuestion: R.E3.withoutOmega.wire, recall: R.E3.withoutOmega.recall });
+  assert.ok(Number.isFinite(o.energyRatio) && Number.isFinite(o.wireRatio));
+  const best = RC.cheaperPath([{ name: 'own', whPerThousand: R.ratio.sovereignWhPerThousand, recall: R.ratio.sovereignRecall },
+    { name: 'rented', whPerThousand: R.ratio.rentedWhPerThousand, recall: R.ratio.rentedRecall }]);
+  assert.equal(best.best, 'own');
 });

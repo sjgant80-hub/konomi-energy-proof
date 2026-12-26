@@ -149,7 +149,7 @@ function rejudge() {
   } catch (err) { out.textContent = 'Could not judge the run: ' + err.message; }
 }
 
-const ready = async function sealDiff() {
+async function sealDiff() {
   try {
     const d = await (await fetch('data/seal-diff.json', { cache: 'no-store' })).json();
     $('sealDiffIn').innerHTML = `<p>${esc(d.statement)}</p>`
