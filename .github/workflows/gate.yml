@@ -1,0 +1,31 @@
+name: gate
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: the kernels' own tests
+        run: node --test test/cube.test.mjs test/energy.test.mjs test/receipt.test.mjs test/organs.test.mjs
+      - name: the page is built and holds to the house standard
+        run: node scripts/make-page.mjs && node --test test/page.test.mjs
+      - name: every figure on the page comes from the recorded run
+        run: node scripts/analyse.mjs > /dev/null && node scripts/energy-gate.mjs --check
+  mutation:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        kernel: ['kernel/cube.mjs', 'kernel/energy.mjs', 'kernel/receipt.mjs']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: witness
+        run: git clone --depth 1 https://github.com/sjgant80-hub/witness.git /tmp/witness
+      - name: the mutation gate on ${{ matrix.kernel }}
+        run: node scripts/gates.mjs --witness /tmp/witness/witness.mjs --only ${{ matrix.kernel }}
+      - name: the record must match
+        run: node scripts/gates.mjs --record

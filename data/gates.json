@@ -1,0 +1,32 @@
+{
+ "witness": "v0.6",
+ "total": 132,
+ "killed": 127,
+ "clean": true,
+ "files": {
+  "kernel/cube.mjs": {
+   "total": 46,
+   "killed": 43,
+   "ignored": 3,
+   "clean": true
+  },
+  "kernel/energy.mjs": {
+   "total": 55,
+   "killed": 55,
+   "ignored": 0,
+   "clean": true
+  },
+  "kernel/receipt.mjs": {
+   "total": 31,
+   "killed": 29,
+   "ignored": 2,
+   "clean": true
+  }
+ },
+ "nothingToMutate": {
+  "vendor/organs/konomi-mesh/**": "konomi-mesh and the organs it carries, byte for byte: pinned by SHA-256 in vendor/organs/konomi-mesh/SOURCE.json and held by test/organs.test.mjs; each is mutation-gated in its own repository",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard",
+  "vendor/light/**": "LIGHT, byte for byte, pinned by SHA-256; gated in konomi-tongue",
+  "scripts/*.mjs, scripts/*.ps1, scripts/*.py, page/app.js": "the measuring harness and the page glue: the runners that drive the cube, the meter that reads the counters, the rented-side harness, the analysis and the page build. Not kernels. They are held instead by the sealed run itself (the numbers they produce are re-derived in the browser from the recorded files) and by test/page.test.mjs."
+ }
+}

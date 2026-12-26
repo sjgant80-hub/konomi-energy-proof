@@ -1,0 +1,798 @@
+{
+ "v": "konomi-energy-proof/result-1",
+ "at": "2026-12-26T04:45:50.660Z",
+ "sealedAt": "2026-12-26T03:11:00.615Z",
+ "host": {
+  "cores": 10,
+  "ramGB": 15.7,
+  "os": "Microsoft Windows 11 Home",
+  "logical": 12,
+  "gpu": "Intel(R) Iris(R) Xe Graphics",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-1255U"
+ },
+ "instrument": {
+  "source": "Intel RAPL via Windows Energy Metering Interface",
+  "counter": "\\Energy Meter(RAPL_Package0_PKG)\\Energy",
+  "energyUnit": "pWh",
+  "powerUnit": "mW",
+  "timeUnit": "ms",
+  "unitsEstablishedBy": "scripts/calibrate.ps1 on this machine, cross-checked against the independent Power counter",
+  "cpu": "12th Gen Intel Core i7-1255U",
+  "domainsUnsupported": [
+   "RAPL_Package0_DRAM"
+  ]
+ },
+ "idleW": {
+  "n": 5,
+  "mean": 15.256895676959093,
+  "sd": 0.06587267678060844,
+  "relSdPct": 0.4317567490488194,
+  "min": 15.186051959987203,
+  "max": 15.36113016232792
+ },
+ "E1": {
+  "n": 6,
+  "tolerancePct": 5,
+  "method": "both counters as interval means over the same window, idle and loaded, as the claim was sealed",
+  "diffPct": {
+   "n": 6,
+   "mean": 2.917259043595967,
+   "sd": 0.5483404737439331,
+   "relSdPct": 18.796427247270433,
+   "min": 1.8172392938272512,
+   "max": 3.314759314399685
+  },
+  "agreed": 6,
+  "pass": true,
+  "rows": [
+   {
+    "load": false,
+    "fromEnergy": 15.59949477217259,
+    "fromPower": 15.122204186279962,
+    "agree": true,
+    "diffPct": 3.059654128953273
+   },
+   {
+    "load": false,
+    "fromEnergy": 15.407016409945763,
+    "fromPower": 15.127034053737816,
+    "agree": true,
+    "diffPct": 1.8172392938272512
+   },
+   {
+    "load": false,
+    "fromEnergy": 15.489666553595692,
+    "fromPower": 15.015242623008936,
+    "agree": true,
+    "diffPct": 3.062841468828298
+   },
+   {
+    "load": true,
+    "fromEnergy": 15.34621273765124,
+    "fromPower": 14.857044349608652,
+    "agree": true,
+    "diffPct": 3.187551198494956
+   },
+   {
+    "load": true,
+    "fromEnergy": 15.400831574843282,
+    "fromPower": 14.890331075721157,
+    "agree": true,
+    "diffPct": 3.314759314399685
+   },
+   {
+    "load": true,
+    "fromEnergy": 15.414124093785196,
+    "fromPower": 14.94221931941384,
+    "agree": true,
+    "diffPct": 3.0615088570723374
+   }
+  ],
+  "endpointComparison": {
+   "note": "the matrix read the power counter only at each run's end: an endpoint sample against an interval mean, which is a looser comparison than the claim asks for and is not the claim",
+   "n": 51,
+   "diffPct": {
+    "n": 51,
+    "mean": 5.4565651701448825,
+    "sd": 2.9550905633482616,
+    "relSdPct": 54.15660715493293,
+    "min": 0.3681447285769282,
+    "max": 12.128147862188479
+   },
+   "agreed": 25
+  }
+ },
+ "E2": {
+  "whPerThousand": 0.8241574152293103,
+  "sd": 0.2680292417206457,
+  "relSdPct": 32.521607737530374,
+  "maxRelSdPct": 15,
+  "pass": false,
+  "units": 116,
+  "repeats": 5,
+  "aboveIdleWhPerThousand": 0.2608286929040414
+ },
+ "E3": {
+  "energyRatio": 0.8869250576632631,
+  "wireRatio": 10,
+  "recallDelta": 0,
+  "energyDeltaWhPerThousand": 0.09319155220344832,
+  "pass": false,
+  "lostTooMuch": false,
+  "fewerMessages": true,
+  "noMoreEnergy": false,
+  "corpusClaim": 4.5,
+  "tolerances": {
+   "maxRecallLossPoints": 1,
+   "requireFewerMessages": true,
+   "requireNoMoreEnergy": true
+  },
+  "energyDifferenceResolvable": false,
+  "energyResolvability": {
+   "resolvable": false,
+   "sigmas": 0.316306064654004,
+   "gap": 0.09319155220344832,
+   "se": 0.29462461399653295
+  },
+  "energyNote": "the two energy figures are closer together than the spread of their own repeats: on this instrument, at this workload size, the centre and the ring cannot be told apart on electricity",
+  "withOmega": {
+   "whPerThousand": 0.8241574152293103,
+   "recall": 0.9605263157894737,
+   "wire": 8,
+   "hops": 1
+  },
+  "withoutOmega": {
+   "whPerThousand": 0.730965863025862,
+   "recall": 0.9605263157894737,
+   "wire": 80,
+   "hops": 3
+  },
+  "floorNoExchange": {
+   "whPerThousand": 0,
+   "recall": 0.10526315789473684
+  }
+ },
+ "E4": {
+  "measured": true,
+  "repeats": 2,
+  "gpu": "NVIDIA GeForce RTX 4090, 450.00 W, 595.112.13",
+  "genModel": "qwen2.5:7b-instruct",
+  "embModel": "nomic-embed-text",
+  "corpusSha256": "ece88f535f14e6678777632e48f2f83c05cbca86cdd09b7e3a9468ba3b3744c7",
+  "sameCorpus": true,
+  "units": 116,
+  "instrument": "the GPU board power sensor (nvidia-smi power.draw), sampled at 5 Hz and integrated by trapezoid; this card exposes no cumulative energy counter",
+  "workWh": {
+   "n": 2,
+   "mean": 0.3229866532832384,
+   "sd": 0.001587016280963349,
+   "relSdPct": 0.4913566132937507,
+   "min": 0.3218644633091157,
+   "max": 0.324108843257361
+  },
+  "whPerThousand": {
+   "n": 2,
+   "mean": 2.784367700717572,
+   "sd": 0.01368117483589083,
+   "relSdPct": 0.4913566132937468,
+   "min": 2.774693649216515,
+   "max": 2.794041752218629
+  },
+  "meanW": {
+   "n": 2,
+   "mean": 88.12053571428567,
+   "sd": 0.5214912511250567,
+   "relSdPct": 0.59179310123113,
+   "min": 87.75178571428569,
+   "max": 88.48928571428566
+  },
+  "maxW": {
+   "n": 2,
+   "mean": 98.39500000000001,
+   "sd": 1.2515790027001863,
+   "relSdPct": 1.271994514660487,
+   "min": 97.51,
+   "max": 99.28
+  },
+  "minW": {
+   "n": 2,
+   "mean": 70.405,
+   "sd": 2.5950818869546306,
+   "relSdPct": 3.685934077060763,
+   "min": 68.57,
+   "max": 72.24
+  },
+  "seconds": {
+   "n": 2,
+   "mean": 13.420844912528992,
+   "sd": 0.0248910857935638,
+   "relSdPct": 0.18546586266209508,
+   "min": 13.403244256973267,
+   "max": 13.438445568084717
+  },
+  "samples": {
+   "n": 2,
+   "mean": 56,
+   "sd": 0,
+   "relSdPct": 0,
+   "min": 56,
+   "max": 56
+  },
+  "recall": {
+   "n": 2,
+   "mean": 0.6710526315789473,
+   "sd": 0,
+   "relSdPct": 0,
+   "min": 0.6710526315789473,
+   "max": 0.6710526315789473
+  },
+  "refuseRate": {
+   "n": 2,
+   "mean": 0.85,
+   "sd": 0,
+   "relSdPct": 0,
+   "min": 0.85,
+   "max": 0.85
+  },
+  "setupWh": {
+   "n": 2,
+   "mean": 0.09144404046403037,
+   "sd": 0.019540647008118424,
+   "relSdPct": 21.368967194537692,
+   "min": 0.07762671645581722,
+   "max": 0.10526136447224353
+  },
+  "aboveIdleWhPerThousand": {
+   "n": 2,
+   "mean": 0.5216117541908758,
+   "sd": 0.10127851304333119,
+   "relSdPct": 19.41645529066622,
+   "min": 0.44999703082944614,
+   "max": 0.5932264775523055
+  },
+  "whPerThousandCorrect": {
+   "n": 2,
+   "mean": 6.333071633004673,
+   "sd": 0.03111796629339876,
+   "relSdPct": 0.491356613293747,
+   "min": 6.311067908021877,
+   "max": 6.35507535798747
+  },
+  "coldStart": {
+   "seconds": 34.626925468444824,
+   "wh": 1.3464600114332304,
+   "meanW": 139.7429452054794,
+   "maxW": 240.82,
+   "whPerThousand": 11.607413891665779,
+   "note": "the first run of all, with the model being read into the card's memory; reported, not averaged in"
+  },
+  "tokens": 93557,
+  "topk": 8,
+  "excluded": [
+   "the GPU board only: not its host processor, its memory, the chassis fans, or the building around it",
+   "the datacentre itself: cooling, power conversion and distribution are on top of this figure, not in it"
+  ]
+ },
+ "E5": {
+  "ladder": [
+   {
+    "rounds": 1,
+    "recall": 0.47368421052631576,
+    "wirePerQuestion": 32,
+    "saturated": false,
+    "whPerThousand": 0,
+    "repeats": 3
+   },
+   {
+    "rounds": 2,
+    "recall": 0.7763157894736842,
+    "wirePerQuestion": 56,
+    "saturated": false,
+    "whPerThousand": 0.08271074137873566,
+    "repeats": 3
+   },
+   {
+    "rounds": 3,
+    "recall": 0.9605263157894737,
+    "wirePerQuestion": 80,
+    "saturated": true,
+    "whPerThousand": 0.730965863025862,
+    "repeats": 5
+   }
+  ],
+  "undividedRecall": 0.9605263157894737,
+  "monotonic": true,
+  "oneRoundStrictlyWorse": true,
+  "gapToUndividedPoints": 0,
+  "maxGapPoints": 1,
+  "pass": true
+ },
+ "modes": {
+  "omega": {
+   "mode": "omega",
+   "repeats": 5,
+   "fullWh": {
+    "n": 5,
+    "mean": 0.1645638920556,
+    "sd": 0.031091392039594896,
+    "relSdPct": 18.893204123472163,
+    "min": 0.136284607222,
+    "max": 0.211563944722
+   },
+   "setupWh": {
+    "n": 5,
+    "mean": 0.068961631889,
+    "sd": 0.004633383455342068,
+    "relSdPct": 6.718784530505194,
+    "min": 0.062147477778,
+    "max": 0.074560028889
+   },
+   "workWh": {
+    "wh": 0.09560226016659999,
+    "raw": 0.09560226016659999,
+    "clamped": false
+   },
+   "workWhPerRepeat": {
+    "n": 5,
+    "mean": 0.09560226016659999,
+    "sd": 0.0310913920395949,
+    "relSdPct": 32.521607737530374,
+    "min": 0.06732297533300001,
+    "max": 0.142602312833
+   },
+   "seconds": {
+    "full": {
+     "n": 5,
+     "mean": 38.46506000000001,
+     "sd": 7.414729229243641,
+     "relSdPct": 19.27653103685173,
+     "min": 31.7818,
+     "max": 49.7203
+    },
+    "setup": {
+     "n": 5,
+     "mean": 15.53982,
+     "sd": 1.0007004631756704,
+     "relSdPct": 6.439588509877658,
+     "min": 14.1509,
+     "max": 16.669700000000002
+    }
+   },
+   "meanW": {
+    "n": 5,
+    "mean": 15.410097756823992,
+    "sd": 0.0569953793714261,
+    "relSdPct": 0.3698573511396906,
+    "min": 15.318307129806755,
+    "max": 15.471369370071912
+   },
+   "units": 116,
+   "whPerThousand": 0.8241574152293103,
+   "whPerThousandSd": 0.2680292417206457,
+   "whPerThousandAboveIdle": 0.2608286929040414,
+   "recall": 0.9605263157894737,
+   "refuseRate": 1,
+   "wirePerQuestion": 8,
+   "hops": 1,
+   "processes": {
+    "vertices": 8,
+    "omega": 1,
+    "total": 9,
+    "real": true
+   },
+   "workMs": 15419
+  },
+  "ring": {
+   "mode": "ring",
+   "repeats": 5,
+   "fullWh": {
+    "n": 5,
+    "mean": 0.1577098710554,
+    "sd": 0.06981028433757556,
+    "relSdPct": 44.2650062867991,
+    "min": 0.088791159444,
+    "max": 0.25513311
+   },
+   "setupWh": {
+    "n": 5,
+    "mean": 0.07291783094439999,
+    "sd": 0.0028035794916558784,
+    "relSdPct": 3.8448476255329287,
+    "min": 0.068781702222,
+    "max": 0.07584075777799999
+   },
+   "workWh": {
+    "wh": 0.084792040111,
+    "raw": 0.084792040111,
+    "clamped": false
+   },
+   "workWhPerRepeat": {
+    "n": 5,
+    "mean": 0.08479204011100001,
+    "sd": 0.06981028433757556,
+    "relSdPct": 82.33117666020058,
+    "min": 0.015873328499600006,
+    "max": 0.1822152790556
+   },
+   "seconds": {
+    "full": {
+     "n": 5,
+     "mean": 36.9177,
+     "sd": 16.90385518897982,
+     "relSdPct": 45.78794233925683,
+     "min": 20.396,
+     "max": 60.5464
+    },
+    "setup": {
+     "n": 5,
+     "mean": 16.51464,
+     "sd": 0.6810505950368156,
+     "relSdPct": 4.123920321828484,
+     "min": 15.415799999999999,
+     "max": 17.1522
+    }
+   },
+   "meanW": {
+    "n": 5,
+    "mean": 15.477604938723559,
+    "sd": 0.2864859106795946,
+    "relSdPct": 1.8509705591646997,
+    "min": 15.169839673872607,
+    "max": 15.871347488484817
+   },
+   "units": 116,
+   "whPerThousand": 0.730965863025862,
+   "whPerThousandSd": 0.6018127960135825,
+   "whPerThousandAboveIdle": 0,
+   "recall": 0.9605263157894737,
+   "refuseRate": 1,
+   "wirePerQuestion": 80,
+   "hops": 3,
+   "processes": {
+    "vertices": 8,
+    "omega": 0,
+    "total": 8,
+    "real": true
+   },
+   "workMs": 24494
+  },
+  "alone": {
+   "mode": "alone",
+   "repeats": 5,
+   "fullWh": {
+    "n": 5,
+    "mean": 0.0730536813334,
+    "sd": 0.002569173646702818,
+    "relSdPct": 3.51682981584146,
+    "min": 0.068741645555,
+    "max": 0.075254395278
+   },
+   "setupWh": {
+    "n": 5,
+    "mean": 0.07428436988899999,
+    "sd": 0.010740758024982843,
+    "relSdPct": 14.45897439936868,
+    "min": 0.062520035278,
+    "max": 0.0918679825
+   },
+   "workWh": {
+    "wh": 0,
+    "raw": -0.0012306885555999902,
+    "clamped": true
+   },
+   "workWhPerRepeat": {
+    "n": 5,
+    "mean": -0.0012306885555999902,
+    "sd": 0.002569173646702818,
+    "relSdPct": 208.75904265236986,
+    "min": -0.005542724333999993,
+    "max": 0.0009700253890000121
+   },
+   "seconds": {
+    "full": {
+     "n": 5,
+     "mean": 16.55414,
+     "sd": 0.5557278227693832,
+     "relSdPct": 3.3570322757291113,
+     "min": 15.667200000000001,
+     "max": 17.0946
+    },
+    "setup": {
+     "n": 5,
+     "mean": 16.83418,
+     "sd": 2.584054597333423,
+     "relSdPct": 15.350047328313128,
+     "min": 14.1065,
+     "max": 21.1036
+    }
+   },
+   "meanW": {
+    "n": 5,
+    "mean": 15.886605292079327,
+    "sd": 0.14259847017467814,
+    "relSdPct": 0.8976018951372465,
+    "min": 15.779942727534563,
+    "max": 16.131720616381333
+   },
+   "units": 116,
+   "whPerThousand": 0,
+   "whPerThousandSd": 0.02214804867847257,
+   "whPerThousandAboveIdle": 0,
+   "recall": 0.10526315789473684,
+   "refuseRate": 1,
+   "wirePerQuestion": 1,
+   "hops": 0,
+   "processes": {
+    "vertices": 8,
+    "omega": 0,
+    "total": 8,
+    "real": true
+   },
+   "workMs": 4491
+  },
+  "single": {
+   "mode": "single",
+   "repeats": 5,
+   "fullWh": {
+    "n": 5,
+    "mean": 0.0902133303886,
+    "sd": 0.007181531037091519,
+    "relSdPct": 7.960609597447062,
+    "min": 0.083675919722,
+    "max": 0.100544707222
+   },
+   "setupWh": {
+    "n": 5,
+    "mean": 0.08348174316639999,
+    "sd": 0.0054839079644821796,
+    "relSdPct": 6.568990723578184,
+    "min": 0.073703724445,
+    "max": 0.086473176389
+   },
+   "workWh": {
+    "wh": 0.006731587222200006,
+    "raw": 0.006731587222200006,
+    "clamped": false
+   },
+   "workWhPerRepeat": {
+    "n": 5,
+    "mean": 0.006731587222200011,
+    "sd": 0.007181531037091519,
+    "relSdPct": 106.68406721980284,
+    "min": 0.00019417655560001468,
+    "max": 0.01706296405560001
+   },
+   "seconds": {
+    "full": {
+     "n": 5,
+     "mean": 20.65088,
+     "sd": 1.5387343279461856,
+     "relSdPct": 7.451180424011885,
+     "min": 19.326700000000002,
+     "max": 22.871
+    },
+    "setup": {
+     "n": 5,
+     "mean": 18.975839999999998,
+     "sd": 1.2480428530302956,
+     "relSdPct": 6.577009782071812,
+     "min": 16.7561,
+     "max": 19.6666
+    }
+   },
+   "meanW": {
+    "n": 5,
+    "mean": 15.722094003333023,
+    "sd": 0.11080965133446562,
+    "relSdPct": 0.7048021167598565,
+    "min": 15.586354455209786,
+    "max": 15.826189835918923
+   },
+   "units": 116,
+   "whPerThousand": 0.05803092432931039,
+   "whPerThousandSd": 0.061909750319754465,
+   "whPerThousandAboveIdle": 0,
+   "recall": 0.9605263157894737,
+   "refuseRate": 1,
+   "wirePerQuestion": 80,
+   "hops": 0,
+   "processes": {
+    "vertices": 8,
+    "omega": 0,
+    "total": 8,
+    "real": true
+   },
+   "workMs": 11399
+  }
+ },
+ "ratio": {
+  "sovereignWhPerThousand": 0.8241574152293103,
+  "rentedWhPerThousand": 2.784367700717572,
+  "times": 3.378441605045634,
+  "sovereignWhPerThousandCorrect": 1.3096200022821916,
+  "rentedWhPerThousandCorrect": 6.333071633004673,
+  "timesPerCorrect": 4.835808571928064,
+  "sovereignRecall": 0.9605263157894737,
+  "rentedRecall": 0.6710526315789473,
+  "basis": "CPU package against GPU board - the silicon doing the work on each side, each measured by its own instrument"
+ },
+ "secondary": {
+  "measured": true,
+  "note": "SECONDARY measurement. The same sealed corpus, the same sealed questions, put through the cube eight times over so the work phase is long against the setup and the machine idle noise does not drown the subtraction. The --repeat flag was added after the seal, so this is never the primary result.",
+  "modes": {
+   "omega": {
+    "mode": "omega",
+    "repeats": 3,
+    "units": 928,
+    "fullWh": {
+     "n": 3,
+     "mean": 0.31588805379633333,
+     "sd": 0.06397718815397603,
+     "relSdPct": 20.253120491610893,
+     "min": 0.2686264625,
+     "max": 0.388690356389
+    },
+    "setupWh": {
+     "n": 3,
+     "mean": 0.05406821981433333,
+     "sd": 0.00583907140201474,
+     "relSdPct": 10.799451918457315,
+     "min": 0.049671825555,
+     "max": 0.060693441111
+    },
+    "workWh": {
+     "wh": 0.261819833982,
+     "raw": 0.261819833982,
+     "clamped": false
+    },
+    "workWhPerRepeat": {
+     "n": 3,
+     "mean": 0.261819833982,
+     "sd": 0.06397718815397602,
+     "relSdPct": 24.43557738959319,
+     "min": 0.21455824268566667,
+     "max": 0.33462213657466666
+    },
+    "whPerThousand": 0.2821334417909483,
+    "whPerThousandSd": 0.06894093551075002,
+    "relSdPct": 24.43557738959319,
+    "recall": 0.9605263157894737,
+    "wirePerQuestion": 8,
+    "quizRepeated": 8,
+    "seconds": {
+     "n": 3,
+     "mean": 74.8227,
+     "sd": 15.425134579963963,
+     "relSdPct": 20.615581340908527,
+     "min": 63.4898,
+     "max": 92.3891
+    }
+   },
+   "ring": {
+    "mode": "ring",
+    "repeats": 3,
+    "units": 928,
+    "fullWh": {
+     "n": 3,
+     "mean": 0.47534652148133333,
+     "sd": 0.08311899502986134,
+     "relSdPct": 17.48597944313039,
+     "min": 0.404521296667,
+     "max": 0.566853768055
+    },
+    "setupWh": {
+     "n": 3,
+     "mean": 0.070100313241,
+     "sd": 0.00421509427207118,
+     "relSdPct": 6.012946415203566,
+     "min": 0.06652863333299999,
+     "max": 0.07474960333399999
+    },
+    "workWh": {
+     "wh": 0.4052462082403333,
+     "raw": 0.4052462082403333,
+     "clamped": false
+    },
+    "workWhPerRepeat": {
+     "n": 3,
+     "mean": 0.40524620824033336,
+     "sd": 0.08311899502986134,
+     "relSdPct": 20.5107397280241,
+     "min": 0.334420983426,
+     "max": 0.496753454814
+    },
+    "whPerThousand": 0.4366877243969109,
+    "whPerThousandSd": 0.0895678825752816,
+    "relSdPct": 20.5107397280241,
+    "recall": 0.9605263157894737,
+    "wirePerQuestion": 80,
+    "quizRepeated": 8,
+    "seconds": {
+     "n": 3,
+     "mean": 113.34116666666667,
+     "sd": 20.110099744738537,
+     "relSdPct": 17.742979304140924,
+     "min": 95.997,
+     "max": 135.3849
+    }
+   }
+  },
+  "observer": {
+   "energyRatio": 1.5478056115038015,
+   "wireRatio": 10,
+   "recallDelta": 0,
+   "energyDeltaWhPerThousand": -0.1545542826059626,
+   "pass": true,
+   "lostTooMuch": false,
+   "fewerMessages": true,
+   "noMoreEnergy": true,
+   "resolvable": true,
+   "resolvability": {
+    "resolvable": true,
+    "sigmas": 2.3684096838508726,
+    "gap": 0.1545542826059626,
+    "se": 0.06525656589727664
+   }
+  },
+  "unitsPerRun": 928,
+  "quizRepeated": 8
+ },
+ "cheapest": {
+  "paths": [
+   {
+    "name": "alone",
+    "whPerThousand": 0,
+    "sd": 0.02214804867847257,
+    "recall": 0.10526315789473684,
+    "relSdPct": 208.75904265236986,
+    "workMs": 4491,
+    "clamped": true
+   },
+   {
+    "name": "single",
+    "whPerThousand": 0.05803092432931039,
+    "sd": 0.061909750319754465,
+    "recall": 0.9605263157894737,
+    "relSdPct": 106.68406721980284,
+    "workMs": 11399,
+    "clamped": false
+   },
+   {
+    "name": "ring",
+    "whPerThousand": 0.730965863025862,
+    "sd": 0.6018127960135825,
+    "recall": 0.9605263157894737,
+    "relSdPct": 82.33117666020058,
+    "workMs": 24494,
+    "clamped": false
+   },
+   {
+    "name": "omega",
+    "whPerThousand": 0.8241574152293103,
+    "sd": 0.2680292417206457,
+    "recall": 0.9605263157894737,
+    "relSdPct": 32.521607737530374,
+    "workMs": 15419,
+    "clamped": false
+   }
+  ],
+  "singleBeatsCube": true,
+  "singleVsCube": {
+   "resolvable": true,
+   "sigmas": 6.227539125734185,
+   "gap": 0.7661264909,
+   "se": 0.12302234886556072
+  },
+  "timesCheaper": 14.202038391675988,
+  "sameRecall": true,
+  "reading": "On one machine at this scale the undivided node is the cheaper path, at the same recall, and the gap is resolvable. The cube is not the way to spend less current on one laptop. It is the way to answer without any one node holding more than its own share, and to keep answering as the device gets smaller - which is what konomi-mesh measures on its own device ladder."
+ },
+ "verdicts": {
+  "E1": true,
+  "E2": false,
+  "E3": false,
+  "E4": true,
+  "E5": true,
+  "E6": true
+ }
+}

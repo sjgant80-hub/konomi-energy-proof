@@ -1,0 +1,63 @@
+﻿{
+    "v":  "konomi-energy-proof/e1-1",
+    "at":  "2026-12-26T03:59:00.5051201Z",
+    "method":  "both counters as interval means over the same window, as claim E1 was sealed",
+    "tolerancePct":  5,
+    "seconds":  30,
+    "rows":  [
+                 {
+                     "load":  false,
+                     "rep":  1,
+                     "seconds":  31.27,
+                     "samples":  22,
+                     "fromEnergyW":  15.599494772172591,
+                     "fromPowerW":  15.122204186279962,
+                     "diffPct":  3.059654128953273
+                 },
+                 {
+                     "load":  false,
+                     "rep":  2,
+                     "seconds":  31.26,
+                     "samples":  22,
+                     "fromEnergyW":  15.407016409945763,
+                     "fromPowerW":  15.127034053737816,
+                     "diffPct":  1.8172392938272512
+                 },
+                 {
+                     "load":  false,
+                     "rep":  3,
+                     "seconds":  31.27,
+                     "samples":  22,
+                     "fromEnergyW":  15.489666553595692,
+                     "fromPowerW":  15.015242623008936,
+                     "diffPct":  3.0628414688282981
+                 },
+                 {
+                     "load":  true,
+                     "rep":  1,
+                     "seconds":  31.22,
+                     "samples":  22,
+                     "fromEnergyW":  15.346212737651239,
+                     "fromPowerW":  14.857044349608652,
+                     "diffPct":  3.1875511984949561
+                 },
+                 {
+                     "load":  true,
+                     "rep":  2,
+                     "seconds":  31.25,
+                     "samples":  22,
+                     "fromEnergyW":  15.400831574843282,
+                     "fromPowerW":  14.890331075721157,
+                     "diffPct":  3.314759314399685
+                 },
+                 {
+                     "load":  true,
+                     "rep":  3,
+                     "seconds":  31.26,
+                     "samples":  22,
+                     "fromEnergyW":  15.414124093785196,
+                     "fromPowerW":  14.942219319413841,
+                     "diffPct":  3.0615088570723374
+                 }
+             ]
+}

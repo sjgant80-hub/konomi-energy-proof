@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Konomi Energy Proof</title>
+<meta name="description" content="Put your own AI workload and your own electricity tariff in, and see what it costs in watts and pounds on your own machines against a rented cloud GPU. Both figures measured on real hardware from the chips' own energy counters.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+.calc{display:grid;gap:14px}
+.calc .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.calc .fields{grid-template-columns:1fr}}
+.calc label{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.calc input{width:100%;background:#040b14;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:500 17px var(--mono);padding:11px 12px}
+.calc input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+@media(max-width:620px){.verdict{grid-template-columns:1fr}}
+.vcard{background:#040b14;border:1px solid var(--line);border-radius:12px;padding:14px}
+.vcard.win{border-color:var(--cyan-dim);box-shadow:inset 0 0 0 1px rgba(73,232,200,.12)}
+.vcard h4{margin:0 0 8px;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vcard .big{font:600 30px/1.05 var(--display);color:var(--ink);display:block}
+.vcard .big.c{color:var(--cyan)}
+.vcard dl{margin:10px 0 0;display:grid;grid-template-columns:auto auto;gap:4px 10px;font:500 13px var(--mono);color:var(--soft)}
+.vcard dt{color:var(--muted)}
+.vcard dd{margin:0;text-align:right}
+.gap{margin-top:12px;font:600 14px var(--sans);color:var(--cyan)}
+table.m{width:100%;border-collapse:collapse;font:500 13px var(--mono)}
+table.m th,table.m td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line2)}
+table.m th{font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+table.m td.n{text-align:right}
+.diag{width:100%;max-width:560px;height:auto;display:block;margin:6px 0 2px}
+</style>
+</head>
+<body>
+
+<!-- THE PRODUCT, FIRST SCREEN -->
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Konomi Energy Proof</p>
+    <h1>Your AI workload, <em>on your own electric.</em></h1>
+    <p class="sub">Put your own numbers in. This page works out what your AI work costs in watts and in pounds on machines you own, against the same work on a rented cloud GPU — from energy measured on real hardware, by the chips' own counters.</p>
+    <div class="glass calc" style="margin-top:22px;text-align:left">
+      <h3 style="margin:0">Your workload</h3>
+      <div class="fields">
+        <div><label for="docs">Documents a day</label><input id="docs" type="number" min="0" step="1" value="2000" inputmode="numeric"></div>
+        <div><label for="tariff">Your tariff, pence per kWh</label><input id="tariff" type="number" min="0" step="0.1" value="27.0" inputmode="decimal"></div>
+      </div>
+      <div class="verdict" id="verdict">Sealing now.</div>
+      <p class="gap" id="gap">Sealing now.</p>
+      <div class="row"><button id="exportBtn" class="btn primary" type="button">Export my receipt</button><a class="btn ghost" href="#method">How it was measured →</a></div>
+      <p class="out" id="exportOut" aria-live="polite">Your figures stay in this tab. The export is a file you keep.</p>
+    </div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
+</header>
+
+<!-- THE MEASURED NUMBERS -->
+<section class="pad" id="result">
+  <div class="wrap">
+    <p class="kline reveal">Measured, not modelled</p>
+    <h2 class="claim reveal">One sealed run on real hardware. <b>Every number re-derived here.</b></h2>
+    <div class="stats" id="receipts">Sealing now.</div>
+  </div>
+</section>
+
+<!-- START HERE -->
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Three steps, <b>no sign-up.</b></h2>
+    <div class="stack reveal">
+      <div class="srow"><b>1 · Put your workload in</b><span>At the top of this page, type how many documents, transcripts or classifications you push through AI in a day, and the tariff on your electricity bill in pence per kWh.</span></div>
+      <div class="srow"><b>2 · Read the two columns</b><span>One column is that work on machines you own. The other is the same work, same questions, same marking, on a rented cloud GPU. Both come from measured watt-hours.</span></div>
+      <div class="srow"><b>3 · Export your receipt</b><span>Press export. You get a file with your inputs, the measured figures they rest on, the method and what is left out — enough for an accountant or a board paper.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS, TRACED FROM THE REAL RUN -->
+<section class="pad" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Nine nodes. <b>One hop to the centre.</b></h2>
+    <p class="sub2 reveal">Eight small nodes sit on the corners of a cube, each holding one eighth of your material and nothing else. A ninth node sits in the middle and reads all eight at once. Below is the cube this run actually used.</p>
+    <svg class="diag" id="cubeDiagram" viewBox="0 0 560 300" role="img" aria-label="A cube of eight corner nodes addressed 000 to 111, each joined to the three corners one bit away, with a ninth node at the centre joined to all eight."></svg>
+    <div class="stack reveal" id="howStack">Sealing now.</div>
+  </div>
+</section>
+
+<!-- THE BLUEPRINT -->
+<section class="pad alt" id="blueprint">
+  <div class="wrap">
+    <p class="kline reveal">The blueprint</p>
+    <h2 class="claim reveal">Organ by organ, <b>nothing rebuilt.</b></h2>
+    <div class="stack reveal" id="blueprintStack">Sealing now.</div>
+    <details class="honest reveal"><summary>About this build, and the credits it carries</summary><div class="in">
+      <p>This build measures the electricity an AI workload really draws, on hardware anyone can buy, against the same workload on rented datacentre silicon. It stands on organs the estate already had, and rebuilt none of them.</p>
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
+      <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
+      <p>The nine-node cube, the shard-per-node split and the two-byte messages are Konomi. The measurement, the gate and this page are this build's own.</p></div></details>
+  </div>
+</section>
+
+<!-- WHAT IT MEANS FOR YOUR BUSINESS -->
+<section class="pad" id="adoption">
+  <div class="wrap">
+    <p class="kline reveal">For your business</p>
+    <h2 class="claim reveal">What this changes, <b>and how you roll it out.</b></h2>
+    <div class="stack reveal" id="adoptStack">Sealing now.</div>
+  </div>
+</section>
+
+<!-- THE CLAIMS, FIXED FIRST -->
+<section class="pad alt" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
+    <div class="stack reveal" id="claimStack">Sealing now.</div>
+  </div>
+</section>
+
+<!-- THE GLASS -->
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
+    <p class="sub2 reveal">Your browser reads the recorded run and rules on every claim with the same gated code that ruled on it here.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal" id="method"><summary>The method, and the instrument it rests on</summary><div class="in" id="methodIn">Sealing now.</div></details>
+    <details class="honest reveal"><summary>What the measurement found against this build</summary><div class="in" id="againstIn">Sealing now.</div></details>
+    <details class="honest reveal"><summary>What is left out of these figures</summary><div class="in" id="exclIn">Sealing now.</div></details>
+    <details class="honest reveal"><summary>What changed after the run was sealed, and which way it moved a verdict</summary><div class="in" id="sealDiffIn">Sealing now.</div></details>
+    <details class="honest reveal"><summary>What this run does not claim</summary><div class="in">
+      <p><b>One sealed run is one sealed run.</b> One corpus, one task, one pair of machines. It says nothing about other work.</p>
+      <p><b>The rented side is one standard setup.</b> A tuned one could mark higher — and would draw more current, not less, because tuning means a bigger model or more tokens.</p>
+      <p><b>The nodes are processes, not devices.</b> Every message between them is counted. What a message costs on a real network between real machines is not metered here.</p>
+      <p><b>A failed claim stays.</b> It is kept on this page, in red, until a run earns it.</p></div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Konomi Energy Proof</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Measured at the chip, not modelled.</div>
+  </div>
+</footer>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

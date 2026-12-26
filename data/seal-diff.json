@@ -1,0 +1,63 @@
+{
+ "v": "konomi-energy-proof/seal-diff-1",
+ "at": "2026-12-26T04:48:36.765Z",
+ "sealedAt": "2026-12-26T03:11:00.615Z",
+ "unchanged": 6,
+ "changedCount": 2,
+ "kernelsChanged": [],
+ "changed": [
+  {
+   "file": "scripts/run-cube-procs.mjs",
+   "state": "changed",
+   "sealed": "d04fbe6403afcacea97a35f38b1607cfe06996bc60656a4324d95cd709b3617a",
+   "now": "424691f774c6ada998f1c6220e4680edecae0e4057dcaf18b066dfe47b9432db",
+   "kernel": false,
+   "harness": true,
+   "reason": "a --repeat flag was added after the measured run so the same sealed corpus and questions could be put through the cube eight times over for a SECONDARY measurement. It adds no question and changes no answer: with --repeat 1, which is the default and what the sealed run used, the runner behaves exactly as sealed."
+  },
+  {
+   "file": "scripts/run-cube.mjs",
+   "state": "changed",
+   "sealed": "9080fb7dc8f11143ef5552531de63b4a518fdf20cdd4803cb807464deda12869",
+   "now": "a3a29b254030163f91767d82954d6278db258d72fed2f6bb06169eb5ca53785a",
+   "kernel": false,
+   "harness": true,
+   "reason": "the default path to the public-domain book texts was changed from a folder on the machine that ran this to a plain ./books beside the repository, so the private folder name does not sit in a public file and a stranger can point it at their own copy. The corpus is unchanged: re-running the export after the change gave the same SHA-256, ece88f535f14e667."
+  }
+ ],
+ "gatedButNotSealed": [
+  {
+   "file": "kernel/energy.mjs",
+   "sha256": "94577c6d43f7271ab4fb22fd2291ed7aa4cc15f1626726eeed373d5be8e2447b",
+   "note": "written after the seal and before the measured run. It is arithmetic over readings - watt-hours from the counter, means, spreads, ratios - and produces no reading of its own. Its tests are in test/energy.test.mjs and it is mutation-gated."
+  },
+  {
+   "file": "kernel/receipt.mjs",
+   "sha256": "a150286ef5964cd1701024ea77de4117f46e664478ba7474475b9ce34b21fe44",
+   "note": "written after the seal and before the measured run. It seals a measured figure into a receipt so a later run can be held to it. It touches no measurement. Mutation-gated."
+  }
+ ],
+ "afterTheNumbers": [
+  {
+   "what": "the E3 verdict was reading the wrong tolerance keys",
+   "detail": "verdictE3 reads maxRecallLossPoints / requireFewerMessages / requireNoMoreEnergy, but SEAL.json names them E3_maxRecallLossPoints and so on. Unmapped, every bar read as undefined and the verdict came back a PASS it had not earned.",
+   "effect": "STRICTER. Fixed, E3 is red: the centre did not meet the sealed energy bar. A false green was removed, not added."
+  },
+  {
+   "what": "the test for whether two figures can be told apart",
+   "detail": "first written as \"is the gap wider than the two spreads added together\", which is far too strict; replaced with the standard error of the difference of the means, which is the right statistic.",
+   "effect": "NEITHER WAY on the sealed verdict. E3 is red under both. It changed a diagnostic beside the verdict, not the verdict: on the sealed run the gap is 0.32 standard errors, unresolvable under either test."
+  },
+  {
+   "what": "claim E1 was measured a second time, as it was written",
+   "detail": "the matrix recorded the power counter only at each run's END - an endpoint sample against an interval mean. The claim says \"over the same interval\". scripts/e1-counters.ps1 measures both as interval means over the same window, idle and loaded. The 5% bar was not touched.",
+   "effect": "The bar stayed where it was sealed. The endpoint comparison (5.46% mean) is published beside the correct one (2.92% mean) rather than dropped."
+  },
+  {
+   "what": "a longer secondary measurement was run",
+   "detail": "a --repeat flag was added to the runner so the same sealed corpus and the same sealed questions could be put through the cube eight times over, making the work phase long against the setup.",
+   "effect": "It is a SECONDARY figure and is labelled so everywhere. The sealed primary figure and every sealed verdict stand unchanged, E2 and E3 red included."
+  }
+ ],
+ "statement": "The claims, the tolerances, the corpus, the quiz and the cube topology are exactly as sealed. No bar was moved after a number was seen: the one verdict that changed after the numbers were seen went from a false pass to a red."
+}

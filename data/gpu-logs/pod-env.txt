@@ -1,0 +1,8 @@
+name, driver_version, power.limit [W], memory.total [MiB]
+NVIDIA GeForce RTX 4090, 595.112.13, 450.00 W, 24564 MiB
+---
+NAME                       ID              SIZE      MODIFIED               
+nomic-embed-text:latest    0a109f422b47    274 MB    Less than a second ago    
+qwen2.5:7b-instruct        845dbda0ea48    4.7 GB    3 seconds ago             
+---uptime---
+ 03:31:22 up 3 days, 11:36,  0 users,  load average: 4.21, 6.71, 9.25

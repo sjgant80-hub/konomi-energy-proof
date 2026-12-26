@@ -1,0 +1,4 @@
+CLEAN 43/46  kernel/cube.mjs
+CLEAN 55/55  kernel/energy.mjs
+CLEAN 29/31  kernel/receipt.mjs
+GATE EXIT=0

@@ -1,0 +1,96 @@
+{
+ "v": "konomi-energy-proof/seal-1",
+ "round": 1,
+ "firstRound": true,
+ "substrate": "inputs",
+ "sealedAt": "2026-12-26T03:11:00.615Z",
+ "claims": [
+  "E1",
+  "E2",
+  "E3",
+  "E4",
+  "E5",
+  "E6"
+ ],
+ "workload": {
+  "bin": "seal",
+  "books": 6,
+  "perBook": 140,
+  "minParas": 100,
+  "corpusSeed": 11,
+  "quizSeed": 7,
+  "perKind": 20,
+  "holdEvery": 3,
+  "pqK": 128,
+  "pqIters": 8,
+  "rerank": 64,
+  "vertices": 8,
+  "omega": 1,
+  "rounds": 3,
+  "modes": [
+   "omega",
+   "ring",
+   "alone",
+   "single"
+  ],
+  "repeats": 5,
+  "setupRuns": 5,
+  "unit": "one grounded answer",
+  "headline": "watt-hours per 1,000 grounded answers"
+ },
+ "instrument": {
+  "source": "Intel RAPL via Windows Energy Metering Interface",
+  "counter": "\\Energy Meter(RAPL_Package0_PKG)\\Energy",
+  "energyUnit": "pWh",
+  "powerUnit": "mW",
+  "timeUnit": "ms",
+  "unitsEstablishedBy": "scripts/calibrate.ps1 on this machine, cross-checked against the independent Power counter",
+  "cpu": "12th Gen Intel Core i7-1255U",
+  "domainsUnsupported": [
+   "RAPL_Package0_DRAM"
+  ]
+ },
+ "tolerances": {
+  "E1_counterAgreementPct": 5,
+  "E2_maxRelStdDevPct": 15,
+  "E3_maxRecallLossPoints": 1,
+  "E3_requireFewerMessages": true,
+  "E3_requireNoMoreEnergy": true,
+  "E5_maxGapToUndividedPoints": 1,
+  "E6_everyNumberFromData": true
+ },
+ "code": {
+  "kernel/cube.mjs": {
+   "sha256": "4e14eae0573111ccc81fbe7a23f6a63bbe0acced3d9a00cacb4f200ede192652",
+   "bytes": 5311
+  },
+  "scripts/calibrate.ps1": {
+   "sha256": "efcb750ee2d73bb367330e9174d6d5bf08dd132aae15983c12642316ef782621",
+   "bytes": 1990
+  },
+  "scripts/meter.ps1": {
+   "sha256": "be30dd931d02fb51cc85e18ba651ff1c2d2aebbd356c34d21e197fa9a9663482",
+   "bytes": 2802
+  },
+  "scripts/run-cube-procs.mjs": {
+   "sha256": "d04fbe6403afcacea97a35f38b1607cfe06996bc60656a4324d95cd709b3617a",
+   "bytes": 8269
+  },
+  "scripts/run-cube.mjs": {
+   "sha256": "9080fb7dc8f11143ef5552531de63b4a518fdf20cdd4803cb807464deda12869",
+   "bytes": 7347
+  },
+  "scripts/seal.mjs": {
+   "sha256": "3c81bf65d188cecb9a7fae32edbe5bf354616d9ff6a61555e8f654358a2be7de",
+   "bytes": 2230
+  },
+  "scripts/vertex.mjs": {
+   "sha256": "0f0a1a7f6c0b96e28e94015ce02d5d9efafbff73a75f593cd6732e1837ff9e9b",
+   "bytes": 2799
+  },
+  "CLAIMS.md": {
+   "sha256": "4bddd167edb9bb76babb3c80e1dfc506f4b080a90b2bdf8451c405c4b43041ea",
+   "bytes": 4119
+  }
+ }
+}

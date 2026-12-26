@@ -1,0 +1,515 @@
+{
+ "v": "konomi-energy-proof/gpu-1",
+ "at": "2026-12-26T03:29:15Z",
+ "genModel": "qwen2.5:7b-instruct",
+ "embModel": "nomic-embed-text",
+ "topk": 8,
+ "corpusSha256": "ece88f535f14e6678777632e48f2f83c05cbca86cdd09b7e3a9468ba3b3744c7",
+ "notes": 495,
+ "questions": 116,
+ "gpu": "NVIDIA GeForce RTX 4090, 450.00 W, 595.112.13",
+ "setup": {
+  "seconds": 3.4719278812408447,
+  "power": {
+   "wh": 0.10526136447224353,
+   "n": 15,
+   "meanW": 119.40133333333333,
+   "minW": 72.39,
+   "maxW": 233.18,
+   "sdW": 52.586589908666085,
+   "seconds": 3.2418768405914307,
+   "hz": 5
+  },
+  "counterWh": null
+ },
+ "work": {
+  "seconds": 13.403244256973267,
+  "power": {
+   "wh": 0.324108843257361,
+   "n": 56,
+   "meanW": 88.48928571428566,
+   "minW": 68.57,
+   "maxW": 97.51,
+   "sdW": 7.606770916460558,
+   "seconds": 13.147899389266968,
+   "hz": 5
+  },
+  "tokens": 93557,
+  "counterWh": null
+ },
+ "grade": {
+  "questions": 116,
+  "answerable": 76,
+  "refusable": 40,
+  "right": 51,
+  "refusedRight": 34,
+  "recall": 0.6710526315789473,
+  "refuseRate": 0.85
+ },
+ "answers": [
+  {
+   "refused": false,
+   "id": 509
+  },
+  {
+   "refused": false,
+   "id": 509
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 667
+  },
+  {
+   "refused": false,
+   "id": 667
+  },
+  {
+   "refused": false,
+   "id": 695
+  },
+  {
+   "refused": false,
+   "id": 667
+  },
+  {
+   "refused": false,
+   "id": 200
+  },
+  {
+   "refused": false,
+   "id": 200
+  },
+  {
+   "refused": false,
+   "id": 200
+  },
+  {
+   "refused": false,
+   "id": 554
+  },
+  {
+   "refused": false,
+   "id": 152
+  },
+  {
+   "refused": false,
+   "id": 152
+  },
+  {
+   "refused": false,
+   "id": 152
+  },
+  {
+   "refused": false,
+   "id": 58
+  },
+  {
+   "refused": false,
+   "id": 500
+  },
+  {
+   "refused": false,
+   "id": 500
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 500
+  },
+  {
+   "refused": false,
+   "id": 247
+  },
+  {
+   "refused": false,
+   "id": 247
+  },
+  {
+   "refused": false,
+   "id": 247
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 197
+  },
+  {
+   "refused": false,
+   "id": 197
+  },
+  {
+   "refused": false,
+   "id": 311
+  },
+  {
+   "refused": false,
+   "id": 197
+  },
+  {
+   "refused": false,
+   "id": 211
+  },
+  {
+   "refused": false,
+   "id": 211
+  },
+  {
+   "refused": false,
+   "id": 211
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 226
+  },
+  {
+   "refused": false,
+   "id": 226
+  },
+  {
+   "refused": false,
+   "id": 226
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 314
+  },
+  {
+   "refused": false,
+   "id": 314
+  },
+  {
+   "refused": false,
+   "id": 314
+  },
+  {
+   "refused": false,
+   "id": 314
+  },
+  {
+   "refused": false,
+   "id": 437
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 437
+  },
+  {
+   "refused": false,
+   "id": 228
+  },
+  {
+   "refused": false,
+   "id": 228
+  },
+  {
+   "refused": false,
+   "id": 228
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 155
+  },
+  {
+   "refused": false,
+   "id": 155
+  },
+  {
+   "refused": false,
+   "id": 155
+  },
+  {
+   "refused": false,
+   "id": 155
+  },
+  {
+   "refused": false,
+   "id": 216
+  },
+  {
+   "refused": false,
+   "id": 216
+  },
+  {
+   "refused": false,
+   "id": 216
+  },
+  {
+   "refused": false,
+   "id": 216
+  },
+  {
+   "refused": false,
+   "id": 271
+  },
+  {
+   "refused": false,
+   "id": 468
+  },
+  {
+   "refused": false,
+   "id": 271
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 655
+  },
+  {
+   "refused": false,
+   "id": 297
+  },
+  {
+   "refused": false,
+   "id": 297
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 218
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 52
+  },
+  {
+   "refused": false,
+   "id": 244
+  },
+  {
+   "refused": false,
+   "id": 266
+  },
+  {
+   "refused": false,
+   "id": 266
+  },
+  {
+   "refused": false,
+   "id": 266
+  },
+  {
+   "refused": false,
+   "id": 248
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 253
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 28
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 399
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 78
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 260
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": false,
+   "id": 12
+  },
+  {
+   "refused": true,
+   "id": -1
+  },
+  {
+   "refused": true,
+   "id": -1
+  }
+ ]
+}

@@ -1,0 +1,1908 @@
+﻿{
+    "v":  "konomi-energy-proof/measured-1",
+    "at":  "2026-12-26T03:53:19.8561045Z",
+    "host":  {
+                 "cores":  10,
+                 "ramGB":  15.7,
+                 "os":  "Microsoft Windows 11 Home",
+                 "logical":  12,
+                 "gpu":  "Intel(R) Iris(R) Xe Graphics",
+                 "cpu":  "12th Gen Intel(R) Core(TM) i7-1255U"
+             },
+    "units":  {
+                  "time":  "ms",
+                  "energy":  "pWh",
+                  "power":  "mW"
+              },
+    "idleSeconds":  60,
+    "repeats":  5,
+    "rows":  [
+                 {
+                     "kind":  "idle",
+                     "mode":  "idle",
+                     "rounds":  0,
+                     "quiz":  0,
+                     "rep":  1,
+                     "at":  "2026-12-26T03:29:31.7523726Z",
+                     "wallMs":  60030.8,
+                     "counterMs":  61111,
+                     "stdout":  "",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  253230791111,
+                                                               "wh":  0.253230791111,
+                                                               "meanW":  15.186047988343427,
+                                                               "powerCounterEndMw":  14907.553791811766
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  140638380556,
+                                                               "wh":  0.140638380556,
+                                                               "meanW":  8.433971187927737,
+                                                               "powerCounterEndMw":  8117.7573938371042
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  90822222,
+                                                               "wh":  9.0822222E-05,
+                                                               "meanW":  0.0054465360063398246,
+                                                               "powerCounterEndMw":  1.5083605728487903
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "idle",
+                     "mode":  "idle",
+                     "rounds":  0,
+                     "quiz":  0,
+                     "rep":  2,
+                     "at":  "2026-12-26T03:30:35.5795283Z",
+                     "wallMs":  60002.5,
+                     "counterMs":  61016,
+                     "stdout":  "",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  254105954723,
+                                                               "wh":  0.254105954723,
+                                                               "meanW":  15.245729413423659,
+                                                               "powerCounterEndMw":  15964.575564816845
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  140853202222,
+                                                               "wh":  0.14085320222199998,
+                                                               "meanW":  8.4508440993905047,
+                                                               "powerCounterEndMw":  8677.46338174535
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  84671389,
+                                                               "wh":  8.4671389E-05,
+                                                               "meanW":  0.0050800741256139268,
+                                                               "powerCounterEndMw":  1.4623101845026412
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "idle",
+                     "mode":  "idle",
+                     "rounds":  0,
+                     "quiz":  0,
+                     "rep":  3,
+                     "at":  "2026-12-26T03:31:39.1415096Z",
+                     "wallMs":  60003.8,
+                     "counterMs":  61013,
+                     "stdout":  "",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  254503708612,
+                                                               "wh":  0.254503708612,
+                                                               "meanW":  15.269250247210511,
+                                                               "powerCounterEndMw":  14776.761416120047
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  138066451112,
+                                                               "wh":  0.138066451112,
+                                                               "meanW":  8.28345961742886,
+                                                               "powerCounterEndMw":  7405.4941576062538
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  52917500,
+                                                               "wh":  5.2917499999999996E-05,
+                                                               "meanW":  0.0031748478415636883,
+                                                               "powerCounterEndMw":  1.2789433012849312
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "idle",
+                     "mode":  "idle",
+                     "rounds":  0,
+                     "quiz":  0,
+                     "rep":  4,
+                     "at":  "2026-12-26T03:32:42.7124065Z",
+                     "wallMs":  60002,
+                     "counterMs":  61024,
+                     "stdout":  "",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  256027370000,
+                                                               "wh":  0.25602737,
+                                                               "meanW":  15.3611300599238,
+                                                               "powerCounterEndMw":  14878.571842492587
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  138868906111,
+                                                               "wh":  0.138868906111,
+                                                               "meanW":  8.3318565825615369,
+                                                               "powerCounterEndMw":  8228.61141843417
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  53086944,
+                                                               "wh":  5.3086944E-05,
+                                                               "meanW":  0.00318511044841765,
+                                                               "powerCounterEndMw":  0.66264105061824075
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "idle",
+                     "mode":  "idle",
+                     "rounds":  0,
+                     "quiz":  0,
+                     "rep":  5,
+                     "at":  "2026-12-26T03:33:46.3058057Z",
+                     "wallMs":  60001.2,
+                     "counterMs":  61023,
+                     "stdout":  "",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  253710386667,
+                                                               "wh":  0.253710386667,
+                                                               "meanW":  15.222319895296089,
+                                                               "powerCounterEndMw":  15744.369723130618
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  146977670000,
+                                                               "wh":  0.14697767,
+                                                               "meanW":  8.8184844916965037,
+                                                               "powerCounterEndMw":  9681.2518284161761
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  126947777,
+                                                               "wh":  0.000126947777,
+                                                               "meanW":  0.0076167148569564755,
+                                                               "powerCounterEndMw":  6.7312094545944658
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "omega",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  1,
+                     "at":  "2026-12-26T03:34:05.8325659Z",
+                     "wallMs":  15938.8,
+                     "counterMs":  16954,
+                     "stdout":  "[procs] omega rounds=3 q=0 procs=9 recall=- refuse=- wire=0 setup=15232ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  70247735556,
+                                                               "wh":  0.070247735556,
+                                                               "meanW":  15.866380815929684,
+                                                               "powerCounterEndMw":  15286.21756869544
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  40390201111,
+                                                               "wh":  0.040390201111,
+                                                               "meanW":  9.1226614920312,
+                                                               "powerCounterEndMw":  9163.2487713491519
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  47308888,
+                                                               "wh":  4.7308888E-05,
+                                                               "meanW":  0.010685338495897666,
+                                                               "powerCounterEndMw":  11.835761978450252
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "omega",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  2,
+                     "at":  "2026-12-26T03:34:23.5647432Z",
+                     "wallMs":  14150.9,
+                     "counterMs":  15162,
+                     "stdout":  "[procs] omega rounds=3 q=0 procs=9 recall=- refuse=- wire=0 setup=13416ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  62147477778,
+                                                               "wh":  0.062147477778,
+                                                               "meanW":  15.810371971288827,
+                                                               "powerCounterEndMw":  14815.830166313317
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  35433391945,
+                                                               "wh":  0.035433391944999997,
+                                                               "meanW":  9.0142854848605545,
+                                                               "powerCounterEndMw":  8551.2305967797383
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  28314166,
+                                                               "wh":  2.8314166E-05,
+                                                               "meanW":  0.0072031482615580638,
+                                                               "powerCounterEndMw":  4.6725375315150126
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "omega",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  3,
+                     "at":  "2026-12-26T03:34:43.1548485Z",
+                     "wallMs":  16031.5,
+                     "counterMs":  17043,
+                     "stdout":  "[procs] omega rounds=3 q=0 procs=9 recall=- refuse=- wire=0 setup=15439ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  70721129444,
+                                                               "wh":  0.070721129444,
+                                                               "meanW":  15.880950092357635,
+                                                               "powerCounterEndMw":  14834.436558176214
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  40326049444,
+                                                               "wh":  0.040326049444,
+                                                               "meanW":  9.0555111842383553,
+                                                               "powerCounterEndMw":  8295.1734891390061
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  55340556,
+                                                               "wh":  5.5340555999999996E-05,
+                                                               "meanW":  0.012427129131403961,
+                                                               "powerCounterEndMw":  20.650701307266853
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "omega",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  4,
+                     "at":  "2026-12-26T03:35:01.6309857Z",
+                     "wallMs":  14908.2,
+                     "counterMs":  15926,
+                     "stdout":  "[procs] omega rounds=3 q=0 procs=9 recall=- refuse=- wire=0 setup=14236ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  67131787778,
+                                                               "wh":  0.067131787778,
+                                                               "meanW":  16.210797866162345,
+                                                               "powerCounterEndMw":  15509.117090479007
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  39017633334,
+                                                               "wh":  0.039017633334,
+                                                               "meanW":  9.4218698492756836,
+                                                               "powerCounterEndMw":  9057.5687338354
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  68743612,
+                                                               "wh":  6.8743612E-05,
+                                                               "meanW":  0.016600016707540934,
+                                                               "powerCounterEndMw":  9.1149173868745237
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "omega",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  5,
+                     "at":  "2026-12-26T03:35:21.8969870Z",
+                     "wallMs":  16669.7,
+                     "counterMs":  17696,
+                     "stdout":  "[procs] omega rounds=3 q=0 procs=9 recall=- refuse=- wire=0 setup=15804ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  74560028889,
+                                                               "wh":  0.074560028889,
+                                                               "meanW":  16.102024561156924,
+                                                               "powerCounterEndMw":  15004.447037561458
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  42188277778,
+                                                               "wh":  0.042188277778,
+                                                               "meanW":  9.1110035108166088,
+                                                               "powerCounterEndMw":  8154.5067292332978
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  8573889,
+                                                               "wh":  8.573889E-06,
+                                                               "meanW":  0.0018516217512222692,
+                                                               "powerCounterEndMw":  1.3864817654320549
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "ring",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  1,
+                     "at":  "2026-12-26T03:35:40.8684109Z",
+                     "wallMs":  15415.8,
+                     "counterMs":  16428,
+                     "stdout":  "[procs] ring rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=14731ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  68781702222,
+                                                               "wh":  0.068781702222,
+                                                               "meanW":  16.062402844497022,
+                                                               "powerCounterEndMw":  15197.642134420254
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  37325781389,
+                                                               "wh":  0.037325781389,
+                                                               "meanW":  8.7165876648511151,
+                                                               "powerCounterEndMw":  8364.4001844217437
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  5218889,
+                                                               "wh":  5.218889E-06,
+                                                               "meanW":  0.0012187528777370337,
+                                                               "powerCounterEndMw":  1.2159241359267192
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "ring",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  2,
+                     "at":  "2026-12-26T03:36:01.1906730Z",
+                     "wallMs":  16739.1,
+                     "counterMs":  17752,
+                     "stdout":  "[procs] ring rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=15989ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  72579494444,
+                                                               "wh":  0.072579494444,
+                                                               "meanW":  15.609319025655035,
+                                                               "powerCounterEndMw":  14444.336941837506
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  38370372500,
+                                                               "wh":  0.0383703725,
+                                                               "meanW":  8.2521294764300137,
+                                                               "powerCounterEndMw":  7497.624000229338
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  6218612,
+                                                               "wh":  6.2186119999999995E-06,
+                                                               "meanW":  0.00133740665112598,
+                                                               "powerCounterEndMw":  1.2750981853624974
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "ring",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  3,
+                     "at":  "2026-12-26T03:36:21.7293944Z",
+                     "wallMs":  16918.5,
+                     "counterMs":  17953,
+                     "stdout":  "[procs] ring rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=16263ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  75188769445,
+                                                               "wh":  0.075188769445,
+                                                               "meanW":  15.999026320573867,
+                                                               "powerCounterEndMw":  15410.678009934056
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  40148691945,
+                                                               "wh":  0.040148691945,
+                                                               "meanW":  8.5430308795588648,
+                                                               "powerCounterEndMw":  10060.263722073832
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  5964444,
+                                                               "wh":  5.9644439999999995E-06,
+                                                               "meanW":  0.0012691429484477962,
+                                                               "powerCounterEndMw":  0.83923372189694512
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "ring",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  4,
+                     "at":  "2026-12-26T03:36:42.4661570Z",
+                     "wallMs":  17152.2,
+                     "counterMs":  18176,
+                     "stdout":  "[procs] ring rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=16349ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  75840757778,
+                                                               "wh":  0.075840757777999993,
+                                                               "meanW":  15.917911171009457,
+                                                               "powerCounterEndMw":  14409.67425417809
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  40868644445,
+                                                               "wh":  0.040868644445,
+                                                               "meanW":  8.5777551677336987,
+                                                               "powerCounterEndMw":  7317.4075506719655
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  35549444,
+                                                               "wh":  3.5549444E-05,
+                                                               "meanW":  0.007461329611541995,
+                                                               "powerCounterEndMw":  1.320470268183219
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "ring",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  5,
+                     "at":  "2026-12-26T03:37:02.3836956Z",
+                     "wallMs":  16347.6,
+                     "counterMs":  17358,
+                     "stdout":  "[procs] ring rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=15510ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  72198430833,
+                                                               "wh":  0.072198430833,
+                                                               "meanW":  15.899235548287347,
+                                                               "powerCounterEndMw":  13970.952752033425
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  39517409722,
+                                                               "wh":  0.039517409722,
+                                                               "meanW":  8.7023581839548871,
+                                                               "powerCounterEndMw":  7295.634507562977
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  36278055,
+                                                               "wh":  3.6278055E-05,
+                                                               "meanW":  0.0079890010769470415,
+                                                               "powerCounterEndMw":  1.6421746340552918
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "alone",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  1,
+                     "at":  "2026-12-26T03:37:21.9665313Z",
+                     "wallMs":  16020.6,
+                     "counterMs":  17030,
+                     "stdout":  "[procs] alone rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=15344ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  72110506111,
+                                                               "wh":  0.072110506110999992,
+                                                               "meanW":  16.203965620514218,
+                                                               "powerCounterEndMw":  15586.919980873354
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  40232855000,
+                                                               "wh":  0.040232855,
+                                                               "meanW":  9.0407325422402725,
+                                                               "powerCounterEndMw":  8786.9919646516573
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  13030278,
+                                                               "wh":  1.3030278E-05,
+                                                               "meanW":  0.002928036261633371,
+                                                               "powerCounterEndMw":  1.2183853084351384
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "alone",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  2,
+                     "at":  "2026-12-26T03:37:39.6388546Z",
+                     "wallMs":  14106.5,
+                     "counterMs":  15126,
+                     "stdout":  "[procs] alone rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=13421ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  62520035278,
+                                                               "wh":  0.062520035278,
+                                                               "meanW":  15.955212051129214,
+                                                               "powerCounterEndMw":  14435.213950306752
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  35474024722,
+                                                               "wh":  0.035474024722,
+                                                               "meanW":  9.0530273092420437,
+                                                               "powerCounterEndMw":  7710.0053512515942
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  10658055,
+                                                               "wh":  1.0658054999999999E-05,
+                                                               "meanW":  0.002719952521163034,
+                                                               "powerCounterEndMw":  1.1470103070745794
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "alone",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  3,
+                     "at":  "2026-12-26T03:37:59.4596633Z",
+                     "wallMs":  16231.2,
+                     "counterMs":  17259,
+                     "stdout":  "[procs] alone rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=15388ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  71343109167,
+                                                               "wh":  0.071343109167,
+                                                               "meanW":  15.823531532660928,
+                                                               "powerCounterEndMw":  15094.816446230614
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  38596970556,
+                                                               "wh":  0.038596970556,
+                                                               "meanW":  8.56060785391943,
+                                                               "powerCounterEndMw":  7756.1752041337077
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  12030556,
+                                                               "wh":  1.2030556E-05,
+                                                               "meanW":  0.0026683149142804324,
+                                                               "powerCounterEndMw":  1.0809125027908806
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "alone",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  4,
+                     "at":  "2026-12-26T03:38:19.7566694Z",
+                     "wallMs":  16709,
+                     "counterMs":  17723,
+                     "stdout":  "[procs] alone rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=15843ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  73580216389,
+                                                               "wh":  0.073580216389,
+                                                               "meanW":  15.853023724633058,
+                                                               "powerCounterEndMw":  14533.330296569799
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  38187101389,
+                                                               "wh":  0.038187101389,
+                                                               "meanW":  8.227497199713147,
+                                                               "powerCounterEndMw":  7124.5154450148839
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  7150556,
+                                                               "wh":  7.150556E-06,
+                                                               "meanW":  0.0015406034322190971,
+                                                               "powerCounterEndMw":  2.6804387607991456
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "alone",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  5,
+                     "at":  "2026-12-26T03:38:44.6782485Z",
+                     "wallMs":  21103.6,
+                     "counterMs":  22343,
+                     "stdout":  "[procs] alone rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=20050ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  91867982500,
+                                                               "wh":  0.0918679825,
+                                                               "meanW":  15.671517241049575,
+                                                               "powerCounterEndMw":  14446.827471603148
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  47620581944,
+                                                               "wh":  0.047620581944,
+                                                               "meanW":  8.1234696861249791,
+                                                               "powerCounterEndMw":  7513.013085460675
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  15148334,
+                                                               "wh":  1.5148334E-05,
+                                                               "meanW":  0.0025841144106346025,
+                                                               "powerCounterEndMw":  8.98024365475291
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "single",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  1,
+                     "at":  "2026-12-26T03:39:07.6389886Z",
+                     "wallMs":  19338.4,
+                     "counterMs":  20380,
+                     "stdout":  "[procs] single rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=18167ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  85363078055,
+                                                               "wh":  0.085363078055,
+                                                               "meanW":  15.891026833911777,
+                                                               "powerCounterEndMw":  14799.772392429315
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  46591393333,
+                                                               "wh":  0.046591393333,
+                                                               "meanW":  8.6733643930576889,
+                                                               "powerCounterEndMw":  8037.6185887105439
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  64863334,
+                                                               "wh":  6.4863334E-05,
+                                                               "meanW":  0.012074833811251115,
+                                                               "powerCounterEndMw":  1.3350021845477269
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "single",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  2,
+                     "at":  "2026-12-26T03:39:30.9256134Z",
+                     "wallMs":  19666.6,
+                     "counterMs":  20709,
+                     "stdout":  "[procs] single rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=18709ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  86473176389,
+                                                               "wh":  0.086473176389,
+                                                               "meanW":  15.829030931913973,
+                                                               "powerCounterEndMw":  14321.857095957725
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  48212773333,
+                                                               "wh":  0.048212773332999996,
+                                                               "meanW":  8.825412830544451,
+                                                               "powerCounterEndMw":  7643.9074420542074
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  36091667,
+                                                               "wh":  3.6091667E-05,
+                                                               "meanW":  0.0066066280572065553,
+                                                               "powerCounterEndMw":  26.318588256889804
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "single",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  3,
+                     "at":  "2026-12-26T03:39:53.9801902Z",
+                     "wallMs":  19474.4,
+                     "counterMs":  20495,
+                     "stdout":  "[procs] single rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=18611ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  85647575277,
+                                                               "wh":  0.085647575277,
+                                                               "meanW":  15.832669456360604,
+                                                               "powerCounterEndMw":  14594.307464304042
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  44112319445,
+                                                               "wh":  0.044112319445,
+                                                               "meanW":  8.1545305919901239,
+                                                               "powerCounterEndMw":  7047.9534832815407
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  21875278,
+                                                               "wh":  2.1875278E-05,
+                                                               "meanW":  0.0040438277992092221,
+                                                               "powerCounterEndMw":  0.9728607620373626
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "single",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  4,
+                     "at":  "2026-12-26T03:40:17.2732048Z",
+                     "wallMs":  19643.7,
+                     "counterMs":  20689,
+                     "stdout":  "[procs] single rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=18892ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  86221161666,
+                                                               "wh":  0.086221161666,
+                                                               "meanW":  15.801316988651816,
+                                                               "powerCounterEndMw":  15567.051989135867
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  46368743333,
+                                                               "wh":  0.046368743333,
+                                                               "meanW":  8.4977654860232832,
+                                                               "powerCounterEndMw":  8514.7197102898153
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  72556111,
+                                                               "wh":  7.2556111E-05,
+                                                               "meanW":  0.013296992144643126,
+                                                               "powerCounterEndMw":  5.3899237623174017
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "setup",
+                     "mode":  "single",
+                     "rounds":  3,
+                     "quiz":  0,
+                     "rep":  5,
+                     "at":  "2026-12-26T03:40:37.6310336Z",
+                     "wallMs":  16756.1,
+                     "counterMs":  17786,
+                     "stdout":  "[procs] single rounds=3 q=0 procs=8 recall=- refuse=- wire=0 setup=16047ms work=0ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  73703724445,
+                                                               "wh":  0.073703724445,
+                                                               "meanW":  15.835027830153049,
+                                                               "powerCounterEndMw":  15394.862050287122
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  42758221111,
+                                                               "wh":  0.042758221111,
+                                                               "meanW":  9.1864777032506524,
+                                                               "powerCounterEndMw":  9196.9249584892568
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  30313611,
+                                                               "wh":  3.0313611E-05,
+                                                               "meanW":  0.0065127899225179186,
+                                                               "powerCounterEndMw":  5.639010539657364
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "omega",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  1,
+                     "at":  "2026-12-26T03:41:13.0081042Z",
+                     "wallMs":  31781.8,
+                     "counterMs":  32812,
+                     "stdout":  "[procs] omega rounds=3 q=116 procs=9 recall=0.961 refuse=1.000 wire=928 setup=15612ms work=15419ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  136284607222,
+                                                               "wh":  0.136284607222,
+                                                               "meanW":  15.437273648251633,
+                                                               "powerCounterEndMw":  15205.117247903494
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  75937442778,
+                                                               "wh":  0.075937442777999992,
+                                                               "meanW":  8.6016103227481739,
+                                                               "powerCounterEndMw":  8423.98273354174
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  93584167,
+                                                               "wh":  9.3584167E-05,
+                                                               "meanW":  0.010600495716800724,
+                                                               "powerCounterEndMw":  12.233127416148317
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "omega",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  2,
+                     "at":  "2026-12-26T03:41:48.5513875Z",
+                     "wallMs":  31871.4,
+                     "counterMs":  32958,
+                     "stdout":  "[procs] omega rounds=3 q=116 procs=9 recall=0.961 refuse=1.000 wire=928 setup=16178ms work=15011ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  136970399723,
+                                                               "wh":  0.13697039972299999,
+                                                               "meanW":  15.471369370071912,
+                                                               "powerCounterEndMw":  15414.412339297327
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  75276304445,
+                                                               "wh":  0.075276304445,
+                                                               "meanW":  8.5027678479280784,
+                                                               "powerCounterEndMw":  8462.36143802838
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  90364722,
+                                                               "wh":  9.0364721999999992E-05,
+                                                               "meanW":  0.010207066599157343,
+                                                               "powerCounterEndMw":  12.488442747327875
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "omega",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  3,
+                     "at":  "2026-12-26T03:42:41.9926905Z",
+                     "wallMs":  49720.3,
+                     "counterMs":  50779,
+                     "stdout":  "[procs] omega rounds=3 q=116 procs=9 recall=0.961 refuse=1.000 wire=928 setup=16569ms work=32378ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  211563944722,
+                                                               "wh":  0.211563944722,
+                                                               "meanW":  15.318307129806755,
+                                                               "powerCounterEndMw":  15167.391771365166
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  111758421944,
+                                                               "wh":  0.111758421944,
+                                                               "meanW":  8.0918789538088323,
+                                                               "powerCounterEndMw":  8056.4158476334942
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  142672222,
+                                                               "wh":  0.000142672222,
+                                                               "meanW":  0.010330195527218812,
+                                                               "powerCounterEndMw":  4.1054086036230588
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "omega",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  4,
+                     "at":  "2026-12-26T03:43:24.0238326Z",
+                     "wallMs":  38241.7,
+                     "counterMs":  39310,
+                     "stdout":  "[procs] omega rounds=3 q=116 procs=9 recall=0.961 refuse=1.000 wire=928 setup=18730ms work=18758ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  163651782778,
+                                                               "wh":  0.163651782778,
+                                                               "meanW":  15.405851295851912,
+                                                               "powerCounterEndMw":  14558.656960518972
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  88029015278,
+                                                               "wh":  0.088029015278,
+                                                               "meanW":  8.2868753158212183,
+                                                               "powerCounterEndMw":  7663.0439881771463
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  100124722,
+                                                               "wh":  0.000100124722,
+                                                               "meanW":  0.0094255409381209278,
+                                                               "powerCounterEndMw":  17.427904462355023
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "omega",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  5,
+                     "at":  "2026-12-26T03:44:08.4663560Z",
+                     "wallMs":  40710.1,
+                     "counterMs":  41798,
+                     "stdout":  "[procs] omega rounds=3 q=116 procs=9 recall=0.961 refuse=1.000 wire=928 setup=16995ms work=22878ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  174348725833,
+                                                               "wh":  0.17434872583299998,
+                                                               "meanW":  15.417687340137753,
+                                                               "powerCounterEndMw":  14508.548957112067
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  94907443056,
+                                                               "wh":  0.094907443056,
+                                                               "meanW":  8.3926812559038364,
+                                                               "powerCounterEndMw":  7684.6037236469838
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  92821667,
+                                                               "wh":  9.2821667E-05,
+                                                               "meanW":  0.0082082357261799421,
+                                                               "powerCounterEndMw":  4.04455879978377
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "ring",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  1,
+                     "at":  "2026-12-26T03:44:56.0176796Z",
+                     "wallMs":  43916.6,
+                     "counterMs":  44958,
+                     "stdout":  "[procs] ring rounds=3 q=116 procs=8 recall=0.961 refuse=1.000 wire=9280 setup=18395ms work=24494ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  186779322777,
+                                                               "wh":  0.186779322777,
+                                                               "meanW":  15.310969316998428,
+                                                               "powerCounterEndMw":  15223.722548706484
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  102655408889,
+                                                               "wh":  0.102655408889,
+                                                               "meanW":  8.41503113061374,
+                                                               "powerCounterEndMw":  8532.3835360249268
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  102564723,
+                                                               "wh":  0.000102564723,
+                                                               "meanW":  0.0084075972838510461,
+                                                               "powerCounterEndMw":  7.576537220848075
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "ring",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  2,
+                     "at":  "2026-12-26T03:46:00.1782516Z",
+                     "wallMs":  60546.4,
+                     "counterMs":  61590,
+                     "stdout":  "[procs] ring rounds=3 q=116 procs=8 recall=0.961 refuse=1.000 wire=9280 setup=20056ms work=39401ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  255133110000,
+                                                               "wh":  0.25513311,
+                                                               "meanW":  15.169839673872607,
+                                                               "powerCounterEndMw":  15821.843286533518
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  137957261111,
+                                                               "wh":  0.13795726111099998,
+                                                               "meanW":  8.2027359479153841,
+                                                               "powerCounterEndMw":  8863.1475258747632
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  208975833,
+                                                               "wh":  0.000208975833,
+                                                               "meanW":  0.012425395834840787,
+                                                               "powerCounterEndMw":  21.420564212845747
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "ring",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  3,
+                     "at":  "2026-12-26T03:46:42.7005840Z",
+                     "wallMs":  38898.2,
+                     "counterMs":  39914,
+                     "stdout":  "[procs] ring rounds=3 q=116 procs=8 recall=0.961 refuse=1.000 wire=9280 setup=23086ms work=14072ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  166006653889,
+                                                               "wh":  0.166006653889,
+                                                               "meanW":  15.363785250090443,
+                                                               "powerCounterEndMw":  14718.38983858031
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  90198734445,
+                                                               "wh":  0.090198734445,
+                                                               "meanW":  8.34782192989399,
+                                                               "powerCounterEndMw":  7985.4984065713716
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  162531111,
+                                                               "wh":  0.000162531111,
+                                                               "meanW":  0.015042126489292946,
+                                                               "powerCounterEndMw":  5.2179122220909289
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "ring",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  4,
+                     "at":  "2026-12-26T03:47:07.1014088Z",
+                     "wallMs":  20831.3,
+                     "counterMs":  21856,
+                     "stdout":  "[procs] ring rounds=3 q=116 procs=8 recall=0.961 refuse=1.000 wire=9280 setup=12168ms work=8062ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  91839109167,
+                                                               "wh":  0.091839109167,
+                                                               "meanW":  15.871347488484817,
+                                                               "powerCounterEndMw":  15671.03991405962
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  53353345000,
+                                                               "wh":  0.053353344999999996,
+                                                               "meanW":  9.2203581442434732,
+                                                               "powerCounterEndMw":  9315.4915265053751
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  83434444,
+                                                               "wh":  8.3434444E-05,
+                                                               "meanW":  0.014418879551897374,
+                                                               "powerCounterEndMw":  1.7421682219133789
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "ring",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  5,
+                     "at":  "2026-12-26T03:47:31.0509726Z",
+                     "wallMs":  20396,
+                     "counterMs":  21405,
+                     "stdout":  "[procs] ring rounds=3 q=116 procs=8 recall=0.961 refuse=1.000 wire=9280 setup=11193ms work=8550ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  88791159444,
+                                                               "wh":  0.088791159444,
+                                                               "meanW":  15.672082964171507,
+                                                               "powerCounterEndMw":  14432.031526959316
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  50655331945,
+                                                               "wh":  0.050655331945,
+                                                               "meanW":  8.9409190035453783,
+                                                               "powerCounterEndMw":  8006.3849208057154
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  8167222,
+                                                               "wh":  8.167222E-06,
+                                                               "meanW":  0.0014415554608399259,
+                                                               "powerCounterEndMw":  1.0331697799202317
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "alone",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  1,
+                     "at":  "2026-12-26T03:47:50.2715566Z",
+                     "wallMs":  15667.2,
+                     "counterMs":  16679,
+                     "stdout":  "[procs] alone rounds=3 q=116 procs=8 recall=0.105 refuse=1.000 wire=116 setup=10643ms work=4491ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  68741645555,
+                                                               "wh":  0.068741645555,
+                                                               "meanW":  15.795411854815438,
+                                                               "powerCounterEndMw":  14935.974871798544
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  38930979444,
+                                                               "wh":  0.038930979444,
+                                                               "meanW":  8.9455358431495391,
+                                                               "powerCounterEndMw":  8636.479838709678
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  10403889,
+                                                               "wh":  1.0403889E-05,
+                                                               "meanW":  0.0023905990367265938,
+                                                               "powerCounterEndMw":  1.3349352546840085
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "alone",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  2,
+                     "at":  "2026-12-26T03:48:10.9178951Z",
+                     "wallMs":  17094.6,
+                     "counterMs":  18113,
+                     "stdout":  "[procs] alone rounds=3 q=116 procs=8 recall=0.105 refuse=1.000 wire=116 setup=11555ms work=5029ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  75254395278,
+                                                               "wh":  0.075254395278,
+                                                               "meanW":  15.848044034795686,
+                                                               "powerCounterEndMw":  14977.503280471421
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  43395976111,
+                                                               "wh":  0.043395976111,
+                                                               "meanW":  9.1388860118994959,
+                                                               "powerCounterEndMw":  8188.4517703172423
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  32973889,
+                                                               "wh":  3.2973888999999996E-05,
+                                                               "meanW":  0.0069440680898439763,
+                                                               "powerCounterEndMw":  3.6735984248050553
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "alone",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  3,
+                     "at":  "2026-12-26T03:48:30.9106723Z",
+                     "wallMs":  16445.3,
+                     "counterMs":  17457,
+                     "stdout":  "[procs] alone rounds=3 q=116 procs=8 recall=0.105 refuse=1.000 wire=116 setup=11381ms work=4383ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  73691795555,
+                                                               "wh":  0.073691795555,
+                                                               "meanW":  16.131720616381333,
+                                                               "powerCounterEndMw":  15363.006595206673
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  42660011111,
+                                                               "wh":  0.042660011111,
+                                                               "meanW":  9.338615995870958,
+                                                               "powerCounterEndMw":  8854.415658966298
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  23569722,
+                                                               "wh":  2.3569722E-05,
+                                                               "meanW":  0.0051595997552536044,
+                                                               "powerCounterEndMw":  3.1513607084482307
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "alone",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  4,
+                     "at":  "2026-12-26T03:48:51.3920546Z",
+                     "wallMs":  16925.1,
+                     "counterMs":  17937,
+                     "stdout":  "[procs] alone rounds=3 q=116 procs=8 recall=0.105 refuse=1.000 wire=116 setup=11437ms work=4936ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  74648614445,
+                                                               "wh":  0.074648614445,
+                                                               "meanW":  15.877907226869608,
+                                                               "powerCounterEndMw":  15164.573983099399
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  43699806944,
+                                                               "wh":  0.043699806944,
+                                                               "meanW":  9.2950349533971757,
+                                                               "powerCounterEndMw":  8486.60145731882
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  26365555,
+                                                               "wh":  2.6365555E-05,
+                                                               "meanW":  0.0056080054450758556,
+                                                               "powerCounterEndMw":  5.5818139501575477
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "alone",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  5,
+                     "at":  "2026-12-26T03:49:11.5924321Z",
+                     "wallMs":  16638.5,
+                     "counterMs":  17656,
+                     "stdout":  "[procs] alone rounds=3 q=116 procs=8 recall=0.105 refuse=1.000 wire=116 setup=11598ms work=4495ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  72931955834,
+                                                               "wh":  0.072931955834,
+                                                               "meanW":  15.779942727534563,
+                                                               "powerCounterEndMw":  15375.557926558193
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  42542687778,
+                                                               "wh":  0.042542687778,
+                                                               "meanW":  9.2047603678724155,
+                                                               "powerCounterEndMw":  8629.6592655819331
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  28839444,
+                                                               "wh":  2.8839444E-05,
+                                                               "meanW":  0.0062398542505805836,
+                                                               "powerCounterEndMw":  6.2673495154263357
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "single",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  1,
+                     "at":  "2026-12-26T03:49:38.0032085Z",
+                     "wallMs":  22871,
+                     "counterMs":  23881,
+                     "stdout":  "[procs] single rounds=3 q=116 procs=8 recall=0.961 refuse=1.000 wire=9280 setup=10874ms work=11399ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  100544707222,
+                                                               "wh":  0.100544707222,
+                                                               "meanW":  15.826189835918923,
+                                                               "powerCounterEndMw":  14977.838053167154
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  59635328333,
+                                                               "wh":  0.059635328333,
+                                                               "meanW":  9.3868693161692462,
+                                                               "powerCounterEndMw":  8466.7237972986059
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  42920278,
+                                                               "wh":  4.2920277999999996E-05,
+                                                               "meanW":  0.00675584509822697,
+                                                               "powerCounterEndMw":  6.1363421228136854
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "single",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  2,
+                     "at":  "2026-12-26T03:50:03.1815515Z",
+                     "wallMs":  21640.9,
+                     "counterMs":  22648,
+                     "stdout":  "[procs] single rounds=3 q=116 procs=8 recall=0.961 refuse=1.000 wire=9280 setup=11487ms work=9654ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  94837767500,
+                                                               "wh":  0.0948377675,
+                                                               "meanW":  15.776400495560983,
+                                                               "powerCounterEndMw":  15162.830294127154
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  58100941111,
+                                                               "wh":  0.058100941111,
+                                                               "meanW":  9.6651760189962275,
+                                                               "powerCounterEndMw":  8868.7552196884535
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  55984444,
+                                                               "wh":  5.5984444E-05,
+                                                               "meanW":  0.009313093647689525,
+                                                               "powerCounterEndMw":  5.1730778900789458
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "single",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  3,
+                     "at":  "2026-12-26T03:50:26.3196933Z",
+                     "wallMs":  19585.7,
+                     "counterMs":  20600,
+                     "stdout":  "[procs] single rounds=3 q=116 procs=8 recall=0.961 refuse=1.000 wire=9280 setup=10528ms work=8555ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  85970282222,
+                                                               "wh":  0.085970282222,
+                                                               "meanW":  15.801998441852056,
+                                                               "powerCounterEndMw":  15285.622581623009
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  51142128889,
+                                                               "wh":  0.051142128889,
+                                                               "meanW":  9.4003162503306061,
+                                                               "powerCounterEndMw":  9017.5871985620852
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  79672778,
+                                                               "wh":  7.9672778E-05,
+                                                               "meanW":  0.014644468777745228,
+                                                               "powerCounterEndMw":  29.851664556623454
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "single",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  4,
+                     "at":  "2026-12-26T03:50:49.6978085Z",
+                     "wallMs":  19830.1,
+                     "counterMs":  20838,
+                     "stdout":  "[procs] single rounds=3 q=116 procs=8 recall=0.961 refuse=1.000 wire=9280 setup=10377ms work=8933ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  86037975277,
+                                                               "wh":  0.086037975277,
+                                                               "meanW":  15.619526788123368,
+                                                               "powerCounterEndMw":  14099.032721892641
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  50302141944,
+                                                               "wh":  0.050302141944,
+                                                               "meanW":  9.1319635435950026,
+                                                               "powerCounterEndMw":  7680.1200860425115
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  85721945,
+                                                               "wh":  8.5721944999999993E-05,
+                                                               "meanW":  0.015562153943614099,
+                                                               "powerCounterEndMw":  1.5820761526500446
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "single",
+                     "rounds":  3,
+                     "quiz":  20,
+                     "rep":  5,
+                     "at":  "2026-12-26T03:51:12.5648230Z",
+                     "wallMs":  19326.7,
+                     "counterMs":  20333,
+                     "stdout":  "[procs] single rounds=3 q=116 procs=8 recall=0.961 refuse=1.000 wire=9280 setup=10890ms work=7862ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  83675919722,
+                                                               "wh":  0.083675919722,
+                                                               "meanW":  15.586354455209786,
+                                                               "powerCounterEndMw":  15014.981365230686
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  48461483889,
+                                                               "wh":  0.048461483889,
+                                                               "meanW":  9.0269442849135437,
+                                                               "powerCounterEndMw":  8525.0412231315768
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  38413055,
+                                                               "wh":  3.8413055E-05,
+                                                               "meanW":  0.0071552185255521449,
+                                                               "powerCounterEndMw":  13.959089846209192
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "ring",
+                     "rounds":  1,
+                     "quiz":  20,
+                     "rep":  1,
+                     "at":  "2026-12-26T03:51:34.0341548Z",
+                     "wallMs":  17922.9,
+                     "counterMs":  18938,
+                     "stdout":  "[procs] ring rounds=1 q=116 procs=8 recall=0.474 refuse=1.000 wire=3712 setup=10726ms work=6701ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  78583283889,
+                                                               "wh":  0.078583283889,
+                                                               "meanW":  15.784291502291731,
+                                                               "powerCounterEndMw":  14726.560243111253
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  46132808889,
+                                                               "wh":  0.046132808888999996,
+                                                               "meanW":  9.2662671663358669,
+                                                               "powerCounterEndMw":  8624.97772074288
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  53239445,
+                                                               "wh":  5.3239445E-05,
+                                                               "meanW":  0.010693710897692056,
+                                                               "powerCounterEndMw":  15.100442378506322
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "ring",
+                     "rounds":  1,
+                     "quiz":  20,
+                     "rep":  2,
+                     "at":  "2026-12-26T03:51:54.3269919Z",
+                     "wallMs":  16732.8,
+                     "counterMs":  17747,
+                     "stdout":  "[procs] ring rounds=1 q=116 procs=8 recall=0.474 refuse=1.000 wire=3712 setup=9774ms work=6506ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  73255747222,
+                                                               "wh":  0.073255747222,
+                                                               "meanW":  15.760738534800906,
+                                                               "powerCounterEndMw":  13894.918060665697
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  43078030556,
+                                                               "wh":  0.043078030556,
+                                                               "meanW":  9.2680998001393924,
+                                                               "powerCounterEndMw":  8285.07022760332
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  91466111,
+                                                               "wh":  9.1466111E-05,
+                                                               "meanW":  0.019678639764569173,
+                                                               "powerCounterEndMw":  17.519070334559768
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "ring",
+                     "rounds":  1,
+                     "quiz":  20,
+                     "rep":  3,
+                     "at":  "2026-12-26T03:52:12.5434567Z",
+                     "wallMs":  14682.3,
+                     "counterMs":  15695,
+                     "stdout":  "[procs] ring rounds=1 q=116 procs=8 recall=0.474 refuse=1.000 wire=3712 setup=8275ms work=6018ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  65177229167,
+                                                               "wh":  0.065177229167,
+                                                               "meanW":  15.981028199512174,
+                                                               "powerCounterEndMw":  14331.496859413186
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  38490779722,
+                                                               "wh":  0.038490779722,
+                                                               "meanW":  9.43768619838686,
+                                                               "powerCounterEndMw":  8252.5796401366279
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  52578611,
+                                                               "wh":  5.2578611E-05,
+                                                               "meanW":  0.012891929832261338,
+                                                               "powerCounterEndMw":  11.502783295936888
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "ring",
+                     "rounds":  2,
+                     "quiz":  20,
+                     "rep":  1,
+                     "at":  "2026-12-26T03:52:33.4391273Z",
+                     "wallMs":  17351.6,
+                     "counterMs":  18358,
+                     "stdout":  "[procs] ring rounds=2 q=116 procs=8 recall=0.776 refuse=1.000 wire=6496 setup=8945ms work=8003ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  75485229445,
+                                                               "wh":  0.075485229445,
+                                                               "meanW":  15.661225078154171,
+                                                               "powerCounterEndMw":  13943.726763814435
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  43503590278,
+                                                               "wh":  0.043503590278,
+                                                               "meanW":  9.0258653787093568,
+                                                               "powerCounterEndMw":  7535.1761429824692
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  68048889,
+                                                               "wh":  6.8048889E-05,
+                                                               "meanW":  0.014118377526080651,
+                                                               "powerCounterEndMw":  1.4012123739806999
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "ring",
+                     "rounds":  2,
+                     "quiz":  20,
+                     "rep":  2,
+                     "at":  "2026-12-26T03:52:54.8875861Z",
+                     "wallMs":  17907.4,
+                     "counterMs":  18916,
+                     "stdout":  "[procs] ring rounds=2 q=116 procs=8 recall=0.776 refuse=1.000 wire=6496 setup=9019ms work=8466ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  78339690555,
+                                                               "wh":  0.078339690555,
+                                                               "meanW":  15.748967951016242,
+                                                               "powerCounterEndMw":  14820.063070298411
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  45053803611,
+                                                               "wh":  0.045053803611,
+                                                               "meanW":  9.0573616530035164,
+                                                               "powerCounterEndMw":  8179.0920189308381
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  29669722,
+                                                               "wh":  2.9669722E-05,
+                                                               "meanW":  0.0059646329668038029,
+                                                               "powerCounterEndMw":  21.202577892510128
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 },
+                 {
+                     "kind":  "full",
+                     "mode":  "ring",
+                     "rounds":  2,
+                     "quiz":  20,
+                     "rep":  3,
+                     "at":  "2026-12-26T03:53:19.8521080Z",
+                     "wallMs":  21412.2,
+                     "counterMs":  22420,
+                     "stdout":  "[procs] ring rounds=2 q=116 procs=8 recall=0.776 refuse=1.000 wire=6496 setup=10903ms work=10004ms",
+                     "domains":  {
+                                     "RAPL_Package0_PKG":  {
+                                                               "dEnergyPwh":  93711910833,
+                                                               "wh":  0.093711910833,
+                                                               "meanW":  15.755639284199246,
+                                                               "powerCounterEndMw":  14623.315198798298
+                                                           },
+                                     "RAPL_Package0_PP0":  {
+                                                               "dEnergyPwh":  52478588056,
+                                                               "wh":  0.052478588055999996,
+                                                               "meanW":  8.8231442108558422,
+                                                               "powerCounterEndMw":  7657.97892349931
+                                                           },
+                                     "RAPL_Package0_PP1":  {
+                                                               "dEnergyPwh":  88873611,
+                                                               "wh":  8.8873611E-05,
+                                                               "meanW":  0.014942183382596765,
+                                                               "powerCounterEndMw":  3.4099211924980146
+                                                           },
+                                     "RAPL_Package0_DRAM":  {
+                                                                "dEnergyPwh":  0,
+                                                                "wh":  0,
+                                                                "meanW":  0,
+                                                                "powerCounterEndMw":  0
+                                                            }
+                                 }
+                 }
+             ]
+}

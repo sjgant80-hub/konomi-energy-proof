@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Konomi Energy Proof</title>
+<meta name="description" content="Put your own AI workload and your own electricity tariff in, and see what it costs in watts and pounds on your own machines against a rented cloud GPU. Both figures measured on real hardware from the chips' own energy counters.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+
+.calc{display:grid;gap:14px}
+.calc .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.calc .fields{grid-template-columns:1fr}}
+.calc label{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.calc input{width:100%;background:#040b14;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:500 17px var(--mono);padding:11px 12px}
+.calc input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+@media(max-width:620px){.verdict{grid-template-columns:1fr}}
+.vcard{background:#040b14;border:1px solid var(--line);border-radius:12px;padding:14px}
+.vcard.win{border-color:var(--cyan-dim);box-shadow:inset 0 0 0 1px rgba(73,232,200,.12)}
+.vcard h4{margin:0 0 8px;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vcard .big{font:600 30px/1.05 var(--display);color:var(--ink);display:block}
+.vcard .big.c{color:var(--cyan)}
+.vcard dl{margin:10px 0 0;display:grid;grid-template-columns:auto auto;gap:4px 10px;font:500 13px var(--mono);color:var(--soft)}
+.vcard dt{color:var(--muted)}
+.vcard dd{margin:0;text-align:right}
+.gap{margin-top:12px;font:600 14px var(--sans);color:var(--cyan)}
+table.m{width:100%;border-collapse:collapse;font:500 13px var(--mono)}
+table.m th,table.m td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line2)}
+table.m th{font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+table.m td.n{text-align:right}
+.diag{width:100%;max-width:560px;height:auto;display:block;margin:6px 0 2px}
+</style>
+</head>
+<body>
+
+<!-- THE PRODUCT, FIRST SCREEN -->
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Konomi Energy Proof</p>
+    <h1>Your AI workload, <em>on your own electric.</em></h1>
+    <p class="sub">Put your own numbers in. This page works out what your AI work costs in watts and in pounds on machines you own, against the same work on a rented cloud GPU — from energy measured on real hardware, by the chips' own counters.</p>
+    <div class="glass calc" style="margin-top:22px;text-align:left">
+      <h3 style="margin:0">Your workload</h3>
+      <div class="fields">
+        <div><label for="docs">Documents a day</label><input id="docs" type="number" min="0" step="1" value="2000" inputmode="numeric"></div>
+        <div><label for="tariff">Your tariff, pence per kWh</label><input id="tariff" type="number" min="0" step="0.1" value="27.0" inputmode="decimal"></div>
+      </div>
+      <div class="verdict" id="verdict">Sealing now.</div>
+      <p class="gap" id="gap">Sealing now.</p>
+      <div class="row"><button id="exportBtn" class="btn primary" type="button">Export my receipt</button><a class="btn ghost" href="#method">How it was measured →</a></div>
+      <p class="out" id="exportOut" aria-live="polite">Your figures stay in this tab. The export is a file you keep.</p>
+    </div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">3.38× less electricity, measured · 4 of 6 claims passed, 2 red and kept</p>
+</header>
+
+<!-- THE MEASURED NUMBERS -->
+<section class="pad" id="result">
+  <div class="wrap">
+    <p class="kline reveal">Measured, not modelled</p>
+    <h2 class="claim reveal">One sealed run on real hardware. <b>Every number re-derived here.</b></h2>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="now">0.8242 <small>Wh / 1,000 answers</small></span></div><div class="lab">On your own machines · nine nodes on one laptop processor, 5 repeats, ±0.2680 Wh</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">2.78 <small>Wh / 1,000 answers</small></span></div><div class="lab">On a rented cloud GPU · NVIDIA GeForce RTX 4090, 2 warm repeats, ±0.0137 Wh</div><a class="src" href="data/gpu-result-2.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">3.38×</span></div><div class="lab">The gap · silicon to silicon: processor package against GPU board</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">4.84×</span></div><div class="lab">Per 1,000 right answers · the same comparison counting only the answers that were right</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">96.1<small>%</small></span></div><div class="lab">Right answers, your machines · on 116 questions over books nothing was trained on</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">67.1<small>%</small></span></div><div class="lab">Right answers, rented GPU · the same questions, the same marking</div><a class="src" href="data/gpu-result-2.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">10.0×</span></div><div class="lab">The ninth node, on the wire · fewer messages than the same eight corners agreeing without it, and three rounds down to one hop</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">2.92<small>%</small></span></div><div class="lab">The two counters agree to · both read as interval means over the same window, idle and loaded, 6 windows</div><a class="src" href="data/e1-counters.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">15.3 <small>W</small></span></div><div class="lab">This machine, left alone · the processor package idling, five readings of a minute each</div><a class="src" href="data/measured-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">0.2821 <small>Wh / 1,000 answers</small></span></div><div class="lab">At a working batch size · the same questions put through 8 times over, 928 answers a run — a second measurement, not the sealed one</div><a class="src" href="data/secondary-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">9.87×</span></div><div class="lab">Which makes the gap · at that batch size, against the same rented GPU figure</div><a class="src" href="data/secondary-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">1.55×</span></div><div class="lab">The ninth node, on electricity · cheaper than the ring it replaces, once the run is long enough to tell them apart — 2.37 standard errors</div><a class="src" href="data/secondary-raw.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="now">14.2×</span></div><div class="lab">What the gate found against us · on one machine at this scale, the whole corpus on a single node answered the same questions for less current than the cube, at the same recall</div><a class="src" href="data/result.json">receipt: the recorded run ↗</a></div></div>
+  </div>
+</section>
+
+<!-- START HERE -->
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Three steps, <b>no sign-up.</b></h2>
+    <div class="stack reveal">
+      <div class="srow"><b>1 · Put your workload in</b><span>At the top of this page, type how many documents, transcripts or classifications you push through AI in a day, and the tariff on your electricity bill in pence per kWh.</span></div>
+      <div class="srow"><b>2 · Read the two columns</b><span>One column is that work on machines you own. The other is the same work, same questions, same marking, on a rented cloud GPU. Both come from measured watt-hours.</span></div>
+      <div class="srow"><b>3 · Export your receipt</b><span>Press export. You get a file with your inputs, the measured figures they rest on, the method and what is left out — enough for an accountant or a board paper.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS, TRACED FROM THE REAL RUN -->
+<section class="pad" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Nine nodes. <b>One hop to the centre.</b></h2>
+    <p class="sub2 reveal">Eight small nodes sit on the corners of a cube, each holding one eighth of your material and nothing else. A ninth node sits in the middle and reads all eight at once. Below is the cube this run actually used.</p>
+    <svg class="diag" id="cubeDiagram" viewBox="0 0 560 300" role="img" aria-label="A cube of eight corner nodes addressed 000 to 111, each joined to the three corners one bit away, with a ninth node at the centre joined to all eight."></svg>
+    <div class="stack reveal" id="howStack">Sealing now.</div>
+  </div>
+</section>
+
+<!-- THE BLUEPRINT -->
+<section class="pad alt" id="blueprint">
+  <div class="wrap">
+    <p class="kline reveal">The blueprint</p>
+    <h2 class="claim reveal">Organ by organ, <b>nothing rebuilt.</b></h2>
+    <div class="stack reveal" id="blueprintStack">Sealing now.</div>
+    <details class="honest reveal"><summary>About this build, and the credits it carries</summary><div class="in">
+      <p>This build measures the electricity an AI workload really draws, on hardware anyone can buy, against the same workload on rented datacentre silicon. It stands on organs the estate already had, and rebuilt none of them.</p>
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
+      <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
+      <p>The nine-node cube, the shard-per-node split and the two-byte messages are Konomi. The measurement, the gate and this page are this build's own.</p></div></details>
+  </div>
+</section>
+
+<!-- WHAT IT MEANS FOR YOUR BUSINESS -->
+<section class="pad" id="adoption">
+  <div class="wrap">
+    <p class="kline reveal">For your business</p>
+    <h2 class="claim reveal">What this changes, <b>and how you roll it out.</b></h2>
+    <div class="stack reveal" id="adoptStack">Sealing now.</div>
+  </div>
+</section>
+
+<!-- THE CLAIMS, FIXED FIRST -->
+<section class="pad alt" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
+    <div class="stack reveal" id="claimStack"><div class="srow"><div class="d">E1</div><div class="nm"><b>the instrument is real</b><span>the two counters agree to 2.92% on average and 3.31% at worst, read as interval means over the same window, idle and loaded, against a 5% bar fixed first</span><span class="tag cy">pass</span></div></div><div class="srow red"><div class="d">E2</div><div class="nm"><b>the sovereign number</b><span>0.8242 Wh per 1,000 answers, but a 32.5% spread over 5 repeats against a 15% bar. The cause: the work's energy is the difference between two separately measured runs, each small against this machine's 15.3 W idle floor, so the subtraction carries the floor's noise</span><span class="tag rd">red · kept</span></div></div><div class="srow red"><div class="d">E3</div><div class="nm"><b>the ninth node pays for itself</b><span>the wire and the hops pass — 10.0× fewer messages, three rounds down to one, recall identical. The sealed energy bar does not: 0.8869× here, a gap of only 0.3163 standard errors, so on this run the centre and the ring cannot be told apart on electricity. Run 8 times longer the gap does resolve, at 1.55× and 2.37 standard errors — but that is a second measurement, and the sealed claim stays red</span><span class="tag rd">red · kept</span></div></div><div class="srow"><div class="d">E4</div><div class="nm"><b>the rented baseline</b><span>2.78 Wh per 1,000 answers on NVIDIA GeForce RTX 4090, read from the card's own power sensor over the same corpus hash</span><span class="tag cy">pass</span></div></div><div class="srow"><div class="d">E5</div><div class="nm"><b>three rounds saturate the cube</b><span>47.4% at one round, 77.6% at two, 96.1% at three — exactly the 96.1% the same corpus gives undivided on one node</span><span class="tag cy">pass</span></div></div><div class="srow"><div class="d">E6</div><div class="nm"><b>no fabricated number</b><span>every figure on this page is read from a recorded file and worked out again in your browser</span><span class="tag cy">pass</span></div></div></div>
+  </div>
+</section>
+
+<!-- THE GLASS -->
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
+    <p class="sub2 reveal">Your browser reads the recorded run and rules on every claim with the same gated code that ruled on it here.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal" id="method"><summary>The method, and the instrument it rests on</summary><div class="in" id="methodIn">Sealing now.</div></details>
+    <details class="honest reveal"><summary>What the measurement found against this build</summary><div class="in" id="againstIn">Sealing now.</div></details>
+    <details class="honest reveal"><summary>What is left out of these figures</summary><div class="in" id="exclIn">Sealing now.</div></details>
+    <details class="honest reveal"><summary>What changed after the run was sealed, and which way it moved a verdict</summary><div class="in" id="sealDiffIn">Sealing now.</div></details>
+    <details class="honest reveal"><summary>What this run does not claim</summary><div class="in">
+      <p><b>One sealed run is one sealed run.</b> One corpus, one task, one pair of machines. It says nothing about other work.</p>
+      <p><b>The rented side is one standard setup.</b> A tuned one could mark higher — and would draw more current, not less, because tuning means a bigger model or more tokens.</p>
+      <p><b>The nodes are processes, not devices.</b> Every message between them is counted. What a message costs on a real network between real machines is not metered here.</p>
+      <p><b>A failed claim stays.</b> It is kept on this page, in red, until a run earns it.</p></div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Konomi Energy Proof</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Measured at the chip, not modelled.</div>
+  </div>
+</footer>
+<script type="module">
+// ---- vendor/house/crystal.js ----
+const CRYSTAL = (() => {
+// crystal.js — the house hero: a living crystal, drawn by one fragment shader. No library is fetched.
+//
+// It is a real solid, not a picture of one: a 32-faced gem (an icosahedron cut by a dodecahedron) that every pixel's
+// ray is intersected with exactly. Light is bent into the body, carried through it, turned back where it cannot leave
+// and bent out again, once for each of three colours, so the facets split light the way glass does. The body absorbs
+// as it carries; its edges burn; a slow lattice of light moves inside it.
+//
+// And it is bound to data. Each of the 32 faces holds a state the page gives it: dark, proven (cyan), sealing (gold,
+// breathing) or failed (red, kept). A page lights a face only for a receipt it has re-derived, so the crystal is the
+// record, not decoration. A face can be pointed at and pressed: the page is told which one.
+//
+//   mount(canvas, options) → { setFaces, setEnergy, setCentre, onHover, onPick, redraw, destroy, FACES }   or null
+// It decides nothing. With no WebGL the canvas is left as it is (the page's own background shows) and null is returned.
+
+const FACES = 32;
+const STATE = { dark: 0, proven: 1, sealing: 2, failed: 3 };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+// ten icosahedron normals, then six dodecahedron normals; each stands for a pair of opposite faces (i and i + 16)
+const NORMALS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1], [0, 1, PHI + 1], [0, -1, PHI + 1], [PHI + 1, 0, 1], [-PHI - 1, 0, 1], [1, PHI + 1, 0], [-1, PHI + 1, 0], [0, PHI, 1], [0, -PHI, 1], [1, 0, PHI], [-1, 0, PHI], [PHI, 1, 0], [-PHI, 1, 0]].map(unit);
+const R_ICOSA = 1.2, R_CUT = 1.37, CAMERA = 5.2, FOV = 0.8284;
+
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform mat3 uRot; uniform mat3 uInv; uniform vec3 uCen;
+uniform vec3 uN[16]; uniform float uR[16]; uniform float uState[32]; uniform float uEnergy; uniform float uHot;
+const vec3 CYAN = vec3(0.286, 0.910, 0.784); const vec3 GOLD = vec3(1.0, 0.812, 0.416); const vec3 RED = vec3(1.0, 0.42, 0.42);
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 tint(float s){ return s < 0.5 ? vec3(0.0) : s < 1.5 ? CYAN : s < 2.5 ? GOLD : RED; }
+// the solid: sixteen pairs of planes. Where a ray enters and leaves, through which faces, and how near an edge.
+bool solid(vec3 ro, vec3 rd, out float tN, out float tF, out vec3 nN, out vec3 nF, out float sN, out float sF, out float eN, out float eF, out float iN){
+  tN = -1e9; tF = 1e9; float tN2 = -1e9; float tF2 = 1e9; nN = vec3(0.0); nF = vec3(0.0); sN = 0.0; sF = 0.0; iN = -1.0;
+  for (int i = 0; i < 16; i++){
+    vec3 n = uN[i]; float dn = dot(rd, n); dn = abs(dn) < 1e-5 ? 1e-5 : dn; float po = dot(ro, n);
+    float tp = (uR[i] - po) / dn; float tm = (-uR[i] - po) / dn;
+    float ta; float tb; vec3 na; vec3 nb; float sa; float sb; float ia;
+    if (dn < 0.0) { ta = tp; na = n; sa = uState[i]; ia = float(i); tb = tm; nb = -n; sb = uState[i + 16]; }
+    else { ta = tm; na = -n; sa = uState[i + 16]; ia = float(i) + 16.0; tb = tp; nb = n; sb = uState[i]; }
+    if (ta > tN) { tN2 = tN; tN = ta; nN = na; sN = sa; iN = ia; } else if (ta > tN2) { tN2 = ta; }
+    if (tb < tF) { tF2 = tF; tF = tb; nF = nb; sF = sb; } else if (tb < tF2) { tF2 = tb; }
+  }
+  eN = tN - tN2; eF = tF2 - tF;
+  return tN < tF && tF > 0.0;
+}
+// what the crystal reflects and bends: a dark sea, three lamps, a horizon, slow bars of light
+vec3 world(vec3 d){
+  vec3 c = mix(vec3(0.0006, 0.003, 0.006), vec3(0.006, 0.028, 0.042), pow(clamp(d.y * 0.5 + 0.5, 0.0, 1.0), 1.5));
+  c += CYAN * 2.2 * pow(max(dot(d, normalize(vec3(0.6, 0.7, 0.4))), 0.0), 26.0);
+  c += vec3(0.6, 0.8, 1.0) * 1.3 * pow(max(dot(d, normalize(vec3(-0.7, 0.3, 0.5))), 0.0), 60.0);
+  c += GOLD * 0.55 * pow(max(dot(d, normalize(vec3(0.1, -0.8, 0.5))), 0.0), 28.0);
+  c += vec3(0.15, 0.5, 0.45) * exp(-abs(d.y) * 14.0) * 0.12;
+  float bars = smoothstep(0.9, 1.0, sin(d.x * 9.0 + d.z * 5.0 + uTime * 0.07) * 0.5 + 0.5);
+  return c + vec3(0.5, 0.9, 0.85) * bars * 0.22 * smoothstep(-0.2, 0.6, d.y);
+}
+// one colour of light through the body: bent in, carried, turned back once if it cannot leave, bent out
+vec3 through(vec3 p, vec3 rd, vec3 n, float ior, out float path, out float sX, out float eX){
+  vec3 d = refract(rd, n, 1.0 / ior); vec3 o = p - n * 0.003; vec3 leave = d; path = 0.0; sX = 0.0; eX = 1.0;
+  for (int b = 0; b < 2; b++){
+    float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+    solid(o, d, tN, tF, nN, nF, sN, sF, eN, eF, iN);
+    path += max(tF, 0.0);
+    if (b == 0) { sX = sF; eX = eF; }
+    vec3 r = refract(d, -nF, ior);
+    if (dot(r, r) > 0.0) { leave = r; break; }
+    vec3 q = o + d * tF; d = reflect(d, -nF); o = q - nF * 0.003; leave = d;
+  }
+  return leave;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = vec3(0.0, 0.0, ${CAMERA.toFixed(1)}); vec3 rd = normalize(vec3(uv * ${FOV.toFixed(4)}, -1.0));
+  // the room: depth, a breath of light round the crystal, three drifts of dust
+  vec3 col = mix(vec3(0.0002, 0.0008, 0.0016), vec3(0.0016, 0.0042, 0.0085), exp(-length(uv - vec2(0.36, 0.3)) * 1.9));
+  float near = length(cross(rd, uCen - ro));
+  col += CYAN * 0.010 * uEnergy * exp(-near * near * 0.42);
+  for (int k = 0; k < 3; k++){
+    float sc = 14.0 + float(k) * 11.0; vec2 g = uv * sc + vec2(uTime * 0.010 * float(k + 1), uTime * 0.006);
+    vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + float(k) * 17.0);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5; float tw = 0.5 + 0.5 * sin(uTime * (0.6 + h * 2.0) + h * 40.0);
+    col += vec3(0.56, 0.91, 0.85) * smoothstep(0.045, 0.0, length(f - o * 0.7)) * step(0.9, h) * tw * (0.22 - 0.05 * float(k));
+  }
+  vec3 lo = uInv * (ro - uCen); vec3 ld = uInv * rd;
+  float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+  if (solid(lo, ld, tN, tF, nN, nF, sN, sF, eN, eF, iN) && tN > 0.0){
+    vec3 p = lo + ld * tN; float facing = max(dot(-ld, nN), 0.0); float fres = pow(1.0 - facing, 3.0);
+    float pa; float sa; float ea; float pathG; float sX; float eX;
+    vec3 dr = through(p, ld, nN, 1.41, pa, sa, ea);
+    vec3 dg = through(p, ld, nN, 1.45, pathG, sX, eX);
+    vec3 db = through(p, ld, nN, 1.50, pa, sa, ea);
+    vec3 bent = vec3(world(uRot * dr).r, world(uRot * dg).g, world(uRot * db).b);
+    vec3 body = exp(-pathG * vec3(1.5, 0.38, 0.52) * 0.8);
+    vec3 c = mix(bent * body, world(uRot * reflect(ld, nN)), 0.06 + 0.9 * fres);
+    vec3 cN = tint(sN); vec3 cX = tint(sX);
+    float breath = (sN > 1.5 && sN < 2.5) ? 0.6 + 0.4 * sin(uTime * 1.8 + iN) : 1.0;
+    c += cN * (0.012 + 0.10 * fres) * breath * uEnergy;                 // a lit face glows from within
+    c += cX * 0.03 * body.g * uEnergy;                                  // the far side, seen through the body
+    float edge = exp(-eN * 90.0) + 0.35 * exp(-eX * 60.0) * body.g;      // edges burn
+    c += mix(vec3(0.16, 0.55, 0.48), cN, step(0.5, sN)) * edge * (0.35 + 0.45 * uEnergy);
+    vec3 mid = p + refract(ld, nN, 1.0 / 1.45) * pathG * 0.5;           // the lattice of light inside
+    c += CYAN * pow(noise(mid * 3.2 + vec3(0.0, uTime * 0.12, uTime * 0.05)), 3.0) * 0.05 * uEnergy;
+    c += vec3(0.5, 0.9, 0.85) * (1.0 - step(0.5, abs(iN - uHot))) * 0.07;         // the face under the pointer
+    col = c;
+  }
+  col *= 1.0 - 0.5 * pow(length(uv * vec2(0.75, 1.0)), 2.2);
+  col = 1.0 - exp(-col * 2.4);
+  col = pow(col, vec3(0.4545)); col = mix(col, col * col * (3.0 - 2.0 * col), 0.65) + (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const mul = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
+// rot(yaw, pitch) → the turn of the crystal as a column-major 3×3, and its inverse (its transpose)
+function rot(yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const m = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  return { m, inv: [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]] };
+}
+// faceAt(u, v, aspect, turn, centre, cut) → the face (0…31) a ray through that point of the screen enters by, or -1.
+// u, v run 0…1 from the top left. The same sum the shader does, so the page and the picture agree on which face it is.
+function faceAt(u, v, aspect, turn, centre, cut) {
+  const x = (u - 0.5) * aspect * FOV, y = (0.5 - v) * FOV, l = Math.hypot(x, y, 1);
+  const rd = mul(turn.inv, [x / l, y / l, -1 / l]), ro = mul(turn.inv, [-centre[0], -centre[1], CAMERA - centre[2]]);
+  let tN = -1e9, tF = 1e9, face = -1;
+  for (let i = 0; i < 16; i++) {
+    const n = NORMALS[i], r = i < 10 ? R_ICOSA : cut;
+    let dn = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2]; if (Math.abs(dn) < 1e-5) dn = 1e-5;
+    const po = ro[0] * n[0] + ro[1] * n[1] + ro[2] * n[2], tp = (r - po) / dn, tm = (-r - po) / dn;
+    const ta = dn < 0 ? tp : tm, tb = dn < 0 ? tm : tp;
+    if (ta > tN) { tN = ta; face = dn < 0 ? i : i + 16; }
+    if (tb < tF) tF = tb;
+  }
+  return tN < tF && tN > 0 ? face : -1;
+}
+
+function mount(canvas, options) {
+  const opt = options || {};
+  let gl = null;
+  try { gl = canvas && canvas.getContext ? canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null; } catch { gl = null; }
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const u = { res: U('uRes'), time: U('uTime'), rot: U('uRot'), inv: U('uInv'), cen: U('uCen'), n: U('uN[0]'), r: U('uR[0]'), state: U('uState[0]'), energy: U('uEnergy'), hot: U('uHot') };
+  gl.uniform3fv(u.n, new Float32Array(NORMALS.flat()));
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { faces: new Float32Array(FACES), energy: opt.energy ?? 0.8, target: opt.energy ?? 0.8, centre: [0, 0, 0], yaw: 0.5, pitch: 0.18, vy: 0, vp: 0, drag: null, hot: -1, scale: 1, ms: 16, t: 0, last: 0, seen: true, raf: 0, dead: false, hover: null, pick: null, turn: rot(0.5, 0.18), cut: R_CUT };
+  const size = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, d = Math.min(1.5, globalThis.devicePixelRatio || 1) * S.scale;
+    const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    S.centre = typeof opt.centre === 'function' ? opt.centre(w, h) : [w > 820 ? 1.25 : 0, w > 820 ? 0 : 0.55, 0];
+  };
+  const draw = () => {
+    size();
+    S.turn = rot(S.yaw, S.pitch);
+    S.cut = R_CUT + 0.07 * Math.sin(S.t * 0.35);                        // the cut faces open and close: it breathes
+    const r = new Float32Array(16); for (let i = 0; i < 16; i++) r[i] = i < 10 ? R_ICOSA : S.cut;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform1f(u.time, S.t); gl.uniformMatrix3fv(u.rot, false, new Float32Array(S.turn.m)); gl.uniformMatrix3fv(u.inv, false, new Float32Array(S.turn.inv));
+    gl.uniform3f(u.cen, S.centre[0], S.centre[1], S.centre[2]); gl.uniform1fv(u.r, r); gl.uniform1fv(u.state, S.faces); gl.uniform1f(u.energy, S.energy); gl.uniform1f(u.hot, S.hot);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = (now) => {
+    if (S.dead) return;
+    S.raf = requestAnimationFrame(frame);
+    if (!S.seen || (typeof document !== 'undefined' && document.hidden)) { S.last = now; return; }
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now;
+    S.ms += ((dt * 1000) - S.ms) * 0.08;
+    if (S.ms > 30 && S.scale > 0.45) S.scale *= 0.92; else if (S.ms < 14 && S.scale < 1) S.scale = Math.min(1, S.scale * 1.03);
+    if (!still) { S.t += dt; if (!S.drag) { S.yaw += dt * 0.16 + S.vy; S.pitch += (0.18 + 0.12 * Math.sin(S.t * 0.22) - S.pitch) * 0.02 + S.vp; S.vy *= 0.94; S.vp *= 0.94; } }
+    S.energy += (S.target - S.energy) * 0.04;
+    draw();
+  };
+  const where = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b.width / b.height]; };
+  const face = (e) => { const [x, y, asp] = where(e); return faceAt(x, y, asp, S.turn, S.centre, S.cut); };
+  const down = (e) => { S.drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+  const move = (e) => {
+    if (S.drag) { const dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag.x = e.clientX; S.drag.y = e.clientY; S.drag.moved += Math.abs(dx) + Math.abs(dy); S.yaw += dx * 0.006; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch + dy * 0.006)); S.vy = dx * 0.0006; S.vp = 0; if (still) draw(); return; }
+    const f = face(e); if (f !== S.hot) { S.hot = f; canvas.style.cursor = f >= 0 ? 'pointer' : 'grab'; if (S.hover) S.hover(f, e); if (still) draw(); }
+  };
+  const up = (e) => { const d = S.drag; S.drag = null; if (d && d.moved < 6 && S.pick) { const f = face(e); if (f >= 0) S.pick(f, e); } };
+  const leave = () => { S.drag = null; if (S.hot !== -1) { S.hot = -1; if (S.hover) S.hover(-1, null); if (still) draw(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointerleave', leave);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
+  let io = null;
+  if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver((es) => { for (const e of es) S.seen = e.isIntersecting; }); io.observe(canvas); }
+  const onSize = () => { if (still) draw(); };
+  if (typeof addEventListener === 'function') addEventListener('resize', onSize);
+  draw();
+  S.raf = requestAnimationFrame(frame);
+  return {
+    FACES,
+    setFaces(states) { for (let i = 0; i < FACES; i++) S.faces[i] = Number(states && states[i]) || 0; if (still) draw(); },
+    setEnergy(x) { S.target = Math.max(0, Math.min(1.4, Number(x) || 0)); },
+    setCentre(fn) { opt.centre = fn; if (still) draw(); },
+    onHover(fn) { S.hover = fn; }, onPick(fn) { S.pick = fn; },
+    redraw: draw,
+    destroy() { S.dead = true; cancelAnimationFrame(S.raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); if (typeof removeEventListener === 'function') removeEventListener('resize', onSize); },
+  };
+}
+
+const __default_CRYSTAL = { FACES, STATE, NORMALS, rot, faceAt, mount };
+
+return { FACES, STATE, NORMALS, rot, faceAt, mount };
+})();
+
+// ---- vendor/house/house.js ----
+const HOUSE = (() => {
+// house.js — the kit's motion: what makes a house page feel alive without saying anything untrue.
+//   reveal(root)          sections rise into place as they are reached
+//   light(root)           a soft light follows the pointer across cards
+//   count(el, text)       a receipt's number runs up to its value when first seen; the value written is exactly `text`
+//   bindScroll(crystal)   the crystal's light answers the scroll: brightest at the top, quieter as the page is read
+// Each is safe to call with nothing to act on, and does nothing where motion is not wanted.
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function reveal(root) {
+  const els = root && root.querySelectorAll ? [...root.querySelectorAll('.reveal')] : [];
+  if (typeof IntersectionObserver !== 'function' || still()) return;                 // nothing is hidden, so nothing needs showing
+  if (root.documentElement && root.documentElement.classList) root.documentElement.classList.add('js');   // only now may .reveal start hidden
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.14 });
+  for (const el of els) io.observe(el);
+}
+
+function light(root) {
+  if (!root || !root.addEventListener || still()) return;
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.act') : null;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`); card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+}
+
+// count(el, text): text is the final, true text of the number (for example "31.6%"). Only its digits move, and only
+// on the way in: when it stops, the element holds exactly `text`.
+function count(el, text) {
+  const final = String(text), m = final.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!el || !m || still() || typeof requestAnimationFrame !== 'function' || typeof IntersectionObserver !== 'function') { if (el) el.textContent = final; return; }
+  const to = Number(m[2]), places = (m[2].split('.')[1] || '').length;
+  el.textContent = final;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), run = (now) => { const k = Math.min(1, (now - t0) / 900), ease = 1 - (1 - k) ** 3; el.textContent = k < 1 ? `${m[1]}${(to * ease).toFixed(places)}${m[3]}` : final; if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: 0.4 });
+  io.observe(el);
+}
+
+function bindScroll(crystal, base) {
+  if (!crystal || typeof addEventListener !== 'function') return;
+  const top = base ?? 1, set = () => crystal.setEnergy(top * Math.max(0.35, 1 - (globalThis.scrollY || 0) / ((globalThis.innerHeight || 800) * 1.2)));
+  addEventListener('scroll', set, { passive: true }); set();
+}
+
+const __default_HOUSE = { reveal, light, count, bindScroll };
+
+return { reveal, light, count, bindScroll };
+})();
+
+// ---- kernel/energy.mjs ----
+const EN = (() => {
+// energy.mjs — turning the counters' raw readings into the figures that get published.
+//
+// Everything here is arithmetic over measured numbers. It invents nothing: given no reading it returns null,
+// never a guess. The published figure is energy per unit of work with the setup's energy taken off, because the
+// cost of standing a mesh up is not a cost of answering a question.
+//
+// Pure and total: a bad input yields null, never an exception.
+
+const PWH_TO_WH = 1e-12;
+const WH_TO_J = 3600;
+
+/** wh(pwh) → watt-hours from the counter's picowatt-hours */
+function wh(pwh) {
+  if (!Number.isFinite(pwh)) return null;
+  return pwh * PWH_TO_WH;
+}
+
+/** joules(whVal) → the same energy in joules */
+function joules(whVal) {
+  if (!Number.isFinite(whVal)) return null;
+  return whVal * WH_TO_J;
+}
+
+/** watts(whVal, seconds) → the mean power that energy over that time */
+function watts(whVal, seconds) {
+  if (!Number.isFinite(whVal) || !Number.isFinite(seconds) || seconds <= 0) return null;
+  return whVal * WH_TO_J / seconds;
+}
+
+const nums = (xs) => (Array.isArray(xs) ? xs.filter((x) => Number.isFinite(x)) : []);
+
+/** mean(xs) → the mean of the finite numbers, or null when there are none */
+function mean(xs) {
+  const a = nums(xs);
+  if (!a.length) return null;
+  return a.reduce((s, x) => s + x, 0) / a.length;
+}
+
+/** sd(xs) → the sample standard deviation (n-1), or null below two readings */
+function sd(xs) {
+  const a = nums(xs);
+  if (a.length < 2) return null;
+  const m = a.reduce((s, x) => s + x, 0) / a.length;
+  return Math.sqrt(a.reduce((s, x) => s + (x - m) * (x - m), 0) / (a.length - 1));
+}
+
+/** relSd(xs) → the standard deviation as a percentage of the mean */
+function relSd(xs) {
+  const m = mean(xs), s = sd(xs);
+  if (m === null || s === null || m === 0) return null;
+  return 100 * s / Math.abs(m);
+}
+
+/** stats(xs) → { n, mean, sd, relSdPct, min, max } over the finite readings */
+function stats(xs) {
+  const a = nums(xs);
+  if (!a.length) return null;
+  return { n: a.length, mean: mean(a), sd: sd(a), relSdPct: relSd(a), min: Math.min(...a), max: Math.max(...a) };
+}
+
+/** marginal(full, setup) → the energy of the work alone. Negative is impossible work, so it is reported as 0
+ *  with the overshoot named, never hidden: a run whose setup read higher than its full run is noise, not a gain. */
+function marginal(full, setup) {
+  if (!Number.isFinite(full) || !Number.isFinite(setup)) return null;
+  const d = full - setup;
+  return { wh: Math.max(0, d), raw: d, clamped: d < 0 };
+}
+
+/** perUnit(whVal, units) → energy for one unit of work */
+function perUnit(whVal, units) {
+  if (!Number.isFinite(whVal) || !Number.isFinite(units) || units <= 0) return null;
+  return whVal / units;
+}
+
+/** perThousand(whVal, units) → energy per 1,000 units of work, the headline shape */
+function perThousand(whVal, units) {
+  const p = perUnit(whVal, units);
+  return p === null ? null : p * 1000;
+}
+
+/** ratio(a, b) → a / b, or null when b cannot divide */
+function ratio(a, b) {
+  if (!Number.isFinite(a) || !Number.isFinite(b) || b === 0) return null;
+  return a / b;
+}
+
+/** agreeWithin(a, b, pct) → whether two readings of the same electricity agree inside a tolerance (E1) */
+function agreeWithin(a, b, pct) {
+  if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(pct)) return null;
+  const big = Math.max(Math.abs(a), Math.abs(b));
+  if (big === 0) return { agree: true, diffPct: 0 };
+  const diffPct = 100 * Math.abs(a - b) / big;
+  return { agree: diffPct <= pct, diffPct };
+}
+
+/** costOfObserver(withOmega, withoutOmega) → what the ninth node costs and what it returns (E3).
+ *  energyRatio above 1 means the centre spends less than the ring it replaces; wireRatio above 1 means it puts
+ *  fewer messages on the wire; recallDelta above 0 means it answers right more often. */
+function costOfObserver(withOmega, withoutOmega) {
+  if (!withOmega || !withoutOmega) return null;
+  const e = ratio(withoutOmega.whPerThousand, withOmega.whPerThousand);
+  const w = ratio(withoutOmega.wirePerQuestion, withOmega.wirePerQuestion);
+  const rd = Number.isFinite(withOmega.recall) && Number.isFinite(withoutOmega.recall)
+    ? withOmega.recall - withoutOmega.recall : null;
+  return { energyRatio: e, wireRatio: w, recallDelta: rd,
+    energyDeltaWhPerThousand: Number.isFinite(withOmega.whPerThousand) && Number.isFinite(withoutOmega.whPerThousand)
+      ? withOmega.whPerThousand - withoutOmega.whPerThousand : null };
+}
+
+/** verdictE3(obs, tol) → whether the ninth node earned its keep against the bar sealed before the run */
+function verdictE3(obs, tol) {
+  if (!obs || !tol) return null;
+  const lostTooMuch = Number.isFinite(obs.recallDelta) && obs.recallDelta < -(tol.maxRecallLossPoints / 100);
+  const fewerMessages = Number.isFinite(obs.wireRatio) && obs.wireRatio > 1;
+  const noMoreEnergy = Number.isFinite(obs.energyRatio) && obs.energyRatio >= 1;
+  const pass = !lostTooMuch && (!tol.requireFewerMessages || fewerMessages) && (!tol.requireNoMoreEnergy || noMoreEnergy);
+  return { pass, lostTooMuch, fewerMessages, noMoreEnergy };
+}
+
+/** trapezoidWh(samples) → watt-hours under a power trace of [timeSeconds, watts] pairs */
+function trapezoidWh(samples) {
+  if (!Array.isArray(samples) || samples.length < 2) return null;
+  let total = 0;
+  for (let i = 1; i < samples.length; i++) {
+    const a = samples[i - 1], b = samples[i];
+    if (!Array.isArray(a) || !Array.isArray(b)) return null;
+    const [t0, p0] = a, [t1, p1] = b;
+    if (![t0, p0, t1, p1].every(Number.isFinite) || t1 < t0) return null;
+    total += ((p0 + p1) / 2) * (t1 - t0) / 3600;
+  }
+  return total;
+}
+
+/** resolvable(aMean, aSd, aN, bMean, bSd, bN) → can two measured figures be told apart, or is the gap between them
+ *  inside the noise of the readings themselves? The test is on the standard error of the DIFFERENCE of the means,
+ *  which is the right statistic: comparing a gap against the sum of the two spreads is far too strict and will call
+ *  a real difference unresolvable. `sigmas` is how many standard errors the gap is; about 2 or more is a difference
+ *  the readings support. */
+function resolvable(aMean, aSd, aN, bMean, bSd, bN) {
+  if (![aMean, aSd, aN, bMean, bSd, bN].every(Number.isFinite)) return null;
+  if (aN < 2 || bN < 2 || aSd < 0 || bSd < 0) return null;
+  const se = Math.sqrt((aSd * aSd) / aN + (bSd * bSd) / bN);
+  const gap = Math.abs(aMean - bMean);
+  if (se === 0) return { resolvable: gap > 0, sigmas: gap > 0 ? Infinity : 0, gap, se };
+  const sigmas = gap / se;
+  return { resolvable: sigmas >= 2, sigmas, gap, se };
+}
+
+return { PWH_TO_WH, WH_TO_J, wh, joules, watts, mean, sd, relSd, stats, marginal, perUnit, perThousand, ratio, agreeWithin, costOfObserver, verdictE3, trapezoidWh, resolvable };
+})();
+
+// ---- kernel/receipt.mjs ----
+const RC = (() => {
+// receipt.mjs — the energy-per-result receipt: the shape in which a measured energy figure enters the estate and
+// stays there. The point of a receipt is that a later run can be held to it: the figure becomes a standing
+// measurement the estate re-runs, not a number somebody published once.
+//
+// The seal is a SHA-256 over the fields that can change a result. It proves the figure was not edited after it was
+// measured; it does not prove the figure is true. That is what the sealed run, the counters and the gate are for.
+//
+// Pure and total: a bad input yields null, never an exception.
+
+const FIELDS = ['build', 'round', 'workload', 'unit', 'units', 'whPerThousand', 'sdWhPerThousand', 'repeats',
+  'instrument', 'corpusSha256', 'recall', 'excluded'];
+
+/** canonical(body) → the exact text the seal is taken over: the sealed fields, in order, nothing else */
+function canonical(body) {
+  if (!body || typeof body !== 'object') return null;
+  const parts = [];
+  for (const k of FIELDS) {
+    const v = body[k];
+    if (v === undefined || v === null) { parts.push(`${k}=`); continue; }
+    parts.push(`${k}=${Array.isArray(v) ? v.join('|') : typeof v === 'number' ? v.toPrecision(12) : String(v)}`);
+  }
+  return parts.join('\n');
+}
+
+/** make(body, sha256) → the receipt with its seal. `sha256` is the hashing function, passed in so this kernel
+ *  stays pure and testable. */
+function make(body, sha256) {
+  const text = canonical(body);
+  if (text === null || typeof sha256 !== 'function') return null;
+  let seal;
+  try { seal = sha256(text); } catch { return null; }
+  if (typeof seal !== 'string' || !seal) return null;
+  return { v: 'konomi-energy-proof/receipt-1', ...Object.fromEntries(FIELDS.map((k) => [k, body[k] ?? null])), seal };
+}
+
+/** verify(receipt, sha256) → whether the receipt still describes what it was sealed over */
+function verify(receipt, sha256) {
+  if (!receipt || typeof receipt !== 'object' || typeof sha256 !== 'function') return null;
+  const text = canonical(receipt);
+  if (text === null) return null;
+  let seal;
+  try { seal = sha256(text); } catch { return null; }
+  return { ok: seal === receipt.seal, expected: receipt.seal ?? null, found: seal };
+}
+
+/** regressed(current, baseline, marginPct) → has a later run got worse than the receipt it must not regress past?
+ *  A build that answers the same questions for more electricity than last time has regressed. */
+function regressed(current, baseline, marginPct = 10) {
+  if (!Number.isFinite(current) || !Number.isFinite(baseline) || baseline <= 0 || !Number.isFinite(marginPct)) return null;
+  const allowed = baseline * (1 + marginPct / 100);
+  return { regressed: current > allowed, current, baseline, allowed, overByPct: 100 * (current - baseline) / baseline };
+}
+
+/** cheaperPath(candidates) → of the measured paths to the same answer, the one that spends least, and what the
+ *  others cost against it. The estate's rule is lowest energy cost wins; this is how a build is held to it. */
+function cheaperPath(candidates) {
+  if (!Array.isArray(candidates) || !candidates.length) return null;
+  const ok = candidates.filter((c) => c && typeof c.name === 'string' && Number.isFinite(c.whPerThousand) && c.whPerThousand >= 0);
+  if (!ok.length) return null;
+  const best = ok.reduce((a, b) => (b.whPerThousand < a.whPerThousand ? b : a));
+  return { best: best.name, bestWhPerThousand: best.whPerThousand,
+    others: ok.filter((c) => c.name !== best.name)
+      .map((c) => ({ name: c.name, whPerThousand: c.whPerThousand,
+        timesDearer: best.whPerThousand > 0 ? c.whPerThousand / best.whPerThousand : null,
+        recall: Number.isFinite(c.recall) ? c.recall : null }))
+      .sort((a, b) => (b.timesDearer ?? 0) - (a.timesDearer ?? 0)) };
+}
+
+return { canonical, make, verify, regressed, cheaperPath };
+})();
+
+// ---- page/render.mjs ----
+const RENDER = (() => {
+// render.mjs — the page's receipts and verdicts, built from the recorded run. One source of truth: the page calls
+// these in the browser and the builder calls them to bake the same HTML into index.html, so what a visitor is
+// served and what their browser works out are never two different things.
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }) : '\u2014');
+const sig = (x) => (!Number.isFinite(x) ? '\u2014' : x >= 100 ? fmt(x, 0) : x >= 10 ? fmt(x, 1) : x >= 1 ? fmt(x, 2) : fmt(x, 4));
+const ratio = (a, b) => (Number.isFinite(a) && Number.isFinite(b) && b !== 0 ? a / b : NaN);
+
+function one(label, value, note, source) {
+  return `<div class="stat reveal"><div class="n"><span class="now">${value}</span></div>`
+    + `<div class="lab">${esc(label)} \u00b7 ${esc(note)}</div>`
+    + (source ? `<a class="src" href="${esc(source)}">receipt: the recorded run \u2197</a>` : '<span class="src pend">sealing now</span>')
+    + '</div>';
+}
+
+function receiptsHtml(R) {
+  if (!R || !R.modes || !R.modes.omega) return '<div class="stat reveal"><div class="n"><span class="wait">\u2014</span></div><div class="lab">The first sealed run. Sealing now.</div></div>';
+  const m = R.modes.omega, g = R.ratio, e4 = R.E4;
+  const rows = [
+    one('On your own machines', `${sig(g && g.sovereignWhPerThousand)} <small>Wh / 1,000 answers</small>`,
+      `nine nodes on one laptop processor, ${m.repeats} repeats, \u00b1${sig(m.whPerThousandSd)} Wh`, 'data/result.json'),
+    one('On a rented cloud GPU', `${sig(e4.measured && e4.whPerThousand.mean)} <small>Wh / 1,000 answers</small>`,
+      e4.measured ? `${e4.gpu.split(',')[0]}, ${e4.repeats} warm repeats, \u00b1${sig(e4.whPerThousand.sd)} Wh` : 'not measured', 'data/gpu-result-2.json'),
+    one('The gap', `${sig(g && g.times)}\u00d7`, 'silicon to silicon: processor package against GPU board', 'data/result.json'),
+    one('Per 1,000 right answers', `${sig(g && g.timesPerCorrect)}\u00d7`, 'the same comparison counting only the answers that were right', 'data/result.json'),
+    one('Right answers, your machines', `${fmt(m.recall * 100, 1)}<small>%</small>`,
+      `on ${m.units} questions over books nothing was trained on`, 'data/result.json'),
+    one('Right answers, rented GPU', `${fmt(e4.measured ? e4.recall.mean * 100 : NaN, 1)}<small>%</small>`,
+      'the same questions, the same marking', 'data/gpu-result-2.json'),
+    one('The ninth node, on the wire', `${sig(R.E3 && R.E3.wireRatio)}\u00d7`,
+      'fewer messages than the same eight corners agreeing without it, and three rounds down to one hop', 'data/result.json'),
+    one('The two counters agree to', `${sig(R.E1.diffPct && R.E1.diffPct.mean)}<small>%</small>`,
+      `both read as interval means over the same window, idle and loaded, ${R.E1.n} windows`, 'data/e1-counters.json'),
+    one('This machine, left alone', `${fmt(R.idleW.mean, 1)} <small>W</small>`,
+      'the processor package idling, five readings of a minute each', 'data/measured-raw.json'),
+  ];
+  if (R.secondary && R.secondary.measured) {
+    rows.push(one('At a working batch size', `${sig(R.secondary.modes.omega.whPerThousand)} <small>Wh / 1,000 answers</small>`,
+      `the same questions put through ${R.secondary.quizRepeated} times over, ${R.secondary.unitsPerRun} answers a run \u2014 a second measurement, not the sealed one`, 'data/secondary-raw.json'));
+    rows.push(one('Which makes the gap', `${sig(ratio(R.E4.whPerThousand.mean, R.secondary.modes.omega.whPerThousand))}\u00d7`,
+      'at that batch size, against the same rented GPU figure', 'data/secondary-raw.json'));
+    rows.push(one('The ninth node, on electricity', `${sig(R.secondary.observer.energyRatio)}\u00d7`,
+      `cheaper than the ring it replaces, once the run is long enough to tell them apart \u2014 ${sig(R.secondary.observer.resolvability.sigmas)} standard errors`, 'data/secondary-raw.json'));
+  }
+  if (R.cheapest && R.cheapest.singleBeatsCube) {
+    rows.push(one('What the gate found against us', `${sig(R.cheapest.timesCheaper)}\u00d7`,
+      'on one machine at this scale, the whole corpus on a single node answered the same questions for less current than the cube, at the same recall', 'data/result.json'));
+  }
+  return rows.join('');
+}
+
+/** againstUsHtml(R) — the finding that goes against the build, on the page rather than in a drawer */
+function againstUsHtml(R) {
+  if (!R || !R.cheapest) return '';
+  const c = R.cheapest;
+  const rows = c.paths.map((p) => `<tr><td>${esc({ omega: 'the nine-node cube, with its centre', ring: 'the same eight corners, no centre', single: 'the whole corpus on one node', alone: 'one corner alone, no exchange' }[p.name] || p.name)}</td>`
+    + `<td class="n">${sig(p.whPerThousand)}</td><td class="n">\u00b1${sig(p.sd)}</td><td class="n">${fmt(p.recall * 100, 1)}%</td><td class="n">${fmt(p.workMs / 1000, 1)}s</td></tr>`).join('');
+  return `<p>Lowest energy cost wins is a rule, so it has to be allowed to go against the build that wrote it. It did.</p>`
+    + `<table class="m"><thead><tr><th>path</th><th>Wh / 1,000</th><th>spread</th><th>right</th><th>work</th></tr></thead><tbody>${rows}</tbody></table>`
+    + `<p><b>On one machine, at this scale, the cube is not the cheaper path.</b> The whole corpus on a single node answered the same questions for ${sig(c.timesCheaper)}\u00d7 less current at the same ${fmt(R.modes.single.recall * 100, 1)}% recall, and the two are ${sig(c.singleVsCube.sigmas)} standard errors apart, so that is a real gap and not noise.</p>`
+    + `<p><b>What the cube is for, then.</b> Not spending less current on one laptop. It is for answering when no single node may hold more than its own eighth of the material, and for keeping on answering as the device gets smaller. Both paths are yours and both beat the rented GPU; the cube is the one that still works when one machine cannot hold everything.</p>`
+    + `<p><b>One row there is noise, and says so.</b> The single corner's figure clamped: its full run read below its own setup run, which is the measurement floor showing through, not free work. It is left in the table rather than dropped.</p>`;
+}
+
+const LABELS = { E1: 'the instrument is real', E2: 'the sovereign number',
+  E3: 'the ninth node pays for itself', E4: 'the rented baseline',
+  E5: 'three rounds saturate the cube', E6: 'no fabricated number' };
+
+function whyHtml(R) {
+  const e4 = R.E4;
+  return {
+    E1: `the two counters agree to ${sig(R.E1.diffPct.mean)}% on average and ${sig(R.E1.diffPct.max)}% at worst, read as interval means over the same window, idle and loaded, against a ${R.E1.tolerancePct}% bar fixed first`,
+    E2: `${sig(R.E2.whPerThousand)} Wh per 1,000 answers, but a ${sig(R.E2.relSdPct)}% spread over ${R.E2.repeats} repeats against a ${R.E2.maxRelSdPct}% bar. The cause: the work's energy is the difference between two separately measured runs, each small against this machine's ${fmt(R.idleW.mean, 1)} W idle floor, so the subtraction carries the floor's noise`,
+    E3: `the wire and the hops pass \u2014 ${sig(R.E3.wireRatio)}\u00d7 fewer messages, three rounds down to one, recall identical. The sealed energy bar does not: ${sig(R.E3.energyRatio)}\u00d7 here, a gap of only ${sig(R.E3.energyResolvability.sigmas)} standard errors, so on this run the centre and the ring cannot be told apart on electricity`
+      + (R.secondary && R.secondary.measured ? `. Run ${R.secondary.quizRepeated} times longer the gap does resolve, at ${sig(R.secondary.observer.energyRatio)}\u00d7 and ${sig(R.secondary.observer.resolvability.sigmas)} standard errors \u2014 but that is a second measurement, and the sealed claim stays red` : ''),
+    E4: e4.measured ? `${sig(e4.whPerThousand.mean)} Wh per 1,000 answers on ${e4.gpu.split(',')[0]}, read from the card's own power sensor over the same corpus hash` : 'no instrument was available',
+    E5: `${fmt(R.E5.ladder[0].recall * 100, 1)}% at one round, ${fmt(R.E5.ladder[1].recall * 100, 1)}% at two, ${fmt(R.E5.ladder[2].recall * 100, 1)}% at three \u2014 exactly the ${fmt(R.E5.undividedRecall * 100, 1)}% the same corpus gives undivided on one node`,
+    E6: 'every figure on this page is read from a recorded file and worked out again in your browser',
+  };
+}
+
+function claimStackHtml(R) {
+  if (!R || !R.verdicts) return '<div class="srow"><div class="d">\u2014</div><div class="nm"><b>Sealing now.</b></div></div>';
+  const why = whyHtml(R), v = R.verdicts;
+  return Object.keys(LABELS).map((k) => `<div class="srow${v[k] ? '' : ' red'}"><div class="d">${k}</div>`
+    + `<div class="nm"><b>${esc(LABELS[k])}</b><span>${esc(why[k])}</span>`
+    + `<span class="tag ${v[k] ? 'cy' : 'rd'}">${v[k] ? 'pass' : 'red \u00b7 kept'}</span></div></div>`).join('');
+}
+
+function facetText(R) {
+  if (!R || !R.ratio) return 'Sealing now.';
+  const n = Object.values(R.verdicts).filter(Boolean).length, t = Object.keys(R.verdicts).length;
+  return `${sig(R.ratio.times)}\u00d7 less electricity, measured \u00b7 ${n} of ${t} claims passed, ${t - n} red and kept`;
+}
+
+return { one, receiptsHtml, againstUsHtml, LABELS, whyHtml, claimStackHtml, facetText };
+})();
+
+// app.js — the page's own logic. It reads the recorded run and works every figure out here, in your browser, with
+// the same gated kernels that worked them out when the run was sealed. Nothing on this page is typed in by hand.
+const $ = (id) => document.getElementById(id);
+const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—');
+const sig = (x) => (!Number.isFinite(x) ? '—' : x >= 100 ? fmt(x, 0) : x >= 10 ? fmt(x, 1) : x >= 1 ? fmt(x, 2) : fmt(x, 4));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+let R = null, crystal = null;
+
+function drawCube() {
+  const svg = $('cubeDiagram'); if (!svg) return;
+  const P = {}, s = 110, ox = 150, oy = 95, dx = 62, dy = -44;
+  for (let i = 0; i < 8; i++) { const x = i & 1, y = (i >> 1) & 1, z = (i >> 2) & 1;
+    P[i] = [ox + x * s + z * dx, oy + y * s + z * dy]; }
+  const C = [ox + s / 2 + dx / 2, oy + s / 2 + dy / 2];
+  let g = '<rect width="560" height="300" fill="none"/>';
+  const seen = new Set();
+  for (let i = 0; i < 8; i++) for (const j of [i ^ 1, i ^ 2, i ^ 4]) {
+    const k = Math.min(i, j) + ':' + Math.max(i, j); if (seen.has(k)) continue; seen.add(k);
+    g += `<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${P[j][0]}" y2="${P[j][1]}" stroke="rgba(255,255,255,.17)" stroke-width="1.2"/>`;
+  }
+  for (let i = 0; i < 8; i++) g += `<line x1="${C[0]}" y1="${C[1]}" x2="${P[i][0]}" y2="${P[i][1]}" stroke="rgba(73,232,200,.30)" stroke-width="1" stroke-dasharray="3 3"/>`;
+  for (let i = 0; i < 8; i++) {
+    g += `<circle cx="${P[i][0]}" cy="${P[i][1]}" r="15" fill="#081320" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>`;
+    g += `<text x="${P[i][0]}" y="${P[i][1] + 4}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#aebecb">${i.toString(2).padStart(3, '0')}</text>`;
+  }
+  g += `<circle cx="${C[0]}" cy="${C[1]}" r="19" fill="#06211d" stroke="#49e8c8" stroke-width="1.6"/>`;
+  g += `<text x="${C[0]}" y="${C[1] + 5}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#49e8c8">9th</text>`;
+  g += `<text x="408" y="188" font-family="ui-monospace,monospace" font-size="11" fill="#6f8698">solid — a corner and the three</text>`;
+  g += `<text x="408" y="203" font-family="ui-monospace,monospace" font-size="11" fill="#6f8698">corners one bit away</text>`;
+  g += `<text x="408" y="226" font-family="ui-monospace,monospace" font-size="11" fill="#49e8c8">dashed — the ninth node,</text>`;
+  g += `<text x="408" y="241" font-family="ui-monospace,monospace" font-size="11" fill="#49e8c8">one hop from every corner</text>`;
+  svg.innerHTML = g;
+}
+
+function calc() {
+  if (!R || !R.ratio) return;
+  const docs = Math.max(0, +($('docs').value || 0)), pence = Math.max(0, +($('tariff').value || 0));
+  const perYear = docs * 365;
+  const sov = R.ratio.sovereignWhPerThousand, ren = R.ratio.rentedWhPerThousand;
+  const kwh = (whPer1k) => (perYear / 1000) * whPer1k / 1000;
+  const money = (k) => k * pence / 100;
+  const sk = kwh(sov), rk = kwh(ren);
+  const card = (title, whPer1k, k, recall, win, note) => `<div class="vcard${win ? ' win' : ''}"><h4>${esc(title)}</h4>`
+    + `<span class="big${win ? ' c' : ''}">${fmt(k, k < 10 ? 2 : 1)} kWh</span>`
+    + `<dl><dt>Electricity, one year</dt><dd>&pound;${fmt(money(k), 2)}</dd>`
+    + `<dt>Per 1,000 answers</dt><dd>${sig(whPer1k)} Wh</dd>`
+    + `<dt>Right answers</dt><dd>${fmt(recall * 100, 1)}%</dd></dl>`
+    + `<p class="n" style="margin:9px 0 0;font-size:12px;color:var(--muted)">${esc(note)}</p></div>`;
+  $('verdict').innerHTML =
+    card('On machines you own', sov, sk, R.ratio.sovereignRecall, sk <= rk, 'Nine nodes on one ordinary laptop processor. Measured at the processor package.')
+    + card('On a rented cloud GPU', ren, rk, R.ratio.rentedRecall, rk < sk, 'The same questions, same marking, on a datacentre GPU. Measured at the GPU board.');
+  const times = R.ratio.times;
+  const saved = Math.max(0, rk - sk);
+  const sec = R.secondary && R.secondary.measured ? R.secondary.modes.omega.whPerThousand : null;
+  $('gap').innerHTML = `${esc(fmt(perYear, 0))} documents a year. Your own machines draw <b>${esc(sig(times))}\u00d7</b> less electricity for it \u2014 `
+    + `${esc(fmt(saved, saved < 10 ? 2 : 1))} kWh and \u00a3${esc(fmt(money(saved), 2))} of current not burned. The datacentre's cooling and power losses sit on top of the rented figure, not in it.`
+    + (sec ? `<br><span class="dim">These columns use the sealed run's figure, which is the cautious one. The same questions run ${esc(String(R.secondary.quizRepeated))} times over measured ${esc(sig(sec))} Wh per 1,000 \u2014 ${esc(sig(EN.ratio(ren, sec)))}\u00d7 \u2014 because the fixed cost of a run spreads over more answers. A real day's work is the larger batch.</span>` : '');
+}
+
+function render() {
+  const m = R.modes.omega, g = R.ratio, e4 = R.E4;
+  $('facet').textContent = RENDER.facetText(R);
+  $('receipts').innerHTML = RENDER.receiptsHtml(R);
+  $('claimStack').innerHTML = RENDER.claimStackHtml(R);
+  const L = R.E5.ladder;
+  $('howStack').innerHTML = [
+    ['Each corner holds an eighth', `This run dealt ${R.modes.omega.units ? '' : ''}the notes to eight corners by a hash, so each held only its own share. Asked alone, a corner found the right note ${fmt(R.modes.alone.recall * 100, 1)}% of the time — it cannot see the other seven eighths.`],
+    ['Without a centre, the corners talk round the cube', `Each corner passes what it holds to the three corners one bit away. One round reaches ${fmt(L[0].recall * 100, 1)}%, two rounds ${fmt(L[1].recall * 100, 1)}%, three rounds ${fmt(L[2].recall * 100, 1)}% — three rounds is where every corner has heard from every corner.`],
+    ['With a centre, it takes one hop', `The ninth node reads all eight messages at once and gets ${fmt(R.modes.omega.recall * 100, 1)}% — the same answer the ring needs three rounds for, on ${sig(R.E3.wireRatio)}\u00d7 fewer messages and ${sig(R.E3.energyRatio)}\u00d7 less current.`],
+    ['The whole thing is measured, not reasoned', `Energy comes from the processor's own counters, read once before and once after each run, so the meter puts no load on what it measures. ${R.E1.n} runs, ${R.modes.omega.repeats} repeats a mode.`],
+  ].map(([a, b], i) => `<div class="srow"><div class="d">${i + 1}</div><div class="nm"><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
+
+  $('blueprintStack').innerHTML = [
+    ['konomi-mesh', 'The node itself: its small brain, its recall store over its own share, and the two-byte message it puts on the wire. Carried in byte for byte and pinned by hash. Not rebuilt.'],
+    ['The cube layer', 'The only new kernel: eight corners addressed 000 to 111, each with exactly three neighbours, and the centre that reads all eight. Mutation-gated.'],
+    ['The meter', "The processor's own energy counters through the Windows energy metering interface. Their units were established by measurement on this machine, not taken from a specification."],
+    ['The rented side', 'A datacentre GPU answering the same questions over the same corpus, graded the same way, with its energy read from the card\u2019s own power sensor.'],
+    ['The gate', 'Planted bugs in every kernel on this page, each one caught by a test before the figures were published.'],
+    ['The receipt', 'The figure leaves here sealed by hash, so a later run can be held to it and a build that quietly gets dearer is caught.'],
+  ].map(([a, b], i) => `<div class="srow"><div class="d">${i + 1}</div><div class="nm"><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
+
+  $('adoptStack').innerHTML = [
+    ['You already own the machine', `The work in this run ran on one ordinary laptop processor while it was doing other things. It drew ${sig(R.E2.aboveIdleWhPerThousand)} Wh per 1,000 answers above what the machine was already using.`],
+    ['Your material does not leave', 'Each node holds only its own share, on your own hardware. Nothing in this run left the device it ran on, and nothing on this page is sent anywhere.'],
+    ['It gets cheaper as you grow', `A corner answers from its own share, so adding corners adds capacity without adding a bigger machine. The centre still reads them in one hop, however many there are.`],
+    ['Roll it out a department at a time', 'Start with one bounded job — classifying documents, triaging a mailbox, grounding a transcript. Measure it with this method. Keep the receipt. Then take the next job.'],
+    ['What to ask us for', 'The measurement run on your own workload and your own machines, with the receipt and the gate, so the figure is yours and not ours.'],
+  ].map(([a, b], i) => `<div class="srow"><div class="d">${i + 1}</div><div class="nm"><b>${esc(a)}</b><span>${esc(b)}</span></div></div>`).join('');
+
+  $('methodIn').innerHTML = [
+    `<p><b>The workload.</b> ${R.modes.omega.units} questions over ${esc(String(R.E4.measured ? R.E4.notes : ''))} notes cut from six public-domain books that nothing in this build was trained on. One unit of work is one grounded answer: the right note quoted, or an honest refusal.</p>`,
+    `<p><b>The instrument.</b> The processor's own energy counters. The units were established on this machine by measurement: the energy counter read ${sig(R.E1.rows[0] && R.E1.rows[0].fromEnergy)} W where the separate power counter read ${sig(R.E1.rows[0] && R.E1.rows[0].fromPower)} W over the same interval.</p>`,
+    `<p><b>Setup comes off.</b> Each mode was run twice over: once standing the cube up and answering nothing, once answering everything. The published figure is the difference, so building the mesh is not charged to the answers.</p>`,
+    `<p><b>The rented side was measured the same way.</b> Same corpus hash, same ${R.modes.omega.units} questions, same marking. Its first run is reported separately because it included reading the model into the card; the published figure is the warm one, which is the figure that favours the rented side.</p>`,
+    `<p><b>The claims were fixed first.</b> Written in CLAIMS.md and frozen with the code by hash before the first measured run.</p>`,
+  ].join('');
+
+  $('againstIn').innerHTML = RENDER.againstUsHtml(R);
+  $('exclIn').innerHTML = [
+    '<p><b>Memory.</b> This processor does not wire up its memory-energy counter, so memory is outside the figure on the owned side.</p>',
+    '<p><b>The rest of the machine.</b> The figure is the processor package: not the screen, the disk, the fans or the power supply. The rented figure is the GPU board, not its host or the building.</p>',
+    '<p><b>The datacentre.</b> Cooling, power conversion and distribution sit on top of the rented figure, not inside it.</p>',
+    '<p><b>Other devices.</b> No second machine was available, so the cube ran as nine processes on one processor. Every message between them is counted; what a message costs on a real network is not.</p>',
+    '<p><b>The background.</b> The machine was doing its normal work throughout. Its idle draw is published above and the repeats carry the spread.</p>',
+    `<p><b>Two claims came back red and are kept.</b> E2: the sealed figure's spread is ${esc(sig(R.E2.relSdPct))}% against a ${esc(String(R.E2.maxRelSdPct))}% bar. E3: on the sealed run the centre could not be told apart from the ring on electricity. Both have the same cause \u2014 a short work phase against a ${esc(fmt(R.idleW.mean, 1))} W idle floor \u2014 and the next round fixes it by reading the counters at the phase boundary instead of subtracting two runs.</p>`,
+    R.secondary && R.secondary.measured ? `<p><b>The figure depends on batch size, and that is measured.</b> ${esc(sig(R.E2.whPerThousand))} Wh per 1,000 at ${esc(String(R.modes.omega.units))} answers a run; ${esc(sig(R.secondary.modes.omega.whPerThousand))} Wh per 1,000 at ${esc(String(R.secondary.unitsPerRun))}. The fixed cost of starting a run spreads over more answers, so a bigger batch is cheaper per answer.</p>` : '',
+  ].join('');
+}
+
+function exportReceipt() {
+  if (!R) return;
+  const docs = +($('docs').value || 0), pence = +($('tariff').value || 0), perYear = docs * 365;
+  const kwh = (w) => (perYear / 1000) * w / 1000;
+  const sk = kwh(R.ratio.sovereignWhPerThousand), rk = kwh(R.ratio.rentedWhPerThousand);
+  const body = {
+    v: 'konomi-energy-proof/user-receipt-1', at: new Date().toISOString(),
+    yours: { documentsPerDay: docs, documentsPerYear: perYear, tariffPencePerKwh: pence },
+    onYourOwnMachines: { kwhPerYear: sk, electricityPounds: sk * pence / 100, whPerThousandAnswers: R.ratio.sovereignWhPerThousand, rightAnswers: R.ratio.sovereignRecall },
+    onARentedCloudGpu: { kwhPerYear: rk, electricityPounds: rk * pence / 100, whPerThousandAnswers: R.ratio.rentedWhPerThousand, rightAnswers: R.ratio.rentedRecall },
+    gapTimes: R.ratio.times, basis: R.ratio.basis,
+    measuredOn: { host: R.host, instrument: R.instrument, sealedAt: R.sealedAt, idleWatts: R.idleW.mean },
+    verdicts: R.verdicts, excluded: { sovereign: R.instrument.domainsUnsupported, rented: R.E4.excluded },
+    note: 'Measured on real hardware from the chips own energy counters. The sovereign figure is the processor package; the rented figure is the GPU board. Datacentre cooling and power losses sit on top of the rented figure, not inside it.',
+  };
+  const blob = new Blob([JSON.stringify(body, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'my-energy-receipt.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  $('exportOut').textContent = 'Receipt saved. It carries your inputs, the measured figures behind them, the method and what is left out.';
+}
+
+function rejudge() {
+  const out = $('rejudgeOut');
+  try {
+    const lines = [];
+    const a = EN.agreeWithin(R.E1.rows[0].fromEnergy, R.E1.rows[0].fromPower, 5);
+    lines.push(`E1 re-derived here: the two counters are ${a.diffPct.toFixed(2)}% apart \u2192 ${a.agree ? 'pass' : 'red'}`);
+    const p1k = EN.perThousand(R.modes.omega.workWh.wh, R.modes.omega.units);
+    lines.push(`E2 re-derived here: ${p1k.toFixed(4)} Wh per 1,000 answers (recorded ${R.E2.whPerThousand.toFixed(4)})`);
+    const o = EN.costOfObserver(R.E3.withOmega ? { whPerThousand: R.E3.withOmega.whPerThousand, wirePerQuestion: R.E3.withOmega.wire, recall: R.E3.withOmega.recall } : null,
+      R.E3.withoutOmega ? { whPerThousand: R.E3.withoutOmega.whPerThousand, wirePerQuestion: R.E3.withoutOmega.wire, recall: R.E3.withoutOmega.recall } : null);
+    const vv = EN.verdictE3(o, { maxRecallLossPoints: 1, requireFewerMessages: true, requireNoMoreEnergy: true });
+    lines.push(`E3 re-derived here: energy ${o.energyRatio.toFixed(3)}\u00d7, wire ${o.wireRatio.toFixed(1)}\u00d7 \u2192 ${vv.pass ? 'pass' : 'red'}`);
+    const best = RC.cheaperPath([{ name: 'your own machines', whPerThousand: R.ratio.sovereignWhPerThousand, recall: R.ratio.sovereignRecall },
+      { name: 'the same corners with no centre', whPerThousand: R.modes.ring.whPerThousand, recall: R.modes.ring.recall },
+      { name: 'a rented cloud GPU', whPerThousand: R.ratio.rentedWhPerThousand, recall: R.ratio.rentedRecall }]);
+    lines.push(`Cheapest path: ${best.best} at ${best.bestWhPerThousand.toFixed(4)} Wh per 1,000 \u2014 ${best.others.map((x) => `${x.name} is ${x.timesDearer.toFixed(1)}\u00d7 dearer`).join(', ')}`);
+    out.innerHTML = lines.map(esc).join('<br>');
+  } catch (err) { out.textContent = 'Could not judge the run: ' + err.message; }
+}
+
+const ready = async function sealDiff() {
+  try {
+    const d = await (await fetch('data/seal-diff.json', { cache: 'no-store' })).json();
+    $('sealDiffIn').innerHTML = `<p>${esc(d.statement)}</p>`
+      + `<p><b>${d.unchanged} of the sealed files are unchanged.</b> ${d.changedCount} changed, and ${d.gatedButNotSealed.length} kernels that are gated now were written after the seal and before the run.</p>`
+      + d.afterTheNumbers.map((a) => `<p><b>${esc(a.what)}.</b> ${esc(a.detail)} <span class="${/STRICTER/.test(a.effect) ? 'pass' : 'dim'}">${esc(a.effect)}</span></p>`).join('')
+      + d.gatedButNotSealed.map((f) => `<p><b>${esc(f.file)}</b> \u2014 ${esc(f.note)}</p>`).join('');
+  } catch (err) { $('sealDiffIn').textContent = 'The record of what changed after the seal is not on this page yet.'; }
+}
+
+const ready = (async function boot() {
+  drawCube();
+  try {
+    R = await (await fetch('data/result.json', { cache: 'no-store' })).json();
+  } catch (err) {
+    $('facet').textContent = 'The recorded run is not on this page yet.';
+    return;
+  }
+  render(); calc(); sealDiff();
+  for (const id of ['docs', 'tariff']) $(id).addEventListener('input', calc);
+  $('exportBtn').addEventListener('click', exportReceipt);
+  $('rejudge').addEventListener('click', rejudge);
+  const keys = Object.keys(R.verdicts);
+  crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
+  if (crystal) {
+    crystal.setFaces(Array.from({ length: 32 }, (_, i) => (keys[i] ? (R.verdicts[keys[i]] ? 1 : 3) : 0)));
+    crystal.onHover((i) => { const k = keys[i]; if (k) $('facet').textContent = `${k} \u00b7 ${R.verdicts[k] ? 'pass' : 'red, kept'}`; });
+    HOUSE.bindScroll(crystal, 0.9);
+  }
+  HOUSE.reveal(document); HOUSE.light(document);
+})();
+window.__build = { ready, get R() { return R; }, render, calc, rejudge, exportReceipt };
+
+</script>
+</body>
+</html>

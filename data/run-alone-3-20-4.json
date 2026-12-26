@@ -1,0 +1,146 @@
+{
+ "v": "konomi-energy-proof/procs-1",
+ "mode": "alone",
+ "rounds": 3,
+ "at": "2026-12-26T03:48:50.333Z",
+ "cfg": {
+  "mode": "alone",
+  "rounds": 3,
+  "bin": "seal",
+  "books": 6,
+  "perBook": 140,
+  "minParas": 100,
+  "perKind": 20,
+  "corpusSeed": 11,
+  "quizSeed": 7,
+  "holdEvery": 3,
+  "pqK": 128,
+  "pqIters": 8,
+  "rerank": 64,
+  "out": "data/run-alone-3-20-4.json"
+ },
+ "processes": {
+  "vertices": 8,
+  "omega": 0,
+  "total": 8,
+  "real": true
+ },
+ "corpus": {
+  "sha256": "ece88f535f14e6678777632e48f2f83c05cbca86cdd09b7e3a9468ba3b3744c7",
+  "books": [
+   "pg10731",
+   "pg57999",
+   "pg56075",
+   "pg19213",
+   "pg38219",
+   "pg67017"
+  ],
+  "topics": 6,
+  "backlog": 495,
+  "held": 246
+ },
+ "vertexReport": [
+  {
+   "i": 0,
+   "addr": "000",
+   "neighbours": [
+    1,
+    2,
+    4
+   ],
+   "notes": 61
+  },
+  {
+   "i": 1,
+   "addr": "001",
+   "neighbours": [
+    0,
+    3,
+    5
+   ],
+   "notes": 60
+  },
+  {
+   "i": 2,
+   "addr": "010",
+   "neighbours": [
+    0,
+    3,
+    6
+   ],
+   "notes": 62
+  },
+  {
+   "i": 3,
+   "addr": "011",
+   "neighbours": [
+    1,
+    2,
+    7
+   ],
+   "notes": 64
+  },
+  {
+   "i": 4,
+   "addr": "100",
+   "neighbours": [
+    0,
+    5,
+    6
+   ],
+   "notes": 62
+  },
+  {
+   "i": 5,
+   "addr": "101",
+   "neighbours": [
+    1,
+    4,
+    7
+   ],
+   "notes": 61
+  },
+  {
+   "i": 6,
+   "addr": "110",
+   "neighbours": [
+    2,
+    4,
+    7
+   ],
+   "notes": 61
+  },
+  {
+   "i": 7,
+   "addr": "111",
+   "neighbours": [
+    3,
+    5,
+    6
+   ],
+   "notes": 64
+  }
+ ],
+ "work": {
+  "questions": 116,
+  "answerable": 76,
+  "refusable": 40,
+  "right": 8,
+  "refusedRight": 40,
+  "recall": 0.10526315789473684,
+  "refuseRate": 1,
+  "units": 116
+ },
+ "mesh": {
+  "wireMessages": 116,
+  "wirePerQuestion": 1,
+  "modelWire": 0,
+  "hops": 0,
+  "saturated": null
+ },
+ "ms": {
+  "setup": 11437,
+  "work": 4936,
+  "total": 16373
+ }
+}

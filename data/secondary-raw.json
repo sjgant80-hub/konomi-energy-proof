@@ -1,0 +1,115 @@
+﻿{
+    "v":  "konomi-energy-proof/secondary-1",
+    "at":  "2026-12-26T04:12:35.7873775Z",
+    "note":  "SECONDARY measurement. The same sealed corpus, the same sealed questions, put through the cube eight times over so the work phase is long against the setup and the machine idle noise does not drown the subtraction. The --repeat flag was added after the seal, so this is never the primary result.",
+    "rows":  [
+                 {
+                     "mode":  "omega",
+                     "kind":  "setup",
+                     "rep":  1,
+                     "quizRepeat":  1,
+                     "wallMs":  10870.4,
+                     "wh":  0.049671825555,
+                     "meanW":  16.450052372796417
+                 },
+                 {
+                     "mode":  "omega",
+                     "kind":  "setup",
+                     "rep":  2,
+                     "quizRepeat":  1,
+                     "wallMs":  11355.8,
+                     "wh":  0.051839392777,
+                     "meanW":  16.433990180544146
+                 },
+                 {
+                     "mode":  "omega",
+                     "kind":  "setup",
+                     "rep":  3,
+                     "quizRepeat":  1,
+                     "wallMs":  13472.5,
+                     "wh":  0.060693441111,
+                     "meanW":  16.218013308892445
+                 },
+                 {
+                     "mode":  "omega",
+                     "kind":  "full",
+                     "rep":  1,
+                     "quizRepeat":  8,
+                     "wallMs":  63489.8,
+                     "wh":  0.2686264625,
+                     "meanW":  15.231675235997304
+                 },
+                 {
+                     "mode":  "omega",
+                     "kind":  "full",
+                     "rep":  2,
+                     "quizRepeat":  8,
+                     "wallMs":  68589.2,
+                     "wh":  0.2903473425,
+                     "meanW":  15.239293298313418
+                 },
+                 {
+                     "mode":  "omega",
+                     "kind":  "full",
+                     "rep":  3,
+                     "quizRepeat":  8,
+                     "wallMs":  92389.1,
+                     "wh":  0.388690356389,
+                     "meanW":  15.14557383689886
+                 },
+                 {
+                     "mode":  "ring",
+                     "kind":  "setup",
+                     "rep":  1,
+                     "quizRepeat":  1,
+                     "wallMs":  14755.5,
+                     "wh":  0.066528633332999992,
+                     "meanW":  16.2314666565877
+                 },
+                 {
+                     "mode":  "ring",
+                     "kind":  "setup",
+                     "rep":  2,
+                     "quizRepeat":  1,
+                     "wallMs":  16981.1,
+                     "wh":  0.074749603333999992,
+                     "meanW":  15.846912804334625
+                 },
+                 {
+                     "mode":  "ring",
+                     "kind":  "setup",
+                     "rep":  3,
+                     "quizRepeat":  1,
+                     "wallMs":  15533.7,
+                     "wh":  0.069022703056,
+                     "meanW":  15.996269267094648
+                 },
+                 {
+                     "mode":  "ring",
+                     "kind":  "full",
+                     "rep":  1,
+                     "quizRepeat":  8,
+                     "wallMs":  135384.9,
+                     "wh":  0.566853768055,
+                     "meanW":  15.073122019710294
+                 },
+                 {
+                     "mode":  "ring",
+                     "kind":  "full",
+                     "rep":  2,
+                     "quizRepeat":  8,
+                     "wallMs":  95997,
+                     "wh":  0.404521296667,
+                     "meanW":  15.17001662002523
+                 },
+                 {
+                     "mode":  "ring",
+                     "kind":  "full",
+                     "rep":  3,
+                     "quizRepeat":  8,
+                     "wallMs":  108641.6,
+                     "wh":  0.454664499722,
+                     "meanW":  15.065973959427879
+                 }
+             ]
+}

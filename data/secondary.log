@@ -1,0 +1,13 @@
+﻿  omega  setup  rep1  x1    10.9s  PKG 0.04967 Wh  16.45 W
+  omega  setup  rep2  x1    11.4s  PKG 0.05184 Wh  16.43 W
+  omega  setup  rep3  x1    13.5s  PKG 0.06069 Wh  16.22 W
+  omega  full   rep1  x8    63.5s  PKG 0.26863 Wh  15.23 W
+  omega  full   rep2  x8    68.6s  PKG 0.29035 Wh  15.24 W
+  omega  full   rep3  x8    92.4s  PKG 0.38869 Wh  15.15 W
+  ring   setup  rep1  x1    14.8s  PKG 0.06653 Wh  16.23 W
+  ring   setup  rep2  x1    17.0s  PKG 0.07475 Wh  15.85 W
+  ring   setup  rep3  x1    15.5s  PKG 0.06902 Wh  16.00 W
+  ring   full   rep1  x8   135.4s  PKG 0.56685 Wh  15.07 W
+  ring   full   rep2  x8    96.0s  PKG 0.40452 Wh  15.17 W
+  ring   full   rep3  x8   108.6s  PKG 0.45466 Wh  15.07 W
+SECONDARY DONE

@@ -1,0 +1,18 @@
+{
+ "v": "konomi-energy-proof/receipt-1",
+ "build": "konomi-energy-proof",
+ "round": 1,
+ "workload": "grounded recall over six sealed public-domain books, nine-node cube",
+ "unit": "one grounded answer",
+ "units": 116,
+ "whPerThousand": 0.8241574152293103,
+ "sdWhPerThousand": 0.2680292417206457,
+ "repeats": 5,
+ "instrument": "Intel RAPL via Windows Energy Metering Interface",
+ "corpusSha256": "ece88f535f14e6678777632e48f2f83c05cbca86cdd09b7e3a9468ba3b3744c7",
+ "recall": 0.9605263157894737,
+ "excluded": [
+  "RAPL_Package0_DRAM"
+ ],
+ "seal": "908b9fb2150d2febf43b1a8a383f1e5ca833ca11517ca04dd816fe3a2b8eff94"
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "mutation": "> \u2192 >=",
+  "snippet": "if (ans(a) !== ans(b)) return ans(a) > ans(b) ? a : b;",
+  "reason": "EQUIVALENT, proved not argued. The line is reached only inside the guard ans(a) !== ans(b), so the two values are never equal and > and >= cannot differ there. Checked by exhaustion over 280 reply shapes (every intent, every sureness including an absent one, coverages 0/0.1/0.5/0.9/1/NaN/absent, vertex indices 0/3/7/absent) in all 235,200 ordered pairs: the mutated betterOf returned byte-identical JSON to the original on every one. No test can kill it because no input reaches it with the two sides equal."
+ },
+ {
+  "mutation": "> \u2192 >=",
+  "snippet": "if (w(a) !== w(b)) return w(a) > w(b) ? a : b;",
+  "reason": "EQUIVALENT, proved not argued. Same shape as the line above: reached only inside the guard w(a) !== w(b), so the sureness weights are never equal there and > and >= agree. Checked by the same exhaustion over 235,200 ordered pairs of reply shapes: byte-identical output on every one."
+ },
+ {
+  "mutation": "> \u2192 >=",
+  "snippet": "if (c(a) !== c(b)) return c(a) > c(b) ? a : b;",
+  "reason": "EQUIVALENT, proved not argued. Reached only inside the guard c(a) !== c(b), so the two coverages are never equal there and > and >= agree. Checked by the same exhaustion over 235,200 ordered pairs, NaN and absent coverage included: byte-identical output on every one."
+ },
+ {
+  "mutation": "|| \u2192 &&",
+  "snippet": "if (!receipt || typeof receipt !== 'object' || typeof sha256 !== 'function') return null;",
+  "reason": "EQUIVALENT, proved not argued, and the same line carries two such mutants. This guard is belt-and-braces: every input it rejects is rejected again immediately below, because canonical() returns null for anything that is not an object (and the function returns null on a null text), and a sha256 that is not callable throws inside the try that follows and is caught into null. Checked over every combination of 11 receipt shapes (null, undefined, 0, empty string, a string, a number, true, an array, an empty object, a part body, a real sealed receipt) against 8 hashing arguments (a real hash, a constant hash, an empty-string hash, a throwing hash, a string, null, undefined, a number) - 88 cases, exceptions compared as well as values: the mutated verify returned exactly what the original returned on every one. Keeping the guard is cheaper than removing it; it simply cannot be observed."
+ }
+]
